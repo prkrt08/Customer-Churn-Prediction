@@ -14,142 +14,270 @@ st.set_page_config(
 )
 
 # =====================================================
-# CUSTOM UNIFIED DARK MODE DESIGN
+# THEME PALETTES (DARK / SYSTEM DEFAULT & LIGHT)
+# =====================================================
+
+DARK_THEME = {
+    "color_scheme": "dark",
+    "bg_canvas": "#0B0F14",
+    "glow_1": "rgba(20, 184, 166, 0.09)",
+    "glow_2": "rgba(13, 148, 136, 0.06)",
+    "bg_sidebar": "#0E131A",
+    "bg_card": "#141A23",
+    "bg_input": "#0F141C",
+    "bg_input_hover": "#121822",
+    "bg_step_btn": "#161D28",
+    "bg_step_btn_hover": "#1F2A38",
+    "bg_popover": "#161D27",
+    "bg_popover_hover": "#202B3A",
+    "border_subtle": "#232D3B",
+    "border_strong": "#324054",
+    "border_hover": "#4A5D78",
+    "divider": "#1F2937",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#CBD5E1",
+    "text_muted": "#8B9BB0",
+    "label_subtle": "#64748B",
+    "title_color": "#FFFFFF",
+    "title_shadow": "0 2px 20px rgba(20, 184, 166, 0.16)",
+    "hero_grad_start": "rgba(20, 184, 166, 0.10)",
+    "hero_shadow": "0 14px 36px rgba(0, 0, 0, 0.35)",
+    "card_shadow": "0 10px 28px rgba(0, 0, 0, 0.28)",
+    "popover_shadow": "0 18px 40px rgba(0, 0, 0, 0.60)",
+    "teal": "#14B8A6",
+    "teal_bright": "#2DD4BF",
+    "teal_soft": "rgba(20, 184, 166, 0.14)",
+    "teal_border": "rgba(45, 212, 191, 0.32)",
+    "teal_focus_ring": "rgba(20, 184, 166, 0.22)",
+    "teal_glow": "rgba(45, 212, 191, 0.45)",
+    "btn_grad": "linear-gradient(135deg, #0D9488 0%, #0F766E 100%)",
+    "btn_grad_hover": "linear-gradient(135deg, #14B8A6 0%, #0D9488 100%)",
+    "btn_shadow": "0 10px 24px rgba(13, 148, 136, 0.28)",
+    "btn_shadow_hover": "0 14px 28px rgba(20, 184, 166, 0.35)",
+    "scrollbar_track": "#0B0F14",
+    "scrollbar_thumb": "#273242",
+    "scrollbar_thumb_hover": "#38475C",
+    "progress_track": "#1F2937",
+    "idle_ring": "#263242",
+    "idle_num": "#64748B",
+    "risk_fg": "#FCA5A5",
+    "risk_accent": "#EF4444",
+    "risk_bg": "rgba(239, 68, 68, 0.12)",
+    "risk_track": "rgba(239, 68, 68, 0.18)",
+    "risk_border": "rgba(248, 113, 113, 0.36)",
+    "safe_fg": "#6EE7B7",
+    "safe_accent": "#10B981",
+    "safe_bg": "rgba(16, 185, 129, 0.12)",
+    "safe_track": "rgba(16, 185, 129, 0.18)",
+    "safe_border": "rgba(52, 211, 153, 0.36)",
+    "selected_option_bg": "rgba(20, 184, 166, 0.18)",
+}
+
+LIGHT_THEME = {
+    "color_scheme": "light",
+    "bg_canvas": "#F4F6F9",
+    "glow_1": "rgba(20, 184, 166, 0.07)",
+    "glow_2": "rgba(13, 148, 136, 0.04)",
+    "bg_sidebar": "#EDF1F5",
+    "bg_card": "#FFFFFF",
+    "bg_input": "#F8FAFC",
+    "bg_input_hover": "#FFFFFF",
+    "bg_step_btn": "#F1F5F9",
+    "bg_step_btn_hover": "#E2E8F0",
+    "bg_popover": "#FFFFFF",
+    "bg_popover_hover": "#F1F5F9",
+    "border_subtle": "#E2E8F0",
+    "border_strong": "#CBD5E1",
+    "border_hover": "#94A3B8",
+    "divider": "#E2E8F0",
+    "text_primary": "#0F172A",
+    "text_secondary": "#334155",
+    "text_muted": "#64748B",
+    "label_subtle": "#64748B",
+    "title_color": "#0F172A",
+    "title_shadow": "none",
+    "hero_grad_start": "rgba(20, 184, 166, 0.08)",
+    "hero_shadow": "0 8px 26px rgba(15, 23, 42, 0.06)",
+    "card_shadow": "0 4px 16px rgba(15, 23, 42, 0.05)",
+    "popover_shadow": "0 14px 32px rgba(15, 23, 42, 0.12)",
+    "teal": "#0D9488",
+    "teal_bright": "#0F766E",
+    "teal_soft": "rgba(13, 148, 136, 0.10)",
+    "teal_border": "rgba(13, 148, 136, 0.28)",
+    "teal_focus_ring": "rgba(13, 148, 136, 0.18)",
+    "teal_glow": "rgba(13, 148, 136, 0.28)",
+    "btn_grad": "linear-gradient(135deg, #0D9488 0%, #0F766E 100%)",
+    "btn_grad_hover": "linear-gradient(135deg, #0F766E 0%, #115E59 100%)",
+    "btn_shadow": "0 8px 20px rgba(13, 148, 136, 0.22)",
+    "btn_shadow_hover": "0 12px 24px rgba(13, 148, 136, 0.30)",
+    "scrollbar_track": "#EDF1F5",
+    "scrollbar_thumb": "#CBD5E1",
+    "scrollbar_thumb_hover": "#94A3B8",
+    "progress_track": "#E2E8F0",
+    "idle_ring": "#CBD5E1",
+    "idle_num": "#94A3B8",
+    "risk_fg": "#B91C1C",
+    "risk_accent": "#DC2626",
+    "risk_bg": "#FEF2F2",
+    "risk_track": "#FEE2E2",
+    "risk_border": "#FECACA",
+    "safe_fg": "#047857",
+    "safe_accent": "#059669",
+    "safe_bg": "#ECFDF5",
+    "safe_track": "#D1FAE5",
+    "safe_border": "#A7F3D0",
+    "selected_option_bg": "rgba(13, 148, 136, 0.12)",
+}
+
+# Read active theme before injecting styles (System Default follows Dark Mode)
+theme_mode = st.session_state.get("theme_mode", "System Default")
+is_dark = theme_mode in ("Dark Mode", "System Default")
+t = DARK_THEME if is_dark else LIGHT_THEME
+
+# =====================================================
+# CUSTOM DYNAMIC THEME CSS
 # =====================================================
 
 st.markdown(
-    """
+    f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
-:root {
-    color-scheme: dark;
-    --bg-canvas: #0B0F14;
-    --bg-sidebar: #0E131A;
-    --bg-card: #141A23;
-    --bg-card-hover: #18202B;
-    --bg-input: #0F141C;
-    --bg-popover: #161D27;
-    --border-subtle: #232D3B;
-    --border-strong: #324054;
-    --text-primary: #F8FAFC;
-    --text-secondary: #CBD5E1;
-    --text-muted: #8B9BB0;
-    --teal: #14B8A6;
-    --teal-bright: #2DD4BF;
-    --teal-deep: #0F766E;
-    --teal-soft: rgba(20, 184, 166, 0.14);
-    --teal-border: rgba(45, 212, 191, 0.32);
-    --risk-fg: #FCA5A5;
-    --risk-accent: #EF4444;
-    --risk-bg: rgba(239, 68, 68, 0.12);
-    --risk-border: rgba(248, 113, 113, 0.36);
-    --safe-fg: #6EE7B7;
-    --safe-accent: #10B981;
-    --safe-bg: rgba(16, 185, 129, 0.12);
-    --safe-border: rgba(52, 211, 153, 0.36);
-}
+:root {{
+    color-scheme: {t["color_scheme"]};
+    --bg-canvas: {t["bg_canvas"]};
+    --bg-sidebar: {t["bg_sidebar"]};
+    --bg-card: {t["bg_card"]};
+    --bg-input: {t["bg_input"]};
+    --bg-input-hover: {t["bg_input_hover"]};
+    --bg-step-btn: {t["bg_step_btn"]};
+    --bg-step-btn-hover: {t["bg_step_btn_hover"]};
+    --bg-popover: {t["bg_popover"]};
+    --bg-popover-hover: {t["bg_popover_hover"]};
+    --border-subtle: {t["border_subtle"]};
+    --border-strong: {t["border_strong"]};
+    --border-hover: {t["border_hover"]};
+    --divider: {t["divider"]};
+    --text-primary: {t["text_primary"]};
+    --text-secondary: {t["text_secondary"]};
+    --text-muted: {t["text_muted"]};
+    --label-subtle: {t["label_subtle"]};
+    --teal: {t["teal"]};
+    --teal-bright: {t["teal_bright"]};
+    --teal-soft: {t["teal_soft"]};
+    --teal-border: {t["teal_border"]};
+    --teal-focus-ring: {t["teal_focus_ring"]};
+    --teal-glow: {t["teal_glow"]};
+    --risk-fg: {t["risk_fg"]};
+    --risk-accent: {t["risk_accent"]};
+    --risk-bg: {t["risk_bg"]};
+    --risk-border: {t["risk_border"]};
+    --safe-fg: {t["safe_fg"]};
+    --safe-accent: {t["safe_accent"]};
+    --safe-bg: {t["safe_bg"]};
+    --safe-border: {t["safe_border"]};
+}}
 
-/* ---------- GLOBAL DARK CANVAS ---------- */
-html, body, [class*="css"], .stApp {
+/* ---------- GLOBAL CANVAS ---------- */
+html, body, [class*="css"], .stApp {{
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-    color-scheme: dark !important;
-}
+    color-scheme: {t["color_scheme"]} !important;
+}}
 
 html, body, .stApp,
 [data-testid="stAppViewContainer"],
 [data-testid="stAppViewContainer"] > .main,
 [data-testid="stMain"],
-[data-testid="stMainBlockContainer"] {
+[data-testid="stMainBlockContainer"] {{
     background-color: var(--bg-canvas) !important;
     color: var(--text-primary) !important;
-}
+}}
 
-.stApp {
+.stApp {{
     background:
-        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.09), transparent 36%),
-        radial-gradient(circle at 88% 4%, rgba(13, 148, 136, 0.06), transparent 32%),
+        radial-gradient(circle at 12% 0%, {t["glow_1"]}, transparent 36%),
+        radial-gradient(circle at 88% 4%, {t["glow_2"]}, transparent 32%),
         var(--bg-canvas) !important;
-}
+}}
 
-.block-container {
+.block-container {{
     max-width: 1480px;
     padding-top: 1.5rem;
     padding-bottom: 2.5rem;
     padding-left: 2rem;
     padding-right: 2rem;
-}
+}}
 
 /* Top header toolbar & sidebar toggle */
-header[data-testid="stHeader"] {
+header[data-testid="stHeader"] {{
     background-color: transparent !important;
-}
+}}
 
 header[data-testid="stHeader"] button,
 [data-testid="collapsedControl"],
 [data-testid="collapsedControl"] button,
-[data-testid="stSidebarCollapseButton"] button {
-    color: #CBD5E1 !important;
+[data-testid="stSidebarCollapseButton"] button {{
+    color: var(--text-secondary) !important;
     background-color: transparent !important;
-}
+}}
 
-[data-testid="stToolbar"] {
-    color: #94A3B8 !important;
-}
+[data-testid="stToolbar"] {{
+    color: var(--text-muted) !important;
+}}
 
-/* Dark scrollbars */
-::-webkit-scrollbar {
+/* Scrollbars */
+::-webkit-scrollbar {{
     width: 8px;
     height: 8px;
-}
+}}
 
-::-webkit-scrollbar-track {
-    background: #0B0F14;
-}
+::-webkit-scrollbar-track {{
+    background: {t["scrollbar_track"]};
+}}
 
-::-webkit-scrollbar-thumb {
-    background: #273242;
+::-webkit-scrollbar-thumb {{
+    background: {t["scrollbar_thumb"]};
     border-radius: 999px;
-}
+}}
 
-::-webkit-scrollbar-thumb:hover {
-    background: #38475C;
-}
+::-webkit-scrollbar-thumb:hover {{
+    background: {t["scrollbar_thumb_hover"]};
+}}
 
 /* ---------- SIDEBAR ---------- */
 section[data-testid="stSidebar"],
 section[data-testid="stSidebar"] > div,
-[data-testid="stSidebarContent"] {
+[data-testid="stSidebarContent"] {{
     background-color: var(--bg-sidebar) !important;
     color: var(--text-secondary) !important;
-}
+}}
 
-section[data-testid="stSidebar"] {
+section[data-testid="stSidebar"] {{
     border-right: 1px solid var(--border-subtle) !important;
-}
+}}
 
-section[data-testid="stSidebar"] > div {
+section[data-testid="stSidebar"] > div {{
     padding-top: 1.5rem;
     padding-left: 1.15rem;
     padding-right: 1.15rem;
-}
+}}
 
 section[data-testid="stSidebar"] .stMarkdown p,
 section[data-testid="stSidebar"] .stMarkdown div,
-section[data-testid="stSidebar"] label {
+section[data-testid="stSidebar"] label {{
     color: var(--text-secondary);
-}
+}}
 
-.sb-brand {
+.sb-brand {{
     display: flex;
     align-items: center;
     gap: 12px;
     padding-bottom: 1.25rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.15rem;
     border-bottom: 1px solid var(--border-subtle);
-}
+}}
 
-.sb-logo {
+.sb-logo {{
     width: 40px;
     height: 40px;
     border-radius: 11px;
@@ -161,81 +289,89 @@ section[data-testid="stSidebar"] label {
     color: #FFFFFF;
     box-shadow: 0 8px 20px rgba(20, 184, 166, 0.25);
     flex-shrink: 0;
-}
+}}
 
-.sb-title {
+.sb-title {{
     font-size: 18px;
     font-weight: 800;
-    color: #FFFFFF !important;
+    color: var(--text-primary) !important;
     letter-spacing: -0.02em;
     line-height: 1.15;
-}
+}}
 
-.sb-subtitle {
+.sb-subtitle {{
     font-size: 11px;
     color: var(--teal-bright) !important;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     margin-top: 2px;
-}
+}}
 
-.sb-label {
+.sb-label {{
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #64748B !important;
-    margin: 1.2rem 0 0.55rem 0;
-}
+    color: var(--label-subtle) !important;
+    margin: 1.15rem 0 0.5rem 0;
+}}
 
-.sb-card {
+.sb-card {{
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
     padding: 13px 14px;
     margin-bottom: 10px;
-}
+    box-shadow: {t["card_shadow"]};
+}}
 
-.sb-status-row {
+.sb-status-row {{
     display: flex;
     align-items: center;
     gap: 9px;
     font-size: 12.5px;
     font-weight: 600;
-    color: #F1F5F9 !important;
-}
+    color: var(--text-primary) !important;
+}}
 
-.sb-dot {
+.sb-dot {{
     width: 8px;
     height: 8px;
     border-radius: 999px;
-    background: #14B8A6;
-    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.2);
+    background: var(--teal);
+    box-shadow: 0 0 0 4px var(--teal-soft);
     flex-shrink: 0;
-}
+}}
 
-.sb-muted {
+.sb-muted {{
     font-size: 12px;
     color: var(--text-muted) !important;
     margin-top: 6px;
     line-height: 1.5;
-}
+}}
 
-.sb-step {
+.sb-theme-note {{
+    font-size: 11px;
+    color: var(--text-muted) !important;
+    margin-top: 6px;
+    line-height: 1.4;
+}}
+
+.sb-step {{
     display: flex;
     align-items: flex-start;
     gap: 10px;
     padding: 9px 0;
-    border-bottom: 1px solid #1E2733;
-}
+    border-bottom: 1px solid var(--divider);
+}}
 
-.sb-step:last-child {
+.sb-step:last-child {{
     border-bottom: none;
     padding-bottom: 0;
-}
+}}
 
-.sb-step-num {
+.sb-step-num {{
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
     font-weight: 700;
@@ -246,156 +382,156 @@ section[data-testid="stSidebar"] label {
     padding: 2px 6px;
     margin-top: 1px;
     flex-shrink: 0;
-}
+}}
 
-.sb-step-title {
+.sb-step-title {{
     font-size: 12.5px;
     font-weight: 600;
-    color: #F1F5F9 !important;
+    color: var(--text-primary) !important;
     line-height: 1.25;
-}
+}}
 
-.sb-step-meta {
+.sb-step-meta {{
     font-size: 11px;
     color: var(--text-muted) !important;
     margin-top: 2px;
-}
+}}
 
 /* ---------- HERO HEADER ---------- */
-.hero-shell {
+.hero-shell {{
     background:
-        linear-gradient(135deg, rgba(20, 184, 166, 0.10) 0%, rgba(20, 26, 35, 0.0) 42%),
+        linear-gradient(135deg, {t["hero_grad_start"]} 0%, transparent 44%),
         var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-left: 4px solid var(--teal);
     border-radius: 18px;
     padding: 28px 32px;
     margin-bottom: 24px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    box-shadow: {t["hero_shadow"]};
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 24px;
     flex-wrap: wrap;
-}
+}}
 
-.hero-title-group {
+.hero-title-group {{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-}
+}}
 
-.hero-title {
-    color: #FFFFFF !important;
+.hero-title {{
+    color: {t["title_color"]} !important;
     font-size: 36px !important;
     font-weight: 800 !important;
     letter-spacing: -0.035em !important;
     line-height: 1.12 !important;
     margin: 0 !important;
     padding: 0 !important;
-    text-shadow: 0 2px 20px rgba(20, 184, 166, 0.16);
-}
+    text-shadow: {t["title_shadow"]};
+}}
 
-.hero-accent-line {
+.hero-accent-line {{
     width: 68px;
     height: 3.5px;
     border-radius: 999px;
     background: linear-gradient(90deg, #2DD4BF 0%, #0D9488 100%);
     margin-top: 12px;
     margin-bottom: 12px;
-    box-shadow: 0 0 14px rgba(45, 212, 191, 0.45);
-}
+    box-shadow: 0 0 14px var(--teal-glow);
+}}
 
-.hero-subtitle {
-    color: #9FB0C4;
+.hero-subtitle {{
+    color: var(--text-secondary);
     font-size: 14.5px;
     font-weight: 400;
     line-height: 1.5;
     max-width: 620px;
-}
+}}
 
-.hero-stats {
+.hero-stats {{
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
-}
+}}
 
-.hero-stat-pill {
+.hero-stat-pill {{
     background: var(--bg-input);
     border: 1px solid var(--border-subtle);
     border-radius: 12px;
     padding: 11px 16px;
     min-width: 116px;
-}
+}}
 
-.hero-stat-label {
+.hero-stat-label {{
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: #64748B;
-}
+    color: var(--label-subtle);
+}}
 
-.hero-stat-value {
+.hero-stat-value {{
     font-family: 'JetBrains Mono', monospace;
     font-size: 15px;
     font-weight: 700;
     color: var(--teal-bright);
     margin-top: 3px;
-}
+}}
 
 /* ---------- FORM WRAPPER & CARDS ---------- */
-div[data-testid="stForm"] {
+div[data-testid="stForm"] {{
     border: none !important;
     padding: 0 !important;
     background: transparent !important;
-}
+}}
 
-div[data-testid="stVerticalBlockBorderWrapper"] {
+div[data-testid="stVerticalBlockBorderWrapper"] {{
     background-color: var(--bg-card) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: 16px !important;
     padding: 20px 22px !important;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
-}
+    box-shadow: {t["card_shadow"]} !important;
+}}
 
-.workspace-bar {
+.workspace-bar {{
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     margin-bottom: 12px;
     padding-bottom: 4px;
-}
+}}
 
-.workspace-title {
+.workspace-title {{
     color: var(--text-primary);
     font-size: 16.5px;
     font-weight: 700;
     letter-spacing: -0.02em;
-}
+}}
 
-.workspace-sub {
+.workspace-sub {{
     color: var(--text-muted);
     font-size: 12.5px;
     font-weight: 500;
-}
+}}
 
-.card-header {
+.card-header {{
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding-bottom: 13px;
     margin-bottom: 15px;
-    border-bottom: 1px solid #1F2937;
-}
+    border-bottom: 1px solid var(--divider);
+}}
 
-.card-header-left {
+.card-header-left {{
     display: flex;
     align-items: center;
     gap: 11px;
-}
+}}
 
-.step-badge {
+.step-badge {{
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 700;
@@ -405,137 +541,133 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     border-radius: 8px;
     padding: 4px 8px;
     flex-shrink: 0;
-}
+}}
 
-.section-heading {
-    color: #F8FAFC;
+.section-heading {{
+    color: var(--text-primary);
     font-size: 15.5px;
     font-weight: 700;
     letter-spacing: -0.01em;
     line-height: 1.2;
-}
+}}
 
-.section-description {
+.section-description {{
     color: var(--text-muted);
     font-size: 12px;
     margin-top: 2px;
-}
+}}
 
-.section-chip {
+.section-chip {{
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     font-weight: 600;
-    color: #9FB0C4;
+    color: var(--text-secondary);
     background: var(--bg-input);
     border: 1px solid var(--border-subtle);
     border-radius: 999px;
     padding: 3px 9px;
     white-space: nowrap;
-}
+}}
 
-/* ---------- ALL INPUT CONTROLS (DARK UNIFIED) ---------- */
+/* ---------- ALL INPUT CONTROLS ---------- */
 div[data-testid="stWidgetLabel"],
 div[data-testid="stWidgetLabel"] label,
-div[data-testid="stWidgetLabel"] p {
-    color: #CBD5E1 !important;
+div[data-testid="stWidgetLabel"] p {{
+    color: var(--text-secondary) !important;
     font-size: 12.5px !important;
     font-weight: 600 !important;
     letter-spacing: 0.005em;
-}
+}}
 
-/* Selectbox, text input, number input containers */
 div[data-baseweb="select"],
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"],
 div[data-baseweb="input"] > div,
 div[data-baseweb="base-input"],
-div[data-testid="stNumberInputContainer"] {
+div[data-testid="stNumberInputContainer"] {{
     background-color: var(--bg-input) !important;
     border-color: var(--border-strong) !important;
     color: var(--text-primary) !important;
-}
+}}
 
 div[data-baseweb="select"] > div,
 div[data-baseweb="input"] > div,
-div[data-testid="stNumberInputContainer"] {
+div[data-testid="stNumberInputContainer"] {{
     border-width: 1px !important;
     border-style: solid !important;
     border-radius: 9px !important;
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
+}}
 
-/* Prevent inner white input backgrounds */
 div[data-baseweb="input"] input,
 div[data-baseweb="base-input"] input,
 div[data-baseweb="select"] input,
 div[data-testid="stNumberInput"] input,
-div[data-testid="stTextInput"] input {
+div[data-testid="stTextInput"] input {{
     background-color: transparent !important;
     color: var(--text-primary) !important;
     -webkit-text-fill-color: var(--text-primary) !important;
     caret-color: var(--teal-bright) !important;
     font-size: 13.5px !important;
     font-weight: 500 !important;
-}
+}}
 
 div[data-baseweb="select"] span,
-div[data-baseweb="select"] div[value] {
+div[data-baseweb="select"] div[value] {{
     color: var(--text-primary) !important;
     font-size: 13.5px !important;
     font-weight: 500 !important;
-}
+}}
 
-/* Hover & focus states */
 div[data-baseweb="select"] > div:hover,
 div[data-baseweb="input"] > div:hover,
-div[data-testid="stNumberInputContainer"]:hover {
-    border-color: #4A5D78 !important;
-    background-color: #121822 !important;
-}
+div[data-testid="stNumberInputContainer"]:hover {{
+    border-color: var(--border-hover) !important;
+    background-color: var(--bg-input-hover) !important;
+}}
 
 div[data-baseweb="select"] > div:focus-within,
 div[data-baseweb="input"] > div:focus-within,
-div[data-testid="stNumberInputContainer"]:focus-within {
+div[data-testid="stNumberInputContainer"]:focus-within {{
     border-color: var(--teal) !important;
-    background-color: #121822 !important;
-    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.22) !important;
-}
+    background-color: var(--bg-input-hover) !important;
+    box-shadow: 0 0 0 3px var(--teal-focus-ring) !important;
+}}
 
-/* Selectbox dropdown icons */
-div[data-baseweb="select"] svg {
-    fill: #94A3B8 !important;
-    color: #94A3B8 !important;
-}
+div[data-baseweb="select"] svg {{
+    fill: var(--text-muted) !important;
+    color: var(--text-muted) !important;
+}}
 
 /* Number input +/- buttons */
 div[data-baseweb="input"] button,
 div[data-testid="stNumberInput"] button,
 button[data-testid="stNumberInputStepDown"],
-button[data-testid="stNumberInputStepUp"] {
-    background-color: #161D28 !important;
-    color: #CBD5E1 !important;
+button[data-testid="stNumberInputStepUp"] {{
+    background-color: var(--bg-step-btn) !important;
+    color: var(--text-secondary) !important;
     border-color: var(--border-subtle) !important;
-}
+}}
 
 div[data-testid="stNumberInput"] button svg,
-div[data-baseweb="input"] button svg {
-    fill: #CBD5E1 !important;
-    color: #CBD5E1 !important;
-}
+div[data-baseweb="input"] button svg {{
+    fill: var(--text-secondary) !important;
+    color: var(--text-secondary) !important;
+}}
 
 div[data-baseweb="input"] button:hover,
 div[data-testid="stNumberInput"] button:hover,
 button[data-testid="stNumberInputStepDown"]:hover,
-button[data-testid="stNumberInputStepUp"]:hover {
-    background-color: #1F2A38 !important;
+button[data-testid="stNumberInputStepUp"]:hover {{
+    background-color: var(--bg-step-btn-hover) !important;
     color: var(--teal-bright) !important;
-}
+}}
 
 div[data-testid="stNumberInput"] button:hover svg,
-div[data-baseweb="input"] button:hover svg {
+div[data-baseweb="input"] button:hover svg {{
     fill: var(--teal-bright) !important;
     color: var(--teal-bright) !important;
-}
+}}
 
 /* ---------- DROPDOWN POPOVERS & MENUS (PORTAL LEVEL) ---------- */
 div[data-baseweb="popover"],
@@ -543,45 +675,45 @@ div[data-baseweb="popover"] > div,
 div[data-baseweb="popover"] > div > div,
 div[data-baseweb="menu"],
 ul[role="listbox"],
-ul[data-baseweb="menu"] {
+ul[data-baseweb="menu"] {{
     background-color: var(--bg-popover) !important;
     color: var(--text-primary) !important;
     border-color: var(--border-strong) !important;
-}
+}}
 
-div[data-baseweb="popover"] {
+div[data-baseweb="popover"] {{
     border-radius: 10px !important;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6) !important;
-}
+    box-shadow: {t["popover_shadow"]} !important;
+}}
 
 div[data-baseweb="popover"] li,
 ul[role="listbox"] li,
 li[role="option"],
-li[data-baseweb="option"] {
+li[data-baseweb="option"] {{
     background-color: var(--bg-popover) !important;
-    color: #E2E8F0 !important;
+    color: var(--text-primary) !important;
     font-size: 13.5px !important;
-}
+}}
 
 div[data-baseweb="popover"] li:hover,
 ul[role="listbox"] li:hover,
 li[role="option"]:hover,
-li[data-baseweb="option"]:hover {
-    background-color: #202B3A !important;
-    color: #FFFFFF !important;
-}
+li[data-baseweb="option"]:hover {{
+    background-color: var(--bg-popover-hover) !important;
+    color: var(--text-primary) !important;
+}}
 
 li[role="option"][aria-selected="true"],
-li[data-baseweb="option"][aria-selected="true"] {
-    background-color: rgba(20, 184, 166, 0.18) !important;
+li[data-baseweb="option"][aria-selected="true"] {{
+    background-color: {t["selected_option_bg"]} !important;
     color: var(--teal-bright) !important;
     font-weight: 600 !important;
-}
+}}
 
 /* ---------- PRIMARY ACTION BUTTON ---------- */
 div.stButton > button,
-div[data-testid="stFormSubmitButton"] > button {
-    background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%) !important;
+div[data-testid="stFormSubmitButton"] > button {{
+    background: {t["btn_grad"]} !important;
     color: #FFFFFF !important;
     border: 1px solid rgba(45, 212, 191, 0.35) !important;
     border-radius: 11px !important;
@@ -589,33 +721,33 @@ div[data-testid="stFormSubmitButton"] > button {
     font-size: 15px !important;
     font-weight: 700 !important;
     letter-spacing: -0.01em !important;
-    box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28) !important;
+    box-shadow: {t["btn_shadow"]} !important;
     transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
     margin-top: 6px;
-}
+}}
 
 div.stButton > button p,
-div[data-testid="stFormSubmitButton"] > button p {
+div[data-testid="stFormSubmitButton"] > button p {{
     color: #FFFFFF !important;
     font-weight: 700 !important;
-}
+}}
 
 div.stButton > button:hover,
-div[data-testid="stFormSubmitButton"] > button:hover {
-    background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%) !important;
+div[data-testid="stFormSubmitButton"] > button:hover {{
+    background: {t["btn_grad_hover"]} !important;
     border-color: rgba(45, 212, 191, 0.55) !important;
     transform: translateY(-1px);
-    box-shadow: 0 14px 28px rgba(20, 184, 166, 0.35) !important;
+    box-shadow: {t["btn_shadow_hover"]} !important;
     color: #FFFFFF !important;
-}
+}}
 
 div.stButton > button:active,
-div[data-testid="stFormSubmitButton"] > button:active {
+div[data-testid="stFormSubmitButton"] > button:active {{
     transform: translateY(0);
-}
+}}
 
 /* ---------- RESULT PANEL ---------- */
-.result-badge-risk {
+.result-badge-risk {{
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -628,9 +760,9 @@ div[data-testid="stFormSubmitButton"] > button:active {
     border: 1px solid var(--risk-border);
     padding: 4px 10px;
     border-radius: 999px;
-}
+}}
 
-.result-badge-safe {
+.result-badge-safe {{
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -643,9 +775,9 @@ div[data-testid="stFormSubmitButton"] > button:active {
     border: 1px solid var(--safe-border);
     padding: 4px 10px;
     border-radius: 999px;
-}
+}}
 
-.result-badge-idle {
+.result-badge-idle {{
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -658,115 +790,115 @@ div[data-testid="stFormSubmitButton"] > button:active {
     border: 1px solid var(--teal-border);
     padding: 4px 10px;
     border-radius: 999px;
-}
+}}
 
-.gauge-wrap {
+.gauge-wrap {{
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 18px 8px 10px 8px;
-}
+}}
 
-.result-label {
+.result-label {{
     color: var(--text-muted);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-}
+}}
 
-.result-value {
+.result-value {{
     font-family: 'JetBrains Mono', monospace;
     color: var(--text-primary);
     font-size: 28px;
     font-weight: 700;
     letter-spacing: -0.02em;
     margin-top: 2px;
-}
+}}
 
-.result-caption {
+.result-caption {{
     color: var(--text-secondary);
     font-size: 12.5px;
     line-height: 1.5;
     margin-top: 4px;
     text-align: center;
-}
+}}
 
-.idle-title {
-    color: #F8FAFC;
+.idle-title {{
+    color: var(--text-primary);
     font-size: 17px;
     font-weight: 700;
     margin-top: 12px;
     text-align: center;
-}
+}}
 
-.idle-text {
+.idle-text {{
     color: var(--text-muted);
     font-size: 13px;
     line-height: 1.55;
     text-align: center;
     max-width: 300px;
     margin: 6px auto 14px auto;
-}
+}}
 
-.idle-text strong {
-    color: #E2E8F0;
-}
+.idle-text strong {{
+    color: var(--text-primary);
+}}
 
-.snapshot-grid {
+.snapshot-grid {{
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 9px;
     margin-top: 16px;
-}
+}}
 
-.snapshot-item {
+.snapshot-item {{
     background: var(--bg-input);
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
     padding: 9px 11px;
-}
+}}
 
-.snapshot-k {
+.snapshot-k {{
     font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #64748B;
-}
+    color: var(--label-subtle);
+}}
 
-.snapshot-v {
+.snapshot-v {{
     font-size: 13px;
     font-weight: 600;
-    color: #F1F5F9;
+    color: var(--text-primary);
     margin-top: 2px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
+}}
 
-.check-list {
+.check-list {{
     margin-top: 14px;
-    border-top: 1px solid #1F2937;
+    border-top: 1px solid var(--divider);
     padding-top: 12px;
-}
+}}
 
-.check-row {
+.check-row {{
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 8px 0;
     font-size: 12.5px;
-    color: #CBD5E1;
-    border-bottom: 1px dashed #253041;
-}
+    color: var(--text-secondary);
+    border-bottom: 1px dashed var(--border-subtle);
+}}
 
-.check-row:last-child {
+.check-row:last-child {{
     border-bottom: none;
-}
+}}
 
-.check-tag {
+.check-tag {{
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 600;
@@ -775,59 +907,59 @@ div[data-testid="stFormSubmitButton"] > button:active {
     border: 1px solid var(--teal-border);
     border-radius: 6px;
     padding: 2px 7px;
-}
+}}
 
-/* Native alerts & progress bar (dark mode safe) */
-div[data-testid="stAlert"] {
+/* Native alerts & progress bar */
+div[data-testid="stAlert"] {{
     border-radius: 11px !important;
     margin-top: 10px !important;
     margin-bottom: 8px !important;
-}
+}}
 
 div[data-testid="stAlert"] > div,
-div[data-testid="stAlertContainer"] {
+div[data-testid="stAlertContainer"] {{
     border-radius: 11px !important;
     padding: 12px 14px !important;
     font-weight: 600 !important;
     font-size: 13.5px !important;
-}
+}}
 
-div[data-testid="stProgress"] {
+div[data-testid="stProgress"] {{
     margin-top: 8px !important;
-}
+}}
 
 div[data-testid="stProgress"] > div > div,
-div[data-testid="stProgress"] [role="progressbar"] {
-    background-color: #1F2937 !important;
+div[data-testid="stProgress"] [role="progressbar"] {{
+    background-color: {t["progress_track"]} !important;
     border-radius: 999px !important;
     height: 9px !important;
-}
+}}
 
 div[data-testid="stProgress"] > div > div > div > div,
-div[data-testid="stProgress"] [role="progressbar"] > div {
+div[data-testid="stProgress"] [role="progressbar"] > div {{
     border-radius: 999px !important;
     background-color: var(--teal) !important;
-}
+}}
 
 /* Horizontal dividers */
-hr {
+hr {{
     border-color: var(--border-subtle) !important;
-}
+}}
 
 /* ---------- FOOTER ---------- */
-.footer {
+.footer {{
     text-align: center;
-    color: #64748B;
+    color: var(--text-muted);
     font-size: 12.5px;
     padding-top: 24px;
     padding-bottom: 6px;
     margin-top: 22px;
     border-top: 1px solid var(--border-subtle);
-}
+}}
 
-.footer strong {
+.footer strong {{
     color: var(--teal-bright);
-}
+}}
 </style>
 """,
     unsafe_allow_html=True
@@ -847,7 +979,7 @@ def load_model():
 model, feature_columns = load_model()
 
 # =====================================================
-# SIDEBAR NAVIGATION
+# SIDEBAR NAVIGATION & THEME SELECTOR
 # =====================================================
 
 with st.sidebar:
@@ -860,6 +992,29 @@ with st.sidebar:
 <div class="sb-subtitle">Retention Suite</div>
 </div>
 </div>
+
+<div class="sb-label">Appearance</div>
+""",
+        unsafe_allow_html=True
+    )
+
+    st.selectbox(
+        "Theme",
+        ["Light Mode", "Dark Mode", "System Default"],
+        index=2,
+        key="theme_mode",
+        label_visibility="collapsed"
+    )
+
+    theme_note = (
+        "Follows Dark Mode appearance."
+        if theme_mode == "System Default"
+        else f"{theme_mode} is active."
+    )
+
+    st.markdown(
+        f"""
+<div class="sb-theme-note">{theme_note}</div>
 
 <div class="sb-label">Status</div>
 <div class="sb-card">
@@ -1255,13 +1410,13 @@ with result_col:
 
             probability_percentage = churn_probability * 100
 
-            # Visual styling tokens derived strictly from prediction
+            # Visual styling tokens derived strictly from prediction & active theme
             is_churn = prediction == "Yes"
-            ring_color = "#EF4444" if is_churn else "#10B981"
-            track_color = "rgba(239, 68, 68, 0.18)" if is_churn else "rgba(16, 185, 129, 0.18)"
-            alert_bg = "rgba(239, 68, 68, 0.12)" if is_churn else "rgba(16, 185, 129, 0.12)"
-            alert_border = "rgba(248, 113, 113, 0.36)" if is_churn else "rgba(52, 211, 153, 0.36)"
-            alert_text = "#FCA5A5" if is_churn else "#6EE7B7"
+            ring_color = t["risk_accent"] if is_churn else t["safe_accent"]
+            track_color = t["risk_track"] if is_churn else t["safe_track"]
+            alert_bg = t["risk_bg"] if is_churn else t["safe_bg"]
+            alert_border = t["risk_border"] if is_churn else t["safe_border"]
+            alert_text = t["risk_fg"] if is_churn else t["safe_fg"]
             badge_html = (
                 '<span class="result-badge-risk">● Churn Risk</span>'
                 if is_churn
@@ -1308,9 +1463,9 @@ stroke-dasharray="{circumference:.2f}"
 stroke-dashoffset="{dash_offset:.2f}"
 transform="rotate(-90 70 70)" />
 <text x="70" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace"
-font-size="22" font-weight="700" fill="#F8FAFC">{probability_percentage:.2f}%</text>
+font-size="22" font-weight="700" fill="{t["text_primary"]}">{probability_percentage:.2f}%</text>
 <text x="70" y="86" text-anchor="middle" font-family="Inter, sans-serif"
-font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#8B9BB0">CHURN PROBABILITY</text>
+font-size="8.5" font-weight="700" letter-spacing="0.9" fill="{t["text_muted"]}">CHURN PROBABILITY</text>
 </svg>
 </div>
 """,
@@ -1386,9 +1541,9 @@ font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#8B9BB0">CHURN PROB
         else:
 
             is_churn = prediction == "Yes"
-            alert_bg = "rgba(239, 68, 68, 0.12)" if is_churn else "rgba(16, 185, 129, 0.12)"
-            alert_border = "rgba(248, 113, 113, 0.36)" if is_churn else "rgba(52, 211, 153, 0.36)"
-            alert_text = "#FCA5A5" if is_churn else "#6EE7B7"
+            alert_bg = t["risk_bg"] if is_churn else t["safe_bg"]
+            alert_border = t["risk_border"] if is_churn else t["safe_border"]
+            alert_text = t["risk_fg"] if is_churn else t["safe_fg"]
 
             with st.container(border=True):
 
@@ -1403,6 +1558,10 @@ div[data-testid="stAlertContainer"] {{
 }}
 div[data-testid="stAlert"] p,
 div[data-testid="stAlert"] div {{
+    color: {alert_text} !important;
+}}
+div[data-testid="stAlert"] svg {{
+    fill: {alert_text} !important;
     color: {alert_text} !important;
 }}
 </style>
@@ -1450,18 +1609,18 @@ div[data-testid="stAlert"] div {{
         with st.container(border=True):
 
             st.markdown(
-                """
+                f"""
 <div style="display:flex; justify-content:space-between; align-items:center;">
 <div class="result-label">ASSESSMENT PANEL</div>
 <span class="result-badge-idle">● Awaiting Input</span>
 </div>
 <div class="gauge-wrap" style="padding-top:24px;">
 <svg width="164" height="164" viewBox="0 0 140 140">
-<circle cx="70" cy="70" r="58" fill="none" stroke="#263242" stroke-width="10" stroke-dasharray="6 6" />
+<circle cx="70" cy="70" r="58" fill="none" stroke="{t["idle_ring"]}" stroke-width="10" stroke-dasharray="6 6" />
 <text x="70" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace"
-font-size="24" font-weight="700" fill="#64748B">--%</text>
+font-size="24" font-weight="700" fill="{t["idle_num"]}">--%</text>
 <text x="70" y="86" text-anchor="middle" font-family="Inter, sans-serif"
-font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#64748B">CHURN PROBABILITY</text>
+font-size="8.5" font-weight="700" letter-spacing="0.9" fill="{t["idle_num"]}">CHURN PROBABILITY</text>
 </svg>
 </div>
 <div class="idle-title">Ready to Score Customer</div>
