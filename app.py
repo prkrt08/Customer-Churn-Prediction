@@ -1,36 +1,37 @@
-                else:
-                    st.success("✅ This customer is likely to stay.")
-                    st.markdown(
-                        '<div class="result-label">Customer is predicted to stay.</div>',
-                        unsafe_allow_html=True,
-                    )
-
-            with col2:
-                st.markdown(
-                    '<div class="result-label">CHURN PROBABILITY</div>',
-                    unsafe_allow_html=True,
-                )
-                st.markdown(
-                    f'<div class="result-value">{probability_percentage:.2f}%</div>',
-                    unsafe_allow_html=True,
-                )
-                st.progress(float(churn_probability))
-    else:
-        with st.container(border=True):
-            if prediction == "Yes":
-                st.error("⚠️ This customer is likely to churn.")
-            else:
-                st.success("✅ This customer is likely to stay.")
+import streamlit as st
+import pandas as pd
+import joblib
 
 # =====================================================
-# FOOTER
+# PAGE CONFIGURATION
+# =====================================================
+st.set_page_config(
+    page_title="ChurnIQ | Customer Churn Prediction",
+    page_icon="📊",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+# =====================================================
+# CUSTOM PROFESSIONAL DESIGN
 # =====================================================
 st.markdown(
     """
-    <div class="footer">
-        Customer Churn Prediction | Machine Learning Project<br>
-        Built with Python, Scikit-learn and Streamlit
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+    <style>
+    .stApp {
+        background-color: #F5F7FB;
+        color: #172B4D;
+    }
+    .block-container {
+        max-width: 1450px;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+    header[data-testid="stHeader"] {
+        background: transparent;
+    }
+    .section-heading {
+        color: #173B70;
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 5px;
