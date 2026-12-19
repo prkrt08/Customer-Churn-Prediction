@@ -162,9 +162,9 @@ div[data-testid="stFormSubmitButton"] > button\:hover {
 
 @st.cache_resource
 def load_model():
-model = joblib.load("customer_churn_model.pkl")
-feature_columns = joblib.load("feature_columns.pkl")
-return model, feature_columns
+    model = joblib.load("customer_churn_model.pkl")
+    feature_columns = joblib.load("feature_columns.pkl")
+    return model, feature_columns
 
 model, feature_columns = load_model()
 
