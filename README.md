@@ -5,6 +5,12 @@ A machine learning project that predicts whether a telecom customer is likely to
 
 The project uses customer information, service details, contract information, and billing details to predict customer churn.
 
+
+## Live Demo
+
+🚀 **Try the application:** [Customer Churn Prediction](https://customer-churn-prediction-7smk.onrender.com)
+
+
 ## Objective
 - Predict customer churn using machine learning.
 - Identify customers who are likely to leave.
