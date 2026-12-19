@@ -14,7 +14,7 @@ st.set_page_config(
 )
 
 # =====================================================
-# CUSTOM EXECUTIVE UI DESIGN
+# CUSTOM UNIFIED DARK MODE DESIGN
 # =====================================================
 
 st.markdown(
@@ -23,36 +23,53 @@ st.markdown(
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
 :root {
-    --bg-canvas: #F3F5F9;
-    --bg-surface: #FFFFFF;
-    --bg-sidebar: #0B1220;
-    --bg-sidebar-card: #131D31;
-    --text-primary: #0F172A;
-    --text-secondary: #475569;
-    --text-muted: #64748B;
-    --border-subtle: #E2E8F0;
-    --border-strong: #CBD5E1;
-    --accent: #4F46E5;
-    --accent-hover: #4338CA;
-    --accent-soft: #EEF2FF;
-    --risk-fg: #DC2626;
-    --risk-bg: #FEF2F2;
-    --risk-border: #FECACA;
-    --safe-fg: #059669;
-    --safe-bg: #ECFDF5;
-    --safe-border: #A7F3D0;
+    color-scheme: dark;
+    --bg-canvas: #0B0F14;
+    --bg-sidebar: #0E131A;
+    --bg-card: #141A23;
+    --bg-card-hover: #18202B;
+    --bg-input: #0F141C;
+    --bg-popover: #161D27;
+    --border-subtle: #232D3B;
+    --border-strong: #324054;
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --text-muted: #8B9BB0;
+    --teal: #14B8A6;
+    --teal-bright: #2DD4BF;
+    --teal-deep: #0F766E;
+    --teal-soft: rgba(20, 184, 166, 0.14);
+    --teal-border: rgba(45, 212, 191, 0.32);
+    --risk-fg: #FCA5A5;
+    --risk-accent: #EF4444;
+    --risk-bg: rgba(239, 68, 68, 0.12);
+    --risk-border: rgba(248, 113, 113, 0.36);
+    --safe-fg: #6EE7B7;
+    --safe-accent: #10B981;
+    --safe-bg: rgba(16, 185, 129, 0.12);
+    --safe-border: rgba(52, 211, 153, 0.36);
 }
 
+/* ---------- GLOBAL DARK CANVAS ---------- */
 html, body, [class*="css"], .stApp {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    color-scheme: dark !important;
+}
+
+html, body, .stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stAppViewContainer"] > .main,
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {
+    background-color: var(--bg-canvas) !important;
+    color: var(--text-primary) !important;
 }
 
 .stApp {
     background:
-        radial-gradient(circle at 12% 0%, rgba(79, 70, 229, 0.06), transparent 36%),
-        radial-gradient(circle at 88% 4%, rgba(16, 185, 129, 0.05), transparent 32%),
-        var(--bg-canvas);
-    color: var(--text-primary);
+        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 4%, rgba(13, 148, 136, 0.06), transparent 32%),
+        var(--bg-canvas) !important;
 }
 
 .block-container {
@@ -63,14 +80,52 @@ html, body, [class*="css"], .stApp {
     padding-right: 2rem;
 }
 
+/* Top header toolbar & sidebar toggle */
 header[data-testid="stHeader"] {
-    background: transparent !important;
+    background-color: transparent !important;
+}
+
+header[data-testid="stHeader"] button,
+[data-testid="collapsedControl"],
+[data-testid="collapsedControl"] button,
+[data-testid="stSidebarCollapseButton"] button {
+    color: #CBD5E1 !important;
+    background-color: transparent !important;
+}
+
+[data-testid="stToolbar"] {
+    color: #94A3B8 !important;
+}
+
+/* Dark scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B0F14;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #273242;
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #38475C;
 }
 
 /* ---------- SIDEBAR ---------- */
+section[data-testid="stSidebar"],
+section[data-testid="stSidebar"] > div,
+[data-testid="stSidebarContent"] {
+    background-color: var(--bg-sidebar) !important;
+    color: var(--text-secondary) !important;
+}
+
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0B1220 0%, #0F172A 100%) !important;
-    border-right: 1px solid rgba(148, 163, 184, 0.14);
+    border-right: 1px solid var(--border-subtle) !important;
 }
 
 section[data-testid="stSidebar"] > div {
@@ -82,7 +137,7 @@ section[data-testid="stSidebar"] > div {
 section[data-testid="stSidebar"] .stMarkdown p,
 section[data-testid="stSidebar"] .stMarkdown div,
 section[data-testid="stSidebar"] label {
-    color: #CBD5E1;
+    color: var(--text-secondary);
 }
 
 .sb-brand {
@@ -91,20 +146,20 @@ section[data-testid="stSidebar"] label {
     gap: 12px;
     padding-bottom: 1.25rem;
     margin-bottom: 1.25rem;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .sb-logo {
     width: 40px;
     height: 40px;
     border-radius: 11px;
-    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    background: linear-gradient(135deg, #14B8A6 0%, #0F766E 100%);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 19px;
     color: #FFFFFF;
-    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35);
+    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.25);
     flex-shrink: 0;
 }
 
@@ -118,24 +173,25 @@ section[data-testid="stSidebar"] label {
 
 .sb-subtitle {
     font-size: 11px;
-    color: #94A3B8 !important;
-    font-weight: 500;
-    letter-spacing: 0.04em;
+    color: var(--teal-bright) !important;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+    margin-top: 2px;
 }
 
 .sb-label {
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #64748B !important;
-    margin: 1.1rem 0 0.55rem 0;
+    margin: 1.2rem 0 0.55rem 0;
 }
 
 .sb-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
     border-radius: 12px;
     padding: 13px 14px;
     margin-bottom: 10px;
@@ -144,34 +200,34 @@ section[data-testid="stSidebar"] label {
 .sb-status-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     font-size: 12.5px;
     font-weight: 600;
-    color: #E2E8F0 !important;
+    color: #F1F5F9 !important;
 }
 
 .sb-dot {
     width: 8px;
     height: 8px;
     border-radius: 999px;
-    background: #10B981;
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+    background: #14B8A6;
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.2);
     flex-shrink: 0;
 }
 
 .sb-muted {
-    font-size: 11.5px;
-    color: #94A3B8 !important;
+    font-size: 12px;
+    color: var(--text-muted) !important;
     margin-top: 6px;
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
 .sb-step {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    padding: 9px 0;
+    border-bottom: 1px solid #1E2733;
 }
 
 .sb-step:last-child {
@@ -183,9 +239,9 @@ section[data-testid="stSidebar"] label {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
     font-weight: 700;
-    color: #A5B4FC !important;
-    background: rgba(79, 70, 229, 0.2);
-    border: 1px solid rgba(129, 140, 248, 0.25);
+    color: var(--teal-bright) !important;
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
     border-radius: 6px;
     padding: 2px 6px;
     margin-top: 1px;
@@ -195,73 +251,66 @@ section[data-testid="stSidebar"] label {
 .sb-step-title {
     font-size: 12.5px;
     font-weight: 600;
-    color: #E2E8F0 !important;
+    color: #F1F5F9 !important;
     line-height: 1.25;
 }
 
 .sb-step-meta {
     font-size: 11px;
-    color: #94A3B8 !important;
+    color: var(--text-muted) !important;
     margin-top: 2px;
-}
-
-.sb-artifact {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px;
-    color: #CBD5E1 !important;
-    background: rgba(15, 23, 42, 0.65);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-radius: 7px;
-    padding: 6px 9px;
-    margin-top: 6px;
-    word-break: break-all;
 }
 
 /* ---------- HERO HEADER ---------- */
 .hero-shell {
-    background: linear-gradient(125deg, #0F172A 0%, #1E293B 58%, #312E81 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background:
+        linear-gradient(135deg, rgba(20, 184, 166, 0.10) 0%, rgba(20, 26, 35, 0.0) 42%),
+        var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--teal);
     border-radius: 18px;
-    padding: 24px 28px;
-    margin-bottom: 22px;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
     flex-wrap: wrap;
 }
 
-.hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #C7D2FE;
-    background: rgba(79, 70, 229, 0.28);
-    border: 1px solid rgba(165, 180, 252, 0.25);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
+.hero-title-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .hero-title {
-    color: #FFFFFF;
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin: 0;
+    color: #FFFFFF !important;
+    font-size: 36px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.035em !important;
+    line-height: 1.12 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-shadow: 0 2px 20px rgba(20, 184, 166, 0.16);
+}
+
+.hero-accent-line {
+    width: 68px;
+    height: 3.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2DD4BF 0%, #0D9488 100%);
+    margin-top: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 14px rgba(45, 212, 191, 0.45);
 }
 
 .hero-subtitle {
-    color: #CBD5E1;
-    font-size: 14px;
+    color: #9FB0C4;
+    font-size: 14.5px;
     font-weight: 400;
-    margin-top: 6px;
+    line-height: 1.5;
     max-width: 620px;
 }
 
@@ -272,30 +321,30 @@ section[data-testid="stSidebar"] label {
 }
 
 .hero-stat-pill {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
     border-radius: 12px;
-    padding: 10px 15px;
-    min-width: 112px;
+    padding: 11px 16px;
+    min-width: 116px;
 }
 
 .hero-stat-label {
     font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-weight: 700;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: #94A3B8;
+    color: #64748B;
 }
 
 .hero-stat-value {
     font-family: 'JetBrains Mono', monospace;
     font-size: 15px;
     font-weight: 700;
-    color: #F8FAFC;
+    color: var(--teal-bright);
     margin-top: 3px;
 }
 
-/* ---------- CLEAN FORM WRAPPER & CARDS ---------- */
+/* ---------- FORM WRAPPER & CARDS ---------- */
 div[data-testid="stForm"] {
     border: none !important;
     padding: 0 !important;
@@ -303,11 +352,11 @@ div[data-testid="stForm"] {
 }
 
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: var(--bg-surface) !important;
+    background-color: var(--bg-card) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: 16px !important;
     padding: 20px 22px !important;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 18px rgba(15, 23, 42, 0.03) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
 }
 
 .workspace-bar {
@@ -315,12 +364,13 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     align-items: baseline;
     justify-content: space-between;
     margin-bottom: 12px;
+    padding-bottom: 4px;
 }
 
 .workspace-title {
     color: var(--text-primary);
-    font-size: 17px;
-    font-weight: 750;
+    font-size: 16.5px;
+    font-weight: 700;
     letter-spacing: -0.02em;
 }
 
@@ -334,9 +384,9 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 12px;
-    margin-bottom: 14px;
-    border-bottom: 1px solid #F1F5F9;
+    padding-bottom: 13px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #1F2937;
 }
 
 .card-header-left {
@@ -349,16 +399,16 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 700;
-    color: #4F46E5;
-    background: #EEF2FF;
-    border: 1px solid #C7D2FE;
+    color: var(--teal-bright);
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
     border-radius: 8px;
     padding: 4px 8px;
     flex-shrink: 0;
 }
 
 .section-heading {
-    color: #0F172A;
+    color: #F8FAFC;
     font-size: 15.5px;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -366,7 +416,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 }
 
 .section-description {
-    color: #64748B;
+    color: var(--text-muted);
     font-size: 12px;
     margin-top: 2px;
 }
@@ -375,91 +425,187 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10.5px;
     font-weight: 600;
-    color: #475569;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    color: #9FB0C4;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
     border-radius: 999px;
     padding: 3px 9px;
     white-space: nowrap;
 }
 
-/* ---------- INPUTS ---------- */
+/* ---------- ALL INPUT CONTROLS (DARK UNIFIED) ---------- */
+div[data-testid="stWidgetLabel"],
 div[data-testid="stWidgetLabel"] label,
 div[data-testid="stWidgetLabel"] p {
-    color: #334155 !important;
+    color: #CBD5E1 !important;
     font-size: 12.5px !important;
     font-weight: 600 !important;
     letter-spacing: 0.005em;
 }
 
+/* Selectbox, text input, number input containers */
+div[data-baseweb="select"],
 div[data-baseweb="select"] > div,
-div[data-baseweb="input"] > div {
-    background-color: #F8FAFC !important;
-    border: 1px solid #CBD5E1 !important;
+div[data-baseweb="input"],
+div[data-baseweb="input"] > div,
+div[data-baseweb="base-input"],
+div[data-testid="stNumberInputContainer"] {
+    background-color: var(--bg-input) !important;
+    border-color: var(--border-strong) !important;
+    color: var(--text-primary) !important;
+}
+
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div,
+div[data-testid="stNumberInputContainer"] {
+    border-width: 1px !important;
+    border-style: solid !important;
     border-radius: 9px !important;
-    color: #0F172A !important;
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-div[data-baseweb="select"] span,
+/* Prevent inner white input backgrounds */
+div[data-baseweb="input"] input,
+div[data-baseweb="base-input"] input,
 div[data-baseweb="select"] input,
-div[data-baseweb="input"] input {
-    color: #0F172A !important;
+div[data-testid="stNumberInput"] input,
+div[data-testid="stTextInput"] input {
+    background-color: transparent !important;
+    color: var(--text-primary) !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    caret-color: var(--teal-bright) !important;
     font-size: 13.5px !important;
     font-weight: 500 !important;
 }
 
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] div[value] {
+    color: var(--text-primary) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+}
+
+/* Hover & focus states */
 div[data-baseweb="select"] > div:hover,
-div[data-baseweb="input"] > div:hover {
-    border-color: #94A3B8 !important;
-    background-color: #FFFFFF !important;
+div[data-baseweb="input"] > div:hover,
+div[data-testid="stNumberInputContainer"]:hover {
+    border-color: #4A5D78 !important;
+    background-color: #121822 !important;
 }
 
 div[data-baseweb="select"] > div:focus-within,
-div[data-baseweb="input"] > div:focus-within {
-    border-color: var(--accent) !important;
-    background-color: #FFFFFF !important;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+div[data-baseweb="input"] > div:focus-within,
+div[data-testid="stNumberInputContainer"]:focus-within {
+    border-color: var(--teal) !important;
+    background-color: #121822 !important;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.22) !important;
 }
 
-div[data-baseweb="input"] button {
-    color: #475569 !important;
-    background: transparent !important;
+/* Selectbox dropdown icons */
+div[data-baseweb="select"] svg {
+    fill: #94A3B8 !important;
+    color: #94A3B8 !important;
 }
 
-/* Dropdown menu readability */
-div[data-baseweb="popover"] ul {
-    background-color: #FFFFFF !important;
-    border: 1px solid #E2E8F0 !important;
+/* Number input +/- buttons */
+div[data-baseweb="input"] button,
+div[data-testid="stNumberInput"] button,
+button[data-testid="stNumberInputStepDown"],
+button[data-testid="stNumberInputStepUp"] {
+    background-color: #161D28 !important;
+    color: #CBD5E1 !important;
+    border-color: var(--border-subtle) !important;
+}
+
+div[data-testid="stNumberInput"] button svg,
+div[data-baseweb="input"] button svg {
+    fill: #CBD5E1 !important;
+    color: #CBD5E1 !important;
+}
+
+div[data-baseweb="input"] button:hover,
+div[data-testid="stNumberInput"] button:hover,
+button[data-testid="stNumberInputStepDown"]:hover,
+button[data-testid="stNumberInputStepUp"]:hover {
+    background-color: #1F2A38 !important;
+    color: var(--teal-bright) !important;
+}
+
+div[data-testid="stNumberInput"] button:hover svg,
+div[data-baseweb="input"] button:hover svg {
+    fill: var(--teal-bright) !important;
+    color: var(--teal-bright) !important;
+}
+
+/* ---------- DROPDOWN POPOVERS & MENUS (PORTAL LEVEL) ---------- */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-baseweb="popover"] > div > div,
+div[data-baseweb="menu"],
+ul[role="listbox"],
+ul[data-baseweb="menu"] {
+    background-color: var(--bg-popover) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-strong) !important;
+}
+
+div[data-baseweb="popover"] {
     border-radius: 10px !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6) !important;
 }
 
-div[data-baseweb="popover"] li {
-    color: #0F172A !important;
+div[data-baseweb="popover"] li,
+ul[role="listbox"] li,
+li[role="option"],
+li[data-baseweb="option"] {
+    background-color: var(--bg-popover) !important;
+    color: #E2E8F0 !important;
     font-size: 13.5px !important;
+}
+
+div[data-baseweb="popover"] li:hover,
+ul[role="listbox"] li:hover,
+li[role="option"]:hover,
+li[data-baseweb="option"]:hover {
+    background-color: #202B3A !important;
+    color: #FFFFFF !important;
+}
+
+li[role="option"][aria-selected="true"],
+li[data-baseweb="option"][aria-selected="true"] {
+    background-color: rgba(20, 184, 166, 0.18) !important;
+    color: var(--teal-bright) !important;
+    font-weight: 600 !important;
 }
 
 /* ---------- PRIMARY ACTION BUTTON ---------- */
 div.stButton > button,
 div[data-testid="stFormSubmitButton"] > button {
-    background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%) !important;
+    background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%) !important;
     color: #FFFFFF !important;
-    border: none !important;
+    border: 1px solid rgba(45, 212, 191, 0.35) !important;
     border-radius: 11px !important;
-    min-height: 50px !important;
+    min-height: 52px !important;
     font-size: 15px !important;
-    font-weight: 650 !important;
+    font-weight: 700 !important;
     letter-spacing: -0.01em !important;
-    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25) !important;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease !important;
-    margin-top: 4px;
+    box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28) !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
+    margin-top: 6px;
+}
+
+div.stButton > button p,
+div[data-testid="stFormSubmitButton"] > button p {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
 }
 
 div.stButton > button:hover,
 div[data-testid="stFormSubmitButton"] > button:hover {
-    filter: brightness(1.06);
+    background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%) !important;
+    border-color: rgba(45, 212, 191, 0.55) !important;
     transform: translateY(-1px);
-    box-shadow: 0 12px 24px rgba(79, 70, 229, 0.32) !important;
+    box-shadow: 0 14px 28px rgba(20, 184, 166, 0.35) !important;
     color: #FFFFFF !important;
 }
 
@@ -507,9 +653,9 @@ div[data-testid="stFormSubmitButton"] > button:active {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #4F46E5;
-    background: #EEF2FF;
-    border: 1px solid #C7D2FE;
+    color: var(--teal-bright);
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
     padding: 4px 10px;
     border-radius: 999px;
 }
@@ -523,7 +669,7 @@ div[data-testid="stFormSubmitButton"] > button:active {
 }
 
 .result-label {
-    color: #64748B;
+    color: var(--text-muted);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -532,7 +678,7 @@ div[data-testid="stFormSubmitButton"] > button:active {
 
 .result-value {
     font-family: 'JetBrains Mono', monospace;
-    color: #0F172A;
+    color: var(--text-primary);
     font-size: 28px;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -540,7 +686,7 @@ div[data-testid="stFormSubmitButton"] > button:active {
 }
 
 .result-caption {
-    color: #475569;
+    color: var(--text-secondary);
     font-size: 12.5px;
     line-height: 1.5;
     margin-top: 4px;
@@ -548,15 +694,15 @@ div[data-testid="stFormSubmitButton"] > button:active {
 }
 
 .idle-title {
-    color: #0F172A;
+    color: #F8FAFC;
     font-size: 17px;
-    font-weight: 750;
+    font-weight: 700;
     margin-top: 12px;
     text-align: center;
 }
 
 .idle-text {
-    color: #64748B;
+    color: var(--text-muted);
     font-size: 13px;
     line-height: 1.55;
     text-align: center;
@@ -564,16 +710,20 @@ div[data-testid="stFormSubmitButton"] > button:active {
     margin: 6px auto 14px auto;
 }
 
+.idle-text strong {
+    color: #E2E8F0;
+}
+
 .snapshot-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 9px;
-    margin-top: 14px;
+    margin-top: 16px;
 }
 
 .snapshot-item {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
     border-radius: 10px;
     padding: 9px 11px;
 }
@@ -588,8 +738,8 @@ div[data-testid="stFormSubmitButton"] > button:active {
 
 .snapshot-v {
     font-size: 13px;
-    font-weight: 650;
-    color: #0F172A;
+    font-weight: 600;
+    color: #F1F5F9;
     margin-top: 2px;
     white-space: nowrap;
     overflow: hidden;
@@ -598,7 +748,7 @@ div[data-testid="stFormSubmitButton"] > button:active {
 
 .check-list {
     margin-top: 14px;
-    border-top: 1px solid #F1F5F9;
+    border-top: 1px solid #1F2937;
     padding-top: 12px;
 }
 
@@ -606,10 +756,10 @@ div[data-testid="stFormSubmitButton"] > button:active {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 7px 0;
+    padding: 8px 0;
     font-size: 12.5px;
-    color: #334155;
-    border-bottom: 1px dashed #E2E8F0;
+    color: #CBD5E1;
+    border-bottom: 1px dashed #253041;
 }
 
 .check-row:last-child {
@@ -620,20 +770,26 @@ div[data-testid="stFormSubmitButton"] > button:active {
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 600;
-    color: #4F46E5;
-    background: #EEF2FF;
+    color: var(--teal-bright);
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
     border-radius: 6px;
     padding: 2px 7px;
 }
 
-/* Styled native alerts & progress bar */
+/* Native alerts & progress bar (dark mode safe) */
 div[data-testid="stAlert"] {
+    border-radius: 11px !important;
+    margin-top: 10px !important;
+    margin-bottom: 8px !important;
+}
+
+div[data-testid="stAlert"] > div,
+div[data-testid="stAlertContainer"] {
     border-radius: 11px !important;
     padding: 12px 14px !important;
     font-weight: 600 !important;
     font-size: 13.5px !important;
-    margin-top: 10px !important;
-    margin-bottom: 8px !important;
 }
 
 div[data-testid="stProgress"] {
@@ -642,7 +798,7 @@ div[data-testid="stProgress"] {
 
 div[data-testid="stProgress"] > div > div,
 div[data-testid="stProgress"] [role="progressbar"] {
-    background-color: #E2E8F0 !important;
+    background-color: #1F2937 !important;
     border-radius: 999px !important;
     height: 9px !important;
 }
@@ -650,6 +806,12 @@ div[data-testid="stProgress"] [role="progressbar"] {
 div[data-testid="stProgress"] > div > div > div > div,
 div[data-testid="stProgress"] [role="progressbar"] > div {
     border-radius: 999px !important;
+    background-color: var(--teal) !important;
+}
+
+/* Horizontal dividers */
+hr {
+    border-color: var(--border-subtle) !important;
 }
 
 /* ---------- FOOTER ---------- */
@@ -657,14 +819,14 @@ div[data-testid="stProgress"] [role="progressbar"] > div {
     text-align: center;
     color: #64748B;
     font-size: 12.5px;
-    padding-top: 26px;
+    padding-top: 24px;
     padding-bottom: 6px;
-    margin-top: 18px;
-    border-top: 1px solid #E2E8F0;
+    margin-top: 22px;
+    border-top: 1px solid var(--border-subtle);
 }
 
 .footer strong {
-    color: #334155;
+    color: var(--teal-bright);
 }
 </style>
 """,
@@ -685,7 +847,7 @@ def load_model():
 model, feature_columns = load_model()
 
 # =====================================================
-# SIDEBAR NAVIGATION & MODEL STATUS
+# SIDEBAR NAVIGATION
 # =====================================================
 
 with st.sidebar:
@@ -699,10 +861,10 @@ with st.sidebar:
 </div>
 </div>
 
-<div class="sb-label">System Status</div>
+<div class="sb-label">Status</div>
 <div class="sb-card">
-<div class="sb-status-row"><span class="sb-dot"></span>Model Ready</div>
-<div class="sb-muted">Cached inference artifacts loaded for real-time customer churn scoring.</div>
+<div class="sb-status-row"><span class="sb-dot"></span>Ready for Prediction</div>
+<div class="sb-muted">Complete the customer details to evaluate churn risk in real time.</div>
 </div>
 
 <div class="sb-label">Input Workflow</div>
@@ -736,13 +898,6 @@ with st.sidebar:
 </div>
 </div>
 </div>
-
-<div class="sb-label">Loaded Artifacts</div>
-<div class="sb-card">
-<div class="sb-muted" style="margin-top:0;">Active files powering predictions:</div>
-<div class="sb-artifact">customer_churn_model.pkl</div>
-<div class="sb-artifact">feature_columns.pkl</div>
-</div>
 """,
         unsafe_allow_html=True
     )
@@ -754,9 +909,9 @@ with st.sidebar:
 st.markdown(
     """
 <div class="hero-shell">
-<div>
-<div class="hero-eyebrow">● Machine Learning Application</div>
+<div class="hero-title-group">
 <h1 class="hero-title">Customer Churn Prediction</h1>
+<div class="hero-accent-line"></div>
 <div class="hero-subtitle">Understand customer behavior, evaluate service subscriptions, and identify potential churn risks in a unified assessment workspace.</div>
 </div>
 <div class="hero-stats">
@@ -1102,8 +1257,11 @@ with result_col:
 
             # Visual styling tokens derived strictly from prediction
             is_churn = prediction == "Yes"
-            ring_color = "#DC2626" if is_churn else "#059669"
-            track_color = "#FEE2E2" if is_churn else "#D1FAE5"
+            ring_color = "#EF4444" if is_churn else "#10B981"
+            track_color = "rgba(239, 68, 68, 0.18)" if is_churn else "rgba(16, 185, 129, 0.18)"
+            alert_bg = "rgba(239, 68, 68, 0.12)" if is_churn else "rgba(16, 185, 129, 0.12)"
+            alert_border = "rgba(248, 113, 113, 0.36)" if is_churn else "rgba(52, 211, 153, 0.36)"
+            alert_text = "#FCA5A5" if is_churn else "#6EE7B7"
             badge_html = (
                 '<span class="result-badge-risk">● Churn Risk</span>'
                 if is_churn
@@ -1117,12 +1275,32 @@ with result_col:
 
                 st.markdown(
                     f"""
+<style>
+div[data-testid="stAlert"] > div,
+div[data-testid="stAlertContainer"] {{
+    background-color: {alert_bg} !important;
+    border: 1px solid {alert_border} !important;
+    color: {alert_text} !important;
+}}
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] div {{
+    color: {alert_text} !important;
+}}
+div[data-testid="stAlert"] svg {{
+    fill: {alert_text} !important;
+    color: {alert_text} !important;
+}}
+div[data-testid="stProgress"] > div > div > div > div,
+div[data-testid="stProgress"] [role="progressbar"] > div {{
+    background-color: {ring_color} !important;
+}}
+</style>
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
 <div class="result-label">CUSTOMER STATUS</div>
 {badge_html}
 </div>
 <div class="gauge-wrap">
-<svg width="168" height="168" viewBox="0 0 140 140">
+<svg width="172" height="172" viewBox="0 0 140 140">
 <circle cx="70" cy="70" r="58" fill="none" stroke="{track_color}" stroke-width="11" />
 <circle cx="70" cy="70" r="58" fill="none" stroke="{ring_color}" stroke-width="11"
 stroke-linecap="round"
@@ -1130,9 +1308,9 @@ stroke-dasharray="{circumference:.2f}"
 stroke-dashoffset="{dash_offset:.2f}"
 transform="rotate(-90 70 70)" />
 <text x="70" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace"
-font-size="22" font-weight="700" fill="#0F172A">{probability_percentage:.2f}%</text>
+font-size="22" font-weight="700" fill="#F8FAFC">{probability_percentage:.2f}%</text>
 <text x="70" y="86" text-anchor="middle" font-family="Inter, sans-serif"
-font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#64748B">CHURN PROBABILITY</text>
+font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#8B9BB0">CHURN PROBABILITY</text>
 </svg>
 </div>
 """,
@@ -1163,12 +1341,6 @@ font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#64748B">CHURN PROB
 
                 st.markdown(
                     f"""
-<style>
-div[data-testid="stProgress"] > div > div > div > div,
-div[data-testid="stProgress"] [role="progressbar"] > div {{
-    background-color: {ring_color} !important;
-}}
-</style>
 <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:16px;">
 <div class="result-label">CHURN PROBABILITY</div>
 <div class="result-value" style="font-size:20px; color:{ring_color};">{probability_percentage:.2f}%</div>
@@ -1213,10 +1385,29 @@ div[data-testid="stProgress"] [role="progressbar"] > div {{
 
         else:
 
+            is_churn = prediction == "Yes"
+            alert_bg = "rgba(239, 68, 68, 0.12)" if is_churn else "rgba(16, 185, 129, 0.12)"
+            alert_border = "rgba(248, 113, 113, 0.36)" if is_churn else "rgba(52, 211, 153, 0.36)"
+            alert_text = "#FCA5A5" if is_churn else "#6EE7B7"
+
             with st.container(border=True):
 
                 st.markdown(
-                    '<div class="result-label" style="margin-bottom:8px;">CUSTOMER STATUS</div>',
+                    f"""
+<style>
+div[data-testid="stAlert"] > div,
+div[data-testid="stAlertContainer"] {{
+    background-color: {alert_bg} !important;
+    border: 1px solid {alert_border} !important;
+    color: {alert_text} !important;
+}}
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] div {{
+    color: {alert_text} !important;
+}}
+</style>
+<div class="result-label" style="margin-bottom:8px;">CUSTOMER STATUS</div>
+""",
                     unsafe_allow_html=True
                 )
 
@@ -1265,12 +1456,12 @@ div[data-testid="stProgress"] [role="progressbar"] > div {{
 <span class="result-badge-idle">● Awaiting Input</span>
 </div>
 <div class="gauge-wrap" style="padding-top:24px;">
-<svg width="160" height="160" viewBox="0 0 140 140">
-<circle cx="70" cy="70" r="58" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-dasharray="6 6" />
+<svg width="164" height="164" viewBox="0 0 140 140">
+<circle cx="70" cy="70" r="58" fill="none" stroke="#263242" stroke-width="10" stroke-dasharray="6 6" />
 <text x="70" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace"
-font-size="24" font-weight="700" fill="#94A3B8">--%</text>
+font-size="24" font-weight="700" fill="#64748B">--%</text>
 <text x="70" y="86" text-anchor="middle" font-family="Inter, sans-serif"
-font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#94A3B8">CHURN PROBABILITY</text>
+font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#64748B">CHURN PROBABILITY</text>
 </svg>
 </div>
 <div class="idle-title">Ready to Score Customer</div>
@@ -1300,7 +1491,7 @@ font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#94A3B8">CHURN PROB
 st.markdown(
     """
 <div class="footer">
-<strong>ChurnIQ</strong> · Customer Churn Prediction | Machine Learning Project<br>
+<strong>ChurnIQ</strong> · Customer Churn Prediction<br>
 Built with Python, Scikit-learn and Streamlit
 </div>
 """,
