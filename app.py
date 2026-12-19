@@ -104,45 +104,94 @@ header[data-testid="stHeader"] {
 }
 
 /* ===================================================
-   PREMIUM LEFT SIDEBAR
+   PREMIUM LEFT SIDEBAR (EXPANDED & COLLAPSED)
    =================================================== */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0B1323 0%, #080F1C 100%) !important;
+    background: linear-gradient(180deg, #0B1323 0%, #070E1A 100%) !important;
     border-right: 1px solid var(--border-subtle) !important;
-    min-width: 262px;
-    max-width: 278px;
+    box-shadow: 12px 0 40px -28px rgba(0, 0, 0, 0.85);
+    min-width: 268px;
+    max-width: 282px;
 }
 
 section[data-testid="stSidebar"] > div:first-child {
-    padding: 1.5rem 1.05rem 1.5rem 1.05rem;
+    padding: 0.75rem 1.05rem 1.4rem 1.05rem;
 }
 
+div[data-testid="stSidebarHeader"] {
+    padding: 0.65rem 0.25rem 0.35rem 0.25rem !important;
+    margin-bottom: 0.25rem;
+    min-height: 2.5rem;
+}
+
+div[data-testid="stSidebarUserContent"] {
+    padding-top: 0.25rem !important;
+}
+
+/* Collapse Button (Expanded) & Expand Button (Collapsed) */
 button[data-testid="stSidebarCollapseButton"],
-button[data-testid="collapsedControl"] {
+button[data-testid="collapsedControl"],
+div[data-testid="stSidebarCollapsedControl"] button {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    background: rgba(15, 25, 42, 0.72) !important;
+    border: 1px solid var(--border-subtle) !important;
     color: var(--text-secondary) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.14s ease !important;
+}
+
+button[data-testid="stSidebarCollapseButton"]:hover,
+button[data-testid="collapsedControl"]:hover,
+div[data-testid="stSidebarCollapsedControl"] button:hover {
+    background: var(--teal-soft) !important;
+    border-color: var(--teal-border) !important;
+    color: var(--teal-light) !important;
+    transform: translateY(-1px);
+}
+
+button[data-testid="stSidebarCollapseButton"] svg,
+button[data-testid="collapsedControl"] svg,
+div[data-testid="stSidebarCollapsedControl"] button svg {
+    width: 18px !important;
+    height: 18px !important;
+    color: currentColor !important;
+    fill: currentColor !important;
+}
+
+div[data-testid="stSidebarCollapsedControl"] {
+    top: 0.9rem !important;
+    left: 0.9rem !important;
 }
 
 .sb-brand-card {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 12px 13px;
-    background: linear-gradient(135deg, rgba(20, 184, 166, 0.12) 0%, rgba(15, 25, 42, 0.85) 100%);
-    border: 1px solid rgba(45, 212, 191, 0.22);
-    border-radius: 14px;
-    margin-bottom: 20px;
-    box-shadow: 0 10px 26px -14px rgba(20, 184, 166, 0.35);
+    gap: 14px;
+    padding: 15px 14px;
+    background: linear-gradient(135deg, rgba(20, 184, 166, 0.14) 0%, rgba(15, 25, 42, 0.88) 70%);
+    border: 1px solid rgba(45, 212, 191, 0.24);
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 28px -16px rgba(20, 184, 166, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .brand-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, #2DD4BF 0%, #14B8A6 55%, #0D9488 100%);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #5EEAD4 0%, #14B8A6 48%, #0D9488 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 20px -5px rgba(20, 184, 166, 0.55);
+    box-shadow: 0 10px 22px -6px rgba(20, 184, 166, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     flex-shrink: 0;
 }
 
@@ -152,37 +201,43 @@ button[data-testid="collapsedControl"] {
     border-radius: 9px;
 }
 
+.sb-brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
 .sb-brand-name {
     color: var(--text-heading);
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 800;
-    letter-spacing: 0.03em;
-    line-height: 1.1;
+    letter-spacing: 0.02em;
+    line-height: 1.08;
 }
 
 .sb-brand-tagline {
     color: var(--teal-light);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    margin-top: 3px;
-    opacity: 0.9;
+    margin-top: 4px;
+    opacity: 0.92;
 }
 
 .sb-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, var(--border-subtle) 18%, var(--border-subtle) 82%, transparent 100%);
-    margin: 2px 0 18px 0;
+    background: linear-gradient(90deg, rgba(45, 212, 191, 0.35) 0%, var(--border-subtle) 45%, transparent 100%);
+    margin: 4px 2px 20px 2px;
 }
 
 .sb-section-label {
     color: var(--text-muted);
     font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.11em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    padding: 0 10px 9px 10px;
+    padding: 0 12px 10px 12px;
 }
 
 /* Sidebar Navigation Links */
@@ -193,18 +248,23 @@ section[data-testid="stSidebar"] div[data-testid="stRadio"] > label {
 section[data-testid="stSidebar"] div[data-testid="stRadio"] div[role="radiogroup"] {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
+    background: rgba(15, 25, 42, 0.52);
+    border: 1px solid rgba(28, 43, 66, 0.85);
+    border-radius: 15px;
+    padding: 10px;
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] {
+    position: relative;
     margin: 0 !important;
-    padding: 11px 14px !important;
+    padding: 12px 14px !important;
     border-radius: 11px;
     cursor: pointer;
     border: 1px solid transparent;
     border-left: 3px solid transparent;
     background-color: transparent;
-    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {
@@ -212,19 +272,20 @@ section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] p {
-    color: #9EB0C8 !important;
+    color: #96A8C2 !important;
     font-size: 14.2px !important;
     font-weight: 500 !important;
     letter-spacing: -0.005em;
+    line-height: 1.25 !important;
     margin: 0 !important;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:hover {
     background-color: rgba(255, 255, 255, 0.045);
-    border-color: rgba(44, 66, 99, 0.6);
+    border-color: rgba(45, 212, 191, 0.16);
     transform: translateX(2px);
 }
 
@@ -233,10 +294,10 @@ section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
-    background: linear-gradient(90deg, rgba(45, 212, 191, 0.16) 0%, rgba(20, 184, 166, 0.04) 100%);
-    border-color: rgba(45, 212, 191, 0.22);
+    background: linear-gradient(90deg, rgba(45, 212, 191, 0.18) 0%, rgba(20, 184, 166, 0.05) 100%);
+    border-color: rgba(45, 212, 191, 0.24);
     border-left: 3px solid var(--teal-light);
-    box-shadow: 0 8px 20px -14px rgba(20, 184, 166, 0.6);
+    box-shadow: 0 10px 22px -14px rgba(20, 184, 166, 0.65);
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) p {
@@ -244,28 +305,65 @@ section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="
     font-weight: 650 !important;
 }
 
-.sb-bottom-note {
-    margin-top: 28px;
-    padding: 13px 14px;
-    border-top: 1px solid var(--border-subtle);
-    color: var(--text-muted);
-    font-size: 12px;
-    line-height: 1.5;
+.sb-bottom-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--border-subtle) 18%, var(--border-subtle) 82%, transparent 100%);
+    margin: 26px 2px 18px 2px;
 }
 
-.sb-bottom-note strong {
+.sb-bottom-card {
+    background: rgba(15, 25, 42, 0.60);
+    border: 1px solid rgba(28, 43, 66, 0.85);
+    border-radius: 14px;
+    padding: 15px 15px 14px 15px;
+}
+
+.sb-bottom-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+
+.sb-bottom-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--teal-light);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+    flex-shrink: 0;
+}
+
+.sb-bottom-title {
+    color: var(--text-heading);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.sb-bottom-text {
     color: var(--text-secondary);
-    font-weight: 600;
+    font-size: 12.4px;
+    line-height: 1.58;
+    margin: 0;
 }
 
 /* ===================================================
-   GLOBAL FORM CONTROLS (TRANSPARENT SELECT BOXES)
+   ALL INPUT FIELDS — STRICTLY TRANSPARENT EVERYWHERE
    =================================================== */
 div[data-testid="stWidgetLabel"] p,
 div[data-testid="stForm"] label {
     color: var(--text-primary) !important;
     font-size: 13px !important;
     font-weight: 500 !important;
+    letter-spacing: 0.005em;
+}
+
+/* Select Boxes */
+div[data-baseweb="select"],
+div[data-baseweb="select"] > div > div,
+div[data-baseweb="select"] input {
+    background-color: transparent !important;
 }
 
 div[data-baseweb="select"] > div {
@@ -274,27 +372,23 @@ div[data-baseweb="select"] > div {
     border-radius: 10px !important;
     min-height: 44px !important;
     box-shadow: none !important;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 div[data-baseweb="select"] > div:hover {
-    border-color: var(--border-hover) !important;
+    border-color: rgba(45, 212, 191, 0.50) !important;
 }
 
 div[data-baseweb="select"] > div:focus-within {
-    border-color: var(--teal-main) !important;
-    box-shadow: 0 0 0 2px var(--teal-soft) !important;
-}
-
-div[data-baseweb="select"] > div > div,
-div[data-baseweb="select"] input {
-    background-color: transparent !important;
-    color: var(--text-primary) !important;
+    border-color: var(--teal-light) !important;
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14) !important;
 }
 
 div[data-baseweb="select"] div,
-div[data-baseweb="select"] span {
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] input {
     color: var(--text-primary) !important;
+    font-size: 14px !important;
 }
 
 div[data-baseweb="select"] input::placeholder {
@@ -307,19 +401,24 @@ div[data-baseweb="select"] svg {
     fill: var(--text-secondary) !important;
 }
 
+/* Dropdown Popover Menus */
 div[data-baseweb="popover"] > div,
 div[data-baseweb="popover"] ul[role="listbox"] {
-    background-color: var(--bg-popover) !important;
+    background-color: rgba(12, 22, 40, 0.97) !important;
+    backdrop-filter: blur(12px);
     border: 1px solid var(--border-input) !important;
-    border-radius: 10px !important;
-    box-shadow: var(--card-shadow) !important;
+    border-radius: 11px !important;
+    box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.85) !important;
 }
 
 div[data-baseweb="popover"] li[role="option"] {
     color: var(--text-primary) !important;
     background-color: transparent !important;
-    font-size: 13.5px !important;
-    padding: 9px 12px !important;
+    font-size: 13.8px !important;
+    padding: 9px 13px !important;
+    border-radius: 7px;
+    margin: 2px 4px;
+    transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 div[data-baseweb="popover"] li[role="option"]:hover,
@@ -328,39 +427,107 @@ div[data-baseweb="popover"] li[aria-selected="true"] {
     color: var(--teal-light) !important;
 }
 
-div[data-baseweb="input"] > div {
+/* Text Inputs, Text Areas & Number Inputs (Transparent, Single 1px Border) */
+div[data-testid="stNumberInputContainer"],
+div[data-testid="stNumberInput"] > div > div[data-baseweb="input"],
+div[data-testid="stTextInput"] div[data-baseweb="input"],
+div[data-testid="stTextArea"] div[data-baseweb="textarea"] {
     background-color: transparent !important;
     border: 1px solid var(--border-input) !important;
     border-radius: 10px !important;
     min-height: 44px !important;
-    color: var(--text-primary) !important;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: none !important;
+    overflow: hidden;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-div[data-baseweb="input"] > div:hover {
-    border-color: var(--border-hover) !important;
+div[data-testid="stNumberInputContainer"]:hover,
+div[data-testid="stNumberInput"] > div > div[data-baseweb="input"]:hover,
+div[data-testid="stTextInput"] div[data-baseweb="input"]:hover,
+div[data-testid="stTextArea"] div[data-baseweb="textarea"]:hover {
+    border-color: rgba(45, 212, 191, 0.50) !important;
 }
 
-div[data-baseweb="input"] > div:focus-within {
-    border-color: var(--teal-main) !important;
-    box-shadow: 0 0 0 2px var(--teal-soft) !important;
+div[data-testid="stNumberInputContainer"]:focus-within,
+div[data-testid="stNumberInput"] > div > div[data-baseweb="input"]:focus-within,
+div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within,
+div[data-testid="stTextArea"] div[data-baseweb="textarea"]:focus-within {
+    border-color: var(--teal-light) !important;
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14) !important;
 }
 
-div[data-baseweb="input"] input {
+/* Strip nested fills/borders inside input wrappers */
+div[data-testid="stNumberInputContainer"] div[data-baseweb="input"],
+div[data-testid="stNumberInputContainer"] div[data-baseweb="base-input"],
+div[data-baseweb="base-input"],
+div[data-baseweb="input"] > div,
+div[data-baseweb="textarea"] > div {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+div[data-testid="stNumberInput"] > div,
+div[data-testid="stTextInput"] > div,
+div[data-testid="stTextArea"] > div,
+div[data-testid="stSelectbox"] > div,
+div[data-testid="stMultiSelect"] > div {
+    background-color: transparent !important;
+}
+
+/* Fallback single border for older Streamlit number_input DOM */
+div[data-testid="stNumberInput"] > div > div:not([data-testid="stNumberInputContainer"]) {
+    background-color: transparent !important;
+}
+
+div[data-baseweb="input"] input,
+div[data-baseweb="base-input"] input,
+div[data-baseweb="textarea"] textarea {
     background-color: transparent !important;
     color: var(--text-primary) !important;
+    font-size: 14px !important;
+    min-height: 42px !important;
 }
 
+div[data-baseweb="input"] input::placeholder,
+div[data-baseweb="base-input"] input::placeholder,
+div[data-baseweb="textarea"] textarea::placeholder {
+    color: var(--text-placeholder) !important;
+    opacity: 1 !important;
+}
+
+/* Prevent browser autofill from painting solid light backgrounds */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--text-primary) !important;
+    -webkit-box-shadow: 0 0 0 1000px #0F192A inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Transparent Number Input Stepper Buttons */
 button[data-testid="stNumberInputStepDown"],
 button[data-testid="stNumberInputStepUp"] {
-    background-color: #131F33 !important;
-    border-color: var(--border-input) !important;
-    color: var(--text-primary) !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-left: 1px solid var(--border-subtle) !important;
+    border-radius: 0 !important;
+    color: var(--text-secondary) !important;
+    min-height: 42px !important;
+    transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 button[data-testid="stNumberInputStepDown"]:hover,
 button[data-testid="stNumberInputStepUp"]:hover {
-    background-color: #1C2D47 !important;
+    background-color: rgba(45, 212, 191, 0.12) !important;
+    color: var(--teal-light) !important;
+}
+
+/* MultiSelect chips if ever used */
+div[data-baseweb="tag"] {
+    background-color: var(--teal-soft) !important;
+    border: 1px solid var(--teal-border) !important;
     color: var(--teal-light) !important;
 }
 
@@ -1016,16 +1183,16 @@ COMPASS_ICON_SVG = (
 # =====================================================
 
 NAV_LABELS = {
-    "Overview": "⌂  Overview",
-    "Predict": "◈  Predict",
-    "About": "ⓘ  About",
+    "Overview": "⌂   Overview",
+    "Predict": "◈   Predict",
+    "About": "ⓘ   About",
 }
 
 with st.sidebar:
     st.markdown(
         f'<div class="sb-brand-card">'
         f'<div class="brand-icon">{BRAND_ICON_SVG}</div>'
-        f'<div>'
+        f'<div class="sb-brand-text">'
         f'<div class="sb-brand-name">ChurnIQ</div>'
         f'<div class="sb-brand-tagline">Customer Insights</div>'
         f'</div>'
@@ -1044,9 +1211,15 @@ with st.sidebar:
     )
 
     st.markdown(
-        '<div class="sb-bottom-note">'
-        '<strong>ChurnIQ</strong><br>'
-        'Clear, focused customer churn predictions designed for quick everyday use.'
+        '<div class="sb-bottom-divider"></div>'
+        '<div class="sb-bottom-card">'
+        '<div class="sb-bottom-head">'
+        '<span class="sb-bottom-dot"></span>'
+        '<span class="sb-bottom-title">ChurnIQ</span>'
+        '</div>'
+        '<p class="sb-bottom-text">'
+        'A focused workspace for clear, everyday customer churn predictions.'
+        '</p>'
         '</div>',
         unsafe_allow_html=True,
     )
