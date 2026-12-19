@@ -371,13 +371,6 @@ section[data-testid="stSidebar"] label {{
     line-height: 1.5;
 }}
 
-.sb-theme-note {{
-    font-size: 11px;
-    color: var(--text-muted) !important;
-    margin-top: 6px;
-    line-height: 1.4;
-}}
-
 .sb-step {{
     display: flex;
     align-items: flex-start;
@@ -1639,8 +1632,6 @@ with st.sidebar:
 <div class="sb-subtitle">Retention Suite</div>
 </div>
 </div>
-
-<div class="sb-label">Appearance</div>
 """,
         unsafe_allow_html=True
     )
@@ -1657,16 +1648,8 @@ with st.sidebar:
         label_visibility="collapsed"
     )
 
-    theme_note = (
-        "Follows Dark Mode appearance."
-        if theme_mode == "System Default"
-        else f"{theme_mode} is active."
-    )
-
     st.markdown(
-        f"""
-<div class="sb-theme-note">{theme_note}</div>
-
+        """
 <div class="sb-label">Status</div>
 <div class="sb-card">
 <div class="sb-status-row"><span class="sb-dot"></span>Ready for Prediction</div>
