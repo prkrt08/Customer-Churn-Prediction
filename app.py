@@ -130,7 +130,27 @@ LIGHT_THEME = {
 }
 
 # Read active theme before injecting styles (System Default follows Dark Mode)
-theme_mode = st.session_state.get("theme_mode", "System Default")
+THEME_OPTIONS = ["Light Mode", "Dark Mode", "System Default"]
+
+if "theme_mode" not in st.session_state:
+    try:
+        saved_theme = st.query_params.get("theme")
+    except Exception:
+        saved_theme = None
+    st.session_state["theme_mode"] = (
+        saved_theme if saved_theme in THEME_OPTIONS else "System Default"
+    )
+
+theme_mode = st.session_state["theme_mode"]
+
+# Keep the selected theme in the URL so it survives a browser refresh
+try:
+    if st.query_params.get("theme") != theme_mode:
+        st.query_params["theme"] = theme_mode
+except Exception:
+    pass
+
+# System Default intentionally renders exactly like Dark Mode
 is_dark = theme_mode in ("Dark Mode", "System Default")
 t = DARK_THEME if is_dark else LIGHT_THEME
 
@@ -1300,6 +1320,116 @@ html body div[data-baseweb="tooltip"] > div {
         unsafe_allow_html=True
     )
 
+else:
+    st.markdown(
+        """
+<style>
+/* Light-Mode-only guard: keeps every BaseWeb widget and portal light even if the
+   browser / Streamlit base theme is dark. Colours match the existing light palette. */
+
+/* Select controls */
+html body div[data-baseweb="select"] { background-color: transparent !important; color-scheme: light !important; }
+html body div[data-baseweb="select"] :where(div, span, p, input) {
+    background-color: transparent !important;
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+}
+html body div[data-baseweb="select"] > div {
+    background-color: #F8FAFC !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+html body div[data-baseweb="select"] input::placeholder {
+    color: #64748B !important; -webkit-text-fill-color: #64748B !important; opacity: 1 !important;
+}
+html body div[data-baseweb="select"] svg,
+html body div[data-baseweb="select"] svg path { fill: #64748B !important; color: #64748B !important; }
+html body div[data-baseweb="select"] > div:hover {
+    background-color: #FFFFFF !important; border-color: #94A3B8 !important;
+}
+html body div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) {
+    background-color: #FFFFFF !important; border-color: #0D9488 !important;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18) !important;
+}
+html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) {
+    background-color: #FFFFFF !important; border-color: #0D9488 !important;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18) !important;
+}
+
+/* Dropdown popover / menu / options */
+html body div[data-baseweb="popover"] {
+    background-color: #FFFFFF !important; color: #0F172A !important; color-scheme: light !important;
+    border: 1px solid #CBD5E1 !important; border-radius: 10px !important; overflow: hidden !important;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12) !important;
+}
+html body div[data-baseweb="popover"] :where(div, ul, li, span, p) {
+    background-color: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important;
+    scrollbar-color: #CBD5E1 #FFFFFF !important;
+}
+html body :is(ul, div)[role="listbox"],
+html body :is(ul, div)[data-baseweb="menu"],
+html body [data-testid="stSelectboxVirtualDropdown"] {
+    background-color: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important;
+}
+html body :is(li, div)[role="option"],
+html body :is(li, div)[data-baseweb="option"] {
+    background-color: #FFFFFF !important; color: #0F172A !important; -webkit-text-fill-color: #0F172A !important;
+}
+html body :is(li, div)[role="option"] :where(*),
+html body :is(li, div)[data-baseweb="option"] :where(*),
+html body div[data-baseweb="popover"] :is(li, div)[role="option"] :where(*) {
+    background-color: transparent !important; color: inherit !important; -webkit-text-fill-color: inherit !important;
+}
+html body :is(li, div)[role="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]),
+html body :is(li, div)[data-baseweb="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]) {
+    background-color: #F1F5F9 !important; color: #0F172A !important;
+}
+html body :is(li, div)[role="option"][aria-selected="true"],
+html body :is(li, div)[data-baseweb="option"][aria-selected="true"] {
+    background-color: rgba(13, 148, 136, 0.12) !important; color: #0F766E !important;
+    -webkit-text-fill-color: #0F766E !important; font-weight: 600 !important;
+    box-shadow: inset 3px 0 0 #0D9488 !important;
+}
+
+/* Number / text inputs */
+html body div[data-testid="stNumberInput"] div[data-testid="stNumberInputContainer"],
+html body div[data-testid="stNumberInput"] div[data-baseweb="input"],
+html body div[data-testid="stTextInput"] div[data-baseweb="input"],
+html body div[data-baseweb="input"] > div,
+html body div[data-baseweb="base-input"] {
+    background-color: #F8FAFC !important; color: #0F172A !important; border-color: #CBD5E1 !important;
+}
+html body div[data-testid="stNumberInput"] input,
+html body div[data-testid="stTextInput"] input,
+html body div[data-baseweb="input"] input,
+html body div[data-baseweb="base-input"] input {
+    background-color: transparent !important; color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important; caret-color: #0D9488 !important;
+}
+html body div[data-testid="stNumberInput"] button,
+html body button[data-testid="stNumberInputStepDown"],
+html body button[data-testid="stNumberInputStepUp"] {
+    background-color: #F1F5F9 !important; color: #334155 !important; border-color: #E2E8F0 !important;
+}
+html body div[data-testid="stNumberInput"] button svg,
+html body div[data-testid="stNumberInput"] button svg path { fill: #334155 !important; color: #334155 !important; }
+html body div[data-testid="stNumberInput"] button:hover,
+html body button[data-testid="stNumberInputStepDown"]:hover,
+html body button[data-testid="stNumberInputStepUp"]:hover {
+    background-color: #E2E8F0 !important; color: #0F766E !important;
+}
+
+/* Tooltips */
+html body div[data-baseweb="tooltip"],
+html body div[data-baseweb="tooltip"] > div {
+    background-color: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important;
+}
+</style>
+""",
+        unsafe_allow_html=True
+    )
+
 # =====================================================
 # LOAD TRAINED MODEL
 # =====================================================
@@ -1335,9 +1465,13 @@ with st.sidebar:
 
     st.selectbox(
         "Theme",
-        ["Light Mode", "Dark Mode", "System Default"],
-        index=2,
+        THEME_OPTIONS,
         key="theme_mode",
+        format_func=lambda x: {
+            "Light Mode": "☀️  Light Mode",
+            "Dark Mode": "🌙  Dark Mode",
+            "System Default": "🖥️  System Default (Dark)",
+        }[x],
         label_visibility="collapsed"
     )
 
