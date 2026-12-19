@@ -612,20 +612,6 @@ div[data-testid="stTextInput"] input {{
     font-weight: 500 !important;
 }}
 
-div[data-baseweb="input"] input::placeholder,
-div[data-baseweb="base-input"] input::placeholder,
-div[data-baseweb="select"] input::placeholder,
-div[data-testid="stNumberInput"] input::placeholder,
-div[data-testid="stTextInput"] input::placeholder,
-div[data-testid="stTextArea"] textarea::placeholder,
-div[data-testid="stNumberInput"] input::-webkit-input-placeholder,
-div[data-testid="stTextInput"] input::-webkit-input-placeholder {{
-    color: var(--text-muted) !important;
-    -webkit-text-fill-color: var(--text-muted) !important;
-    opacity: 1 !important;
-    font-weight: 400 !important;
-}}
-
 div[data-baseweb="select"] span,
 div[data-baseweb="select"] div[value] {{
     color: var(--text-primary) !important;
@@ -979,37 +965,62 @@ hr {{
     unsafe_allow_html=True
 )
 
-# Dark-mode-only specificity overrides for Streamlit/BaseWeb widgets & portals
-# (Light Mode CSS above remains completely untouched)
+# =====================================================
+# DARK-MODE-ONLY SELECTBOX / DROPDOWN FIX
+# =====================================================
+# Injected ONLY when Dark Mode or System Default is active, so Light Mode CSS
+# is never touched.
+#
+# Root cause of the remaining light elements:
+#   Streamlit renders every selectbox menu in a BaseWeb portal that lives at
+#   <body> level, OUTSIDE the widget and OUTSIDE .stApp:
+#       div[data-baseweb="popover"]
+#         └ div[data-baseweb="menu"] / (ul|div)[role="listbox"]
+#              └ (li|div)[role="option"]  >  nested divs/spans
+#   Every one of those layers (popover wrapper, inner positioner, menu,
+#   virtualised list, row, row's inner text wrapper) has its own emotion
+#   class with a light background, and the previous rules (a) only covered
+#   some of those layers, (b) only matched `ul[data-testid=
+#   "stSelectboxVirtualDropdown"]` although newer Streamlit builds render it
+#   as a <div>, and (c) put `:has()` selectors inside comma-separated groups
+#   – one unsupported selector invalidates the WHOLE rule in many browsers,
+#   which silently dropped the focus/open styles.
+#
+# Strategy used below:
+#   1. Zero-specificity `:where()` "catch-alls" paint EVERY descendant of the
+#      select control and of the popover dark (so no nested layer can stay
+#      light, whatever Streamlit renames it to).
+#   2. Slightly more specific rules then restore the intended colours for the
+#      control, options, hover, selected and focus states.
+#   3. Forgiving `:is()` lists are used instead of long selector groups, and
+#      the `:has()` rule stands alone.
+
 if is_dark:
     st.markdown(
         """
 <style>
-/* ---------- 1. RESET INNER SELECTBOX DESCENDANTS ---------- */
-html body div[data-testid="stSelectbox"] div[data-baseweb="select"] div,
-html body div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
-html body div[data-testid="stSelectbox"] div[data-baseweb="select"] p,
-html body div[data-testid="stSelectbox"] div[data-baseweb="select"] input,
-html body div[data-baseweb="select"] div,
-html body div[data-baseweb="select"] span,
-html body div[data-baseweb="select"] p,
-html body div[data-baseweb="select"] input {
+/* =====================================================
+   A. CLOSED SELECT CONTROL (main form, sidebar, everywhere)
+   ===================================================== */
+
+/* A1. Outer BaseWeb wrapper: never paint it */
+html body div[data-baseweb="select"] {
     background-color: transparent !important;
+    background: transparent !important;
+    color-scheme: dark !important;
+}
+
+/* A2. Catch-all: every nested element inside the control is transparent
+       with light text (specificity kept low on purpose via :where) */
+html body div[data-baseweb="select"] :where(div, span, p, input) {
+    background-color: transparent !important;
+    background: transparent !important;
     color: #F8FAFC !important;
     -webkit-text-fill-color: #F8FAFC !important;
 }
 
-/* ---------- 2. SELECTBOX CONTROL BOX (NORMAL / ALL SECTIONS & SIDEBAR) ---------- */
-html body div[data-testid="stSelectbox"] div[data-baseweb="select"],
-html body [data-testid="stForm"] div[data-testid="stSelectbox"] div[data-baseweb="select"],
-html body section[data-testid="stSidebar"] div[data-testid="stSelectbox"] div[data-baseweb="select"] {
-    background-color: transparent !important;
-}
-
-html body div[data-baseweb="select"] > div,
-html body div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-html body [data-testid="stForm"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-html body section[data-testid="stSidebar"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+/* A3. The actual visible control box */
+html body div[data-baseweb="select"] > div {
     background-color: #0F141C !important;
     background: #0F141C !important;
     color: #F8FAFC !important;
@@ -1019,26 +1030,22 @@ html body section[data-testid="stSidebar"] div[data-testid="stSelectbox"] div[da
     box-shadow: none !important;
 }
 
-/* Placeholder & combobox value text */
+/* A4. Placeholder text */
 html body div[data-baseweb="select"] input::placeholder {
     color: #8B9BB0 !important;
     -webkit-text-fill-color: #8B9BB0 !important;
+    opacity: 1 !important;
 }
 
-/* Dropdown chevron & clear icons */
+/* A5. Chevron / clear icons */
 html body div[data-baseweb="select"] svg,
-html body div[data-baseweb="select"] svg path,
-html body div[data-testid="stSelectbox"] svg,
-html body div[data-testid="stSelectbox"] svg path {
+html body div[data-baseweb="select"] svg path {
     fill: #94A3B8 !important;
     color: #94A3B8 !important;
 }
 
-/* ---------- 3. SELECTBOX HOVER, FOCUS & OPENED STATES ---------- */
-html body div[data-baseweb="select"] > div:hover,
-html body div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
-html body [data-testid="stForm"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
-html body section[data-testid="stSidebar"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
+/* A6. Hover */
+html body div[data-baseweb="select"] > div:hover {
     background-color: #141C27 !important;
     background: #141C27 !important;
     border-color: #4A5D78 !important;
@@ -1050,52 +1057,68 @@ html body div[data-baseweb="select"] > div:hover svg path {
     color: #2DD4BF !important;
 }
 
-html body div[data-baseweb="select"] > div:focus-within,
-html body div[data-baseweb="select"] > div:focus,
-html body div[data-baseweb="select"] > div:active,
-html body div[data-baseweb="select"] > div:has([aria-expanded="true"]),
-html body div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
-html body [data-testid="stForm"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
-html body section[data-testid="stSidebar"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+/* A7. Focus / active / open (forgiving :is() list) */
+html body div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) {
     background-color: #121A24 !important;
     background: #121A24 !important;
     border-color: #14B8A6 !important;
     box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.24) !important;
 }
 
-html body div[data-baseweb="select"] > div:focus-within svg,
-html body div[data-baseweb="select"] > div:focus-within svg path,
-html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) svg,
-html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) svg path {
+html body div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) svg,
+html body div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) svg path {
     fill: #2DD4BF !important;
     color: #2DD4BF !important;
 }
 
-/* Disabled selectbox */
+/* A8. Open state via :has() – kept in its OWN rule so browsers without
+       :has() support only drop this rule, never the ones above */
+html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) {
+    background-color: #121A24 !important;
+    background: #121A24 !important;
+    border-color: #14B8A6 !important;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.24) !important;
+}
+
+/* A9. Disabled */
 html body div[data-baseweb="select"] > div[aria-disabled="true"] {
     background-color: #0C1017 !important;
+    background: #0C1017 !important;
     border-color: #232D3B !important;
     opacity: 0.65 !important;
 }
 
-/* ---------- 4. OPENED DROPDOWN POPOVERS, VIRTUAL LISTBOX & OPTIONS (PORTAL LEVEL) ---------- */
-html body div[data-baseweb="popover"],
-html body div[data-baseweb="popover"] > div,
-html body div[data-baseweb="popover"] > div > div,
-html body div[data-baseweb="popover"] > div > div > div,
-html body div[data-baseweb="menu"],
-html body div[data-baseweb="menu"] > div,
-html body div[data-baseweb="popover"] ul,
-html body ul[data-testid="stSelectboxVirtualDropdown"],
-html body ul[data-testid="stSelectboxVirtualDropdown"] > div,
-html body ul[data-testid="stSelectboxVirtualDropdown"] > div > div,
-html body div[role="listbox"],
-html body div[role="listbox"] > div,
-html body ul[role="listbox"],
-html body ul[role="listbox"] > div,
-html body ul[data-baseweb="menu"],
-html body [data-floating-ui-portal] div[role="listbox"],
-html body [data-floating-ui-portal] ul[role="listbox"] {
+/* =====================================================
+   B. OPEN DROPDOWN – POPOVER / MENU / LISTBOX (BODY-LEVEL PORTAL)
+   ===================================================== */
+
+/* B1. Popover shell */
+html body div[data-baseweb="popover"] {
+    background-color: #161D27 !important;
+    background: #161D27 !important;
+    color: #F8FAFC !important;
+    color-scheme: dark !important;
+    border: 1px solid #324054 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* B2. Catch-all: every layer inside the popover is dark, whatever its
+       class / tag / testid is (div, ul, li, span, p, nested wrappers) */
+html body div[data-baseweb="popover"] :where(div, ul, li, span, p) {
+    background-color: #161D27 !important;
+    background: #161D27 !important;
+    color: #E2E8F0 !important;
+    border-color: #324054 !important;
+    scrollbar-color: #324054 #161D27 !important;
+}
+
+/* B3. Menu / listbox containers even if rendered outside a popover node
+       (covers both <ul> and <div> versions of the virtual dropdown) */
+html body :is(ul, div)[role="listbox"],
+html body :is(ul, div)[data-baseweb="menu"],
+html body [data-testid="stSelectboxVirtualDropdown"] {
     background-color: #161D27 !important;
     background: #161D27 !important;
     color: #F8FAFC !important;
@@ -1103,37 +1126,31 @@ html body [data-floating-ui-portal] ul[role="listbox"] {
     scrollbar-color: #324054 #161D27 !important;
 }
 
-html body div[data-baseweb="popover"] {
-    border: 1px solid #324054 !important;
-    border-radius: 10px !important;
-    overflow: hidden !important;
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65) !important;
-}
-
-html body ul[data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar,
-html body div[role="listbox"]::-webkit-scrollbar,
-html body ul[role="listbox"]::-webkit-scrollbar {
+/* B4. Dropdown scrollbars (separate rules: pseudo-elements must stand alone) */
+html body :is(ul, div)[role="listbox"]::-webkit-scrollbar,
+html body [data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar {
     width: 7px !important;
     background: #161D27 !important;
 }
 
-html body ul[data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar-thumb,
-html body div[role="listbox"]::-webkit-scrollbar-thumb,
-html body ul[role="listbox"]::-webkit-scrollbar-thumb {
+html body :is(ul, div)[role="listbox"]::-webkit-scrollbar-track,
+html body [data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar-track {
+    background: #161D27 !important;
+}
+
+html body :is(ul, div)[role="listbox"]::-webkit-scrollbar-thumb,
+html body [data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar-thumb {
     background: #324054 !important;
     border-radius: 999px !important;
 }
 
-/* Individual option rows (normal) */
-html body div[data-baseweb="popover"] li,
-html body div[data-baseweb="popover"] div[role="option"],
-html body ul[data-testid="stSelectboxVirtualDropdown"] li,
-html body ul[data-testid="stSelectboxVirtualDropdown"] div[role="option"],
-html body ul[role="listbox"] li,
-html body div[role="listbox"] div[role="option"],
-html body li[role="option"],
-html body li[data-baseweb="option"],
-html body div[data-baseweb="option"] {
+/* =====================================================
+   C. OPTIONS – NORMAL / NESTED / HOVER / FOCUS / SELECTED
+   ===================================================== */
+
+/* C1. Option rows */
+html body :is(li, div)[role="option"],
+html body :is(li, div)[data-baseweb="option"] {
     background-color: #161D27 !important;
     background: #161D27 !important;
     color: #E2E8F0 !important;
@@ -1141,52 +1158,29 @@ html body div[data-baseweb="option"] {
     transition: background-color 0.12s ease, color 0.12s ease !important;
 }
 
-/* Keep nested spans/divs inside options transparent so row highlight stays clean */
-html body div[data-baseweb="popover"] li *,
-html body ul[data-testid="stSelectboxVirtualDropdown"] li *,
-html body li[role="option"] *,
-html body div[role="option"] *,
-html body li[data-baseweb="option"] *,
-html body div[data-baseweb="option"] * {
+/* C2. Anything nested inside an option stays transparent and inherits the
+       row colour, so the row highlight is clean and uniform */
+html body :is(li, div)[role="option"] :where(*),
+html body :is(li, div)[data-baseweb="option"] :where(*),
+html body div[data-baseweb="popover"] :is(li, div)[role="option"] :where(*) {
     background-color: transparent !important;
+    background: transparent !important;
     color: inherit !important;
     -webkit-text-fill-color: inherit !important;
 }
 
-/* Option hover / keyboard focus / highlighted */
-html body div[data-baseweb="popover"] li:hover,
-html body div[data-baseweb="popover"] li:focus,
-html body div[data-baseweb="popover"] li[data-highlighted="true"],
-html body div[data-baseweb="popover"] div[role="option"]:hover,
-html body div[data-baseweb="popover"] div[role="option"]:focus,
-html body ul[data-testid="stSelectboxVirtualDropdown"] li:hover,
-html body ul[data-testid="stSelectboxVirtualDropdown"] li:focus,
-html body ul[role="listbox"] li:hover,
-html body ul[role="listbox"] li:focus,
-html body li[role="option"]:hover,
-html body li[role="option"]:focus,
-html body div[role="option"]:hover,
-html body div[role="option"]:focus,
-html body li[data-baseweb="option"]:hover,
-html body li[data-baseweb="option"]:focus,
-html body div[data-baseweb="option"]:hover,
-html body div[data-baseweb="option"][data-highlighted="true"],
-html body li[data-baseweb="option"][data-highlighted="true"] {
+/* C3. Hover / keyboard focus / BaseWeb highlighted */
+html body :is(li, div)[role="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]),
+html body :is(li, div)[data-baseweb="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]) {
     background-color: #202B3A !important;
     background: #202B3A !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
 }
 
-/* Selected option */
-html body div[data-baseweb="popover"] li[aria-selected="true"],
-html body div[data-baseweb="popover"] div[role="option"][aria-selected="true"],
-html body ul[data-testid="stSelectboxVirtualDropdown"] li[aria-selected="true"],
-html body ul[role="listbox"] li[aria-selected="true"],
-html body li[role="option"][aria-selected="true"],
-html body div[role="option"][aria-selected="true"],
-html body li[data-baseweb="option"][aria-selected="true"],
-html body div[data-baseweb="option"][aria-selected="true"] {
+/* C4. Selected option – dark teal accent */
+html body :is(li, div)[role="option"][aria-selected="true"],
+html body :is(li, div)[data-baseweb="option"][aria-selected="true"] {
     background-color: rgba(20, 184, 166, 0.20) !important;
     background: rgba(20, 184, 166, 0.20) !important;
     color: #2DD4BF !important;
@@ -1195,18 +1189,19 @@ html body div[data-baseweb="option"][aria-selected="true"] {
     box-shadow: inset 3px 0 0 #14B8A6 !important;
 }
 
-/* Selected + hovered option */
-html body li[role="option"][aria-selected="true"]:hover,
-html body div[role="option"][aria-selected="true"]:hover,
-html body ul[data-testid="stSelectboxVirtualDropdown"] li[aria-selected="true"]:hover,
-html body li[data-baseweb="option"][aria-selected="true"]:hover {
+/* C5. Selected + hovered / focused */
+html body :is(li, div)[role="option"][aria-selected="true"]:is(:hover, :focus, :focus-visible),
+html body :is(li, div)[data-baseweb="option"][aria-selected="true"]:is(:hover, :focus, :focus-visible) {
     background-color: rgba(20, 184, 166, 0.28) !important;
     background: rgba(20, 184, 166, 0.28) !important;
     color: #5EEAD4 !important;
     -webkit-text-fill-color: #5EEAD4 !important;
 }
 
-/* ---------- 5. NUMBER INPUTS, TEXT INPUTS & OTHER WIDGETS ---------- */
+/* =====================================================
+   D. NUMBER INPUTS, TEXT INPUTS & OTHER WIDGETS (unchanged)
+   ===================================================== */
+
 html body div[data-testid="stNumberInput"] div[data-testid="stNumberInputContainer"],
 html body div[data-testid="stNumberInput"] div[data-baseweb="input"],
 html body div[data-testid="stTextInput"] div[data-baseweb="input"],
@@ -1247,19 +1242,6 @@ html body div[data-baseweb="base-input"] input {
     color: #F8FAFC !important;
     -webkit-text-fill-color: #F8FAFC !important;
     caret-color: #2DD4BF !important;
-}
-
-html body div[data-testid="stNumberInput"] input::placeholder,
-html body div[data-testid="stTextInput"] input::placeholder,
-html body div[data-testid="stTextArea"] textarea::placeholder,
-html body div[data-baseweb="input"] input::placeholder,
-html body div[data-baseweb="base-input"] input::placeholder,
-html body div[data-testid="stNumberInput"] input::-webkit-input-placeholder,
-html body div[data-testid="stTextInput"] input::-webkit-input-placeholder {
-    color: #8B9BB0 !important;
-    -webkit-text-fill-color: #8B9BB0 !important;
-    opacity: 1 !important;
-    font-weight: 400 !important;
 }
 
 html body input:-webkit-autofill,
@@ -1510,10 +1492,7 @@ with form_col:
                     "Tenure (Months)",
                     min_value=0,
                     max_value=100,
-                    step=1,
-                    value=None,
-                    placeholder="Enter tenure in months",
-                    key="tenure_input"
+                    value=12
                 )
 
                 phone_service = st.selectbox(
@@ -1640,20 +1619,16 @@ with form_col:
                 monthly_charges = st.number_input(
                     "Monthly Charges ($)",
                     min_value=0.0,
-                    value=None,
-                    step=1.0,
-                    placeholder="Enter monthly charges",
-                    key="monthly_charges_input"
+                    value=70.0,
+                    step=1.0
                 )
 
             with col3:
                 total_charges = st.number_input(
                     "Total Charges ($)",
                     min_value=0.0,
-                    value=None,
-                    step=1.0,
-                    placeholder="Enter total charges",
-                    key="total_charges_input"
+                    value=840.0,
+                    step=1.0
                 )
 
         submitted = st.form_submit_button(
@@ -1679,163 +1654,117 @@ with result_col:
 
     if submitted:
 
-        if tenure is None or monthly_charges is None or total_charges is None:
-            missing_fields = []
-            if tenure is None:
-                missing_fields.append("Tenure (Months)")
-            if monthly_charges is None:
-                missing_fields.append("Monthly Charges ($)")
-            if total_charges is None:
-                missing_fields.append("Total Charges ($)")
+        customer = {
+            "gender": gender,
+            "SeniorCitizen": senior_citizen,
+            "Partner": partner,
+            "Dependents": dependents,
+            "tenure": tenure,
+            "PhoneService": phone_service,
+            "MultipleLines": multiple_lines,
+            "InternetService": internet_service,
+            "OnlineSecurity": online_security,
+            "OnlineBackup": online_backup,
+            "DeviceProtection": device_protection,
+            "TechSupport": tech_support,
+            "StreamingTV": streaming_tv,
+            "StreamingMovies": streaming_movies,
+            "Contract": contract,
+            "PaperlessBilling": paperless_billing,
+            "PaymentMethod": payment_method,
+            "MonthlyCharges": monthly_charges,
+            "TotalCharges": total_charges
+        }
 
-            warn_bg = "rgba(245, 158, 11, 0.14)" if is_dark else "#FFFBEB"
-            warn_border = "rgba(251, 191, 36, 0.38)" if is_dark else "#FDE68A"
-            warn_text = "#FCD34D" if is_dark else "#92400E"
+        customer_encoded = pd.DataFrame(
+            0,
+            index=[0],
+            columns=feature_columns
+        )
+
+        numeric_features = [
+            "SeniorCitizen",
+            "tenure",
+            "MonthlyCharges",
+            "TotalCharges"
+        ]
+
+        categorical_features = [
+            "gender",
+            "Partner",
+            "Dependents",
+            "PhoneService",
+            "MultipleLines",
+            "InternetService",
+            "OnlineSecurity",
+            "OnlineBackup",
+            "DeviceProtection",
+            "TechSupport",
+            "StreamingTV",
+            "StreamingMovies",
+            "Contract",
+            "PaperlessBilling",
+            "PaymentMethod"
+        ]
+
+        # Add numerical values
+
+        for feature in numeric_features:
+            customer_encoded[feature] = customer[feature]
+
+        # Add categorical values
+
+        for feature in categorical_features:
+
+            for column in feature_columns:
+
+                prefix = feature + "_"
+
+                if column.startswith(prefix):
+
+                    category = column[len(prefix):]
+
+                    if customer[feature] == category:
+                        customer_encoded.at[0, column] = 1
+
+        # Generate prediction
+
+        prediction = model.predict(customer_encoded)[0]
+
+        # =================================================
+        # PREDICTION RESULT DISPLAY
+        # =================================================
+
+        if hasattr(model, "predict_proba"):
+
+            probabilities = model.predict_proba(customer_encoded)[0]
+
+            churn_probability = probabilities[
+                list(model.classes_).index("Yes")
+            ]
+
+            probability_percentage = churn_probability * 100
+
+            # Visual styling tokens derived strictly from prediction & active theme
+            is_churn = prediction == "Yes"
+            ring_color = t["risk_accent"] if is_churn else t["safe_accent"]
+            track_color = t["risk_track"] if is_churn else t["safe_track"]
+            alert_bg = t["risk_bg"] if is_churn else t["safe_bg"]
+            alert_border = t["risk_border"] if is_churn else t["safe_border"]
+            alert_text = t["risk_fg"] if is_churn else t["safe_fg"]
+            badge_html = (
+                '<span class="result-badge-risk">● Churn Risk</span>'
+                if is_churn
+                else '<span class="result-badge-safe">● Likely Retained</span>'
+            )
+            circumference = 364.42
+            clamped_prob = max(0.0, min(1.0, float(churn_probability)))
+            dash_offset = circumference * (1.0 - clamped_prob)
 
             with st.container(border=True):
+
                 st.markdown(
                     f"""
-<style>
-div[data-testid="stAlert"] > div,
-div[data-testid="stAlertContainer"] {{
-    background-color: {warn_bg} !important;
-    border: 1px solid {warn_border} !important;
-    color: {warn_text} !important;
-}}
-div[data-testid="stAlert"] p,
-div[data-testid="stAlert"] div {{
-    color: {warn_text} !important;
-}}
-div[data-testid="stAlert"] svg {{
-    fill: {warn_text} !important;
-    color: {warn_text} !important;
-}}
-</style>
-<div class="result-label" style="margin-bottom:8px;">MISSING INPUTS</div>
-""",
-                    unsafe_allow_html=True
-                )
-                st.warning(
-                    f"⚠️ Please enter: {', '.join(missing_fields)} before predicting."
-                )
-
-        else:
-
-            tenure_val = int(tenure)
-            monthly_charges_val = float(monthly_charges)
-            total_charges_val = float(total_charges)
-
-            customer = {
-                "gender": gender,
-                "SeniorCitizen": senior_citizen,
-                "Partner": partner,
-                "Dependents": dependents,
-                "tenure": tenure_val,
-                "PhoneService": phone_service,
-                "MultipleLines": multiple_lines,
-                "InternetService": internet_service,
-                "OnlineSecurity": online_security,
-                "OnlineBackup": online_backup,
-                "DeviceProtection": device_protection,
-                "TechSupport": tech_support,
-                "StreamingTV": streaming_tv,
-                "StreamingMovies": streaming_movies,
-                "Contract": contract,
-                "PaperlessBilling": paperless_billing,
-                "PaymentMethod": payment_method,
-                "MonthlyCharges": monthly_charges_val,
-                "TotalCharges": total_charges_val
-            }
-
-            customer_encoded = pd.DataFrame(
-                0,
-                index=[0],
-                columns=feature_columns
-            )
-
-            numeric_features = [
-                "SeniorCitizen",
-                "tenure",
-                "MonthlyCharges",
-                "TotalCharges"
-            ]
-
-            categorical_features = [
-                "gender",
-                "Partner",
-                "Dependents",
-                "PhoneService",
-                "MultipleLines",
-                "InternetService",
-                "OnlineSecurity",
-                "OnlineBackup",
-                "DeviceProtection",
-                "TechSupport",
-                "StreamingTV",
-                "StreamingMovies",
-                "Contract",
-                "PaperlessBilling",
-                "PaymentMethod"
-            ]
-
-            # Add numerical values
-
-            for feature in numeric_features:
-                customer_encoded[feature] = customer[feature]
-
-            # Add categorical values
-
-            for feature in categorical_features:
-
-                for column in feature_columns:
-
-                    prefix = feature + "_"
-
-                    if column.startswith(prefix):
-
-                        category = column[len(prefix):]
-
-                        if customer[feature] == category:
-                            customer_encoded.at[0, column] = 1
-
-            # Generate prediction
-
-            prediction = model.predict(customer_encoded)[0]
-
-            # =================================================
-            # PREDICTION RESULT DISPLAY
-            # =================================================
-
-            if hasattr(model, "predict_proba"):
-
-                probabilities = model.predict_proba(customer_encoded)[0]
-
-                churn_probability = probabilities[
-                    list(model.classes_).index("Yes")
-                ]
-
-                probability_percentage = churn_probability * 100
-
-                # Visual styling tokens derived strictly from prediction & active theme
-                is_churn = prediction == "Yes"
-                ring_color = t["risk_accent"] if is_churn else t["safe_accent"]
-                track_color = t["risk_track"] if is_churn else t["safe_track"]
-                alert_bg = t["risk_bg"] if is_churn else t["safe_bg"]
-                alert_border = t["risk_border"] if is_churn else t["safe_border"]
-                alert_text = t["risk_fg"] if is_churn else t["safe_fg"]
-                badge_html = (
-                    '<span class="result-badge-risk">● Churn Risk</span>'
-                    if is_churn
-                    else '<span class="result-badge-safe">● Likely Retained</span>'
-                )
-                circumference = 364.42
-                clamped_prob = max(0.0, min(1.0, float(churn_probability)))
-                dash_offset = circumference * (1.0 - clamped_prob)
-
-                with st.container(border=True):
-
-                    st.markdown(
-                        f"""
 <style>
 div[data-testid="stAlert"] > div,
 div[data-testid="stAlertContainer"] {{
@@ -1875,45 +1804,45 @@ font-size="8.5" font-weight="700" letter-spacing="0.9" fill="{t["text_muted"]}">
 </svg>
 </div>
 """,
+                    unsafe_allow_html=True
+                )
+
+                if prediction == "Yes":
+
+                    st.error(
+                        "⚠️ This customer is likely to churn."
+                    )
+
+                    st.markdown(
+                        '<div class="result-caption">Potential churn risk detected.</div>',
                         unsafe_allow_html=True
                     )
 
-                    if prediction == "Yes":
+                else:
 
-                        st.error(
-                            "⚠️ This customer is likely to churn."
-                        )
-
-                        st.markdown(
-                            '<div class="result-caption">Potential churn risk detected.</div>',
-                            unsafe_allow_html=True
-                        )
-
-                    else:
-
-                        st.success(
-                            "✅ This customer is likely to stay."
-                        )
-
-                        st.markdown(
-                            '<div class="result-caption">Customer is predicted to stay.</div>',
-                            unsafe_allow_html=True
-                        )
+                    st.success(
+                        "✅ This customer is likely to stay."
+                    )
 
                     st.markdown(
-                        f"""
+                        '<div class="result-caption">Customer is predicted to stay.</div>',
+                        unsafe_allow_html=True
+                    )
+
+                st.markdown(
+                    f"""
 <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:16px;">
 <div class="result-label">CHURN PROBABILITY</div>
 <div class="result-value" style="font-size:20px; color:{ring_color};">{probability_percentage:.2f}%</div>
 </div>
 """,
-                        unsafe_allow_html=True
-                    )
+                    unsafe_allow_html=True
+                )
 
-                    st.progress(float(churn_probability))
+                st.progress(float(churn_probability))
 
-                    st.markdown(
-                        f"""
+                st.markdown(
+                    f"""
 <div class="snapshot-grid">
 <div class="snapshot-item">
 <div class="snapshot-k">Contract</div>
@@ -1941,20 +1870,20 @@ font-size="8.5" font-weight="700" letter-spacing="0.9" fill="{t["text_muted"]}">
 </div>
 </div>
 """,
-                        unsafe_allow_html=True
-                    )
+                    unsafe_allow_html=True
+                )
 
-            else:
+        else:
 
-                is_churn = prediction == "Yes"
-                alert_bg = t["risk_bg"] if is_churn else t["safe_bg"]
-                alert_border = t["risk_border"] if is_churn else t["safe_border"]
-                alert_text = t["risk_fg"] if is_churn else t["safe_fg"]
+            is_churn = prediction == "Yes"
+            alert_bg = t["risk_bg"] if is_churn else t["safe_bg"]
+            alert_border = t["risk_border"] if is_churn else t["safe_border"]
+            alert_text = t["risk_fg"] if is_churn else t["safe_fg"]
 
-                with st.container(border=True):
+            with st.container(border=True):
 
-                    st.markdown(
-                        f"""
+                st.markdown(
+                    f"""
 <style>
 div[data-testid="stAlert"] > div,
 div[data-testid="stAlertContainer"] {{
@@ -1973,21 +1902,21 @@ div[data-testid="stAlert"] svg {{
 </style>
 <div class="result-label" style="margin-bottom:8px;">CUSTOMER STATUS</div>
 """,
-                        unsafe_allow_html=True
+                    unsafe_allow_html=True
+                )
+
+                if prediction == "Yes":
+                    st.error(
+                        "⚠️ This customer is likely to churn."
                     )
 
-                    if prediction == "Yes":
-                        st.error(
-                            "⚠️ This customer is likely to churn."
-                        )
+                else:
+                    st.success(
+                        "✅ This customer is likely to stay."
+                    )
 
-                    else:
-                        st.success(
-                            "✅ This customer is likely to stay."
-                        )
-
-                    st.markdown(
-                        f"""
+                st.markdown(
+                    f"""
 <div class="snapshot-grid">
 <div class="snapshot-item">
 <div class="snapshot-k">Contract</div>
@@ -2007,8 +1936,8 @@ div[data-testid="stAlert"] svg {{
 </div>
 </div>
 """,
-                        unsafe_allow_html=True
-                    )
+                    unsafe_allow_html=True
+                )
 
     else:
 
