@@ -366,8 +366,7 @@ with st.container(border=True):
     )
 
     st.markdown(
-        '<div class="section-description">Provide the customer's payment and billing details.</div>',
-        unsafe_allow_html=True
+       "<div class='section-description'>Provide the customer's payment and billing details.</div>",
     )
 
     col1, col2, col3 = st.columns(3)
