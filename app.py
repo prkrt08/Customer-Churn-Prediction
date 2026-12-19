@@ -23,407 +23,388 @@ if "nav_page" not in st.session_state:
 if "last_result" not in st.session_state:
     st.session_state["last_result"] = None
 
-if "theme_mode" not in st.session_state:
-    st.session_state["theme_mode"] = None
-
 # =====================================================
-# THEME TOKENS (DARK / LIGHT / SYSTEM DEFAULT = DARK)
+# DARK NAVY & TEAL DESIGN SYSTEM
 # =====================================================
-
-DARK_THEME = {
-    "bg_app": "#080E1A",
-    "bg_glow": "radial-gradient(circle at 82% 8%, rgba(20, 184, 166, 0.08) 0%, transparent 42%)",
-    "bg_sidebar": "#0B1220",
-    "bg_panel": "#101A2B",
-    "bg_panel_soft": "#0D1524",
-    "bg_popover": "#101A2B",
-    "border_subtle": "#1E2D45",
-    "border_hover": "#2E4466",
-    "border_input": "#253652",
-    "text_primary": "#F1F5F9",
-    "text_heading": "#FFFFFF",
-    "text_secondary": "#94A3B8",
-    "text_muted": "#64748B",
-    "text_placeholder": "#6E819D",
-    "teal_main": "#14B8A6",
-    "teal_accent": "#2DD4BF",
-    "teal_soft": "rgba(45, 212, 191, 0.12)",
-    "teal_border": "rgba(45, 212, 191, 0.34)",
-    "teal_text": "#2DD4BF",
-    "coral_soft": "rgba(251, 113, 133, 0.12)",
-    "coral_border": "rgba(251, 113, 133, 0.36)",
-    "coral_text": "#FB7185",
-    "warn_bg": "rgba(251, 191, 36, 0.10)",
-    "warn_border": "rgba(251, 191, 36, 0.32)",
-    "warn_text": "#FCD34D",
-    "hover_overlay": "rgba(255, 255, 255, 0.045)",
-    "option_hover": "rgba(45, 212, 191, 0.14)",
-    "track_bg": "#1B2940",
-    "btn_text": "#042F2E",
-    "btn_shadow": "0 10px 24px -8px rgba(20, 184, 166, 0.50)",
-    "card_shadow": "0 12px 32px -20px rgba(0, 0, 0, 0.72)",
-    "scroll_track": "#080E1A",
-    "scroll_thumb": "#243550",
-    "scroll_thumb_hover": "#334E73",
-    "stepper_bg": "#131F33",
-    "stepper_hover": "#1C2D47",
-}
-
-LIGHT_THEME = {
-    "bg_app": "#F4F7FB",
-    "bg_glow": "radial-gradient(circle at 82% 8%, rgba(13, 148, 136, 0.06) 0%, transparent 44%)",
-    "bg_sidebar": "#FFFFFF",
-    "bg_panel": "#FFFFFF",
-    "bg_panel_soft": "#F8FAFC",
-    "bg_popover": "#FFFFFF",
-    "border_subtle": "#E2E8F0",
-    "border_hover": "#CBD5E1",
-    "border_input": "#CBD5E1",
-    "text_primary": "#0F172A",
-    "text_heading": "#0A1220",
-    "text_secondary": "#475569",
-    "text_muted": "#64748B",
-    "text_placeholder": "#64748B",
-    "teal_main": "#0D9488",
-    "teal_accent": "#0F766E",
-    "teal_soft": "rgba(13, 148, 136, 0.10)",
-    "teal_border": "rgba(13, 148, 136, 0.30)",
-    "teal_text": "#0F766E",
-    "coral_soft": "rgba(225, 29, 72, 0.08)",
-    "coral_border": "rgba(225, 29, 72, 0.28)",
-    "coral_text": "#BE123C",
-    "warn_bg": "rgba(217, 119, 6, 0.08)",
-    "warn_border": "rgba(217, 119, 6, 0.30)",
-    "warn_text": "#B45309",
-    "hover_overlay": "rgba(15, 23, 42, 0.04)",
-    "option_hover": "rgba(13, 148, 136, 0.11)",
-    "track_bg": "#E2E8F0",
-    "btn_text": "#FFFFFF",
-    "btn_shadow": "0 10px 22px -8px rgba(13, 148, 136, 0.42)",
-    "card_shadow": "0 8px 26px -18px rgba(15, 23, 42, 0.18)",
-    "scroll_track": "#F4F7FB",
-    "scroll_thumb": "#CBD5E1",
-    "scroll_thumb_hover": "#94A3B8",
-    "stepper_bg": "#F1F5F9",
-    "stepper_hover": "#E2E8F0",
-}
-
-active_theme_choice = st.session_state.get("theme_mode")
-# System Default intentionally behaves identically to Dark Mode.
-tokens = LIGHT_THEME if active_theme_choice == "Light Mode" else DARK_THEME
-
-css_vars = "\n".join(
-    f"    --{key.replace('_', '-')}: {value};"
-    for key, value in tokens.items()
-)
 
 st.markdown(
-    f"""
+    """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-:root {{
-{css_vars}
-}}
+:root {
+    --bg-app: #070D18;
+    --bg-sidebar: #0A111F;
+    --bg-panel: #0F192A;
+    --bg-panel-elevated: #121E32;
+    --bg-panel-soft: #0C1423;
+    --bg-popover: #101B2E;
+    --border-subtle: #1C2B42;
+    --border-hover: #2C4263;
+    --border-input: #243652;
+    --text-primary: #F1F5F9;
+    --text-heading: #FFFFFF;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --text-placeholder: #6E829F;
+    --teal-main: #14B8A6;
+    --teal-light: #2DD4BF;
+    --teal-soft: rgba(45, 212, 191, 0.11);
+    --teal-border: rgba(45, 212, 191, 0.30);
+    --coral-text: #FB7185;
+    --coral-soft: rgba(251, 113, 133, 0.12);
+    --coral-border: rgba(251, 113, 133, 0.36);
+    --warn-bg: rgba(251, 191, 36, 0.10);
+    --warn-border: rgba(251, 191, 36, 0.32);
+    --warn-text: #FCD34D;
+    --track-bg: #1A2840;
+    --card-shadow: 0 16px 40px -24px rgba(0, 0, 0, 0.80);
+    --btn-shadow: 0 10px 26px -8px rgba(20, 184, 166, 0.52);
+}
 
-html, body, .stApp, [class*="css"] {{
+html, body, .stApp, [class*="css"] {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}}
+}
 
-.stApp {{
+.stApp {
     background-color: var(--bg-app);
-    background-image: var(--bg-glow);
+    background-image:
+        radial-gradient(circle at 86% 4%, rgba(20, 184, 166, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 12% 94%, rgba(45, 212, 191, 0.05) 0%, transparent 38%);
     color: var(--text-primary);
-}}
+}
 
-.block-container {{
-    max-width: 1220px;
+.block-container {
+    max-width: 1200px;
     padding-top: 1.5rem;
     padding-bottom: 3rem;
-}}
+}
 
-header[data-testid="stHeader"] {{
+header[data-testid="stHeader"] {
     background: transparent !important;
-}}
+}
 
-/* Scrollbar */
-::-webkit-scrollbar {{
+/* Custom Scrollbar */
+::-webkit-scrollbar {
     width: 8px;
     height: 8px;
-}}
+}
 
-::-webkit-scrollbar-track {{
-    background: var(--scroll-track);
-}}
+::-webkit-scrollbar-track {
+    background: var(--bg-app);
+}
 
-::-webkit-scrollbar-thumb {{
-    background: var(--scroll-thumb);
+::-webkit-scrollbar-thumb {
+    background: #23344F;
     border-radius: 999px;
-}}
+}
 
-::-webkit-scrollbar-thumb:hover {{
-    background: var(--scroll-thumb-hover);
-}}
+::-webkit-scrollbar-thumb:hover {
+    background: #334C73;
+}
 
-/* Sidebar */
-section[data-testid="stSidebar"] {{
-    background-color: var(--bg-sidebar) !important;
+/* ===================================================
+   PREMIUM LEFT SIDEBAR
+   =================================================== */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0B1323 0%, #080F1C 100%) !important;
     border-right: 1px solid var(--border-subtle) !important;
-    min-width: 256px;
-    max-width: 274px;
-}}
+    min-width: 262px;
+    max-width: 278px;
+}
 
-section[data-testid="stSidebar"] > div:first-child {{
-    padding: 1.4rem 1rem 1.5rem 1rem;
-}}
+section[data-testid="stSidebar"] > div:first-child {
+    padding: 1.5rem 1.05rem 1.5rem 1.05rem;
+}
 
 button[data-testid="stSidebarCollapseButton"],
-button[data-testid="collapsedControl"] {{
+button[data-testid="collapsedControl"] {
     color: var(--text-secondary) !important;
-}}
+}
 
-.brand-bar {{
+.sb-brand-card {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 2px 4px 18px 4px;
-    border-bottom: 1px solid var(--border-subtle);
-    margin-bottom: 18px;
-}}
+    gap: 13px;
+    padding: 12px 13px;
+    background: linear-gradient(135deg, rgba(20, 184, 166, 0.12) 0%, rgba(15, 25, 42, 0.85) 100%);
+    border: 1px solid rgba(45, 212, 191, 0.22);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 26px -14px rgba(20, 184, 166, 0.35);
+}
 
-.brand-icon {{
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2DD4BF 0%, #14B8A6 55%, #0D9488 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 16px -4px rgba(13, 148, 136, 0.40);
+    box-shadow: 0 8px 20px -5px rgba(20, 184, 166, 0.55);
     flex-shrink: 0;
-}}
+}
 
-.brand-wordmark {{
+.brand-icon-sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+}
+
+.sb-brand-name {
     color: var(--text-heading);
-    font-size: 18.5px;
+    font-size: 18px;
     font-weight: 800;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     line-height: 1.1;
-}}
+}
 
-/* Sidebar Navigation */
-section[data-testid="stSidebar"] div[data-testid="stRadio"] > label {{
+.sb-brand-tagline {
+    color: var(--teal-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: 3px;
+    opacity: 0.9;
+}
+
+.sb-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--border-subtle) 18%, var(--border-subtle) 82%, transparent 100%);
+    margin: 2px 0 18px 0;
+}
+
+.sb-section-label {
+    color: var(--text-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    padding: 0 10px 9px 10px;
+}
+
+/* Sidebar Navigation Links */
+section[data-testid="stSidebar"] div[data-testid="stRadio"] > label {
     display: none;
-}}
+}
 
-section[data-testid="stSidebar"] div[data-testid="stRadio"] div[role="radiogroup"] {{
+section[data-testid="stSidebar"] div[data-testid="stRadio"] div[role="radiogroup"] {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    background-color: var(--bg-panel);
-    border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    padding: 12px 10px;
-    box-shadow: var(--card-shadow);
-}}
+    gap: 6px;
+}
 
-section[data-testid="stSidebar"] div[data-testid="stRadio"] div[role="radiogroup"]::before {{
-    content: "MENU";
-    display: block;
-    color: var(--text-muted);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    padding: 3px 12px 8px 12px;
-}}
-
-section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] {{
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] {
     margin: 0 !important;
-    padding: 10px 12px !important;
-    border-radius: 10px;
+    padding: 11px 14px !important;
+    border-radius: 11px;
     cursor: pointer;
     border: 1px solid transparent;
     border-left: 3px solid transparent;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-}}
+    background-color: transparent;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
 
-section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {{
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {
     display: none !important;
-}}
+}
 
-section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] p {{
-    color: var(--text-secondary) !important;
-    font-size: 14px !important;
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] p {
+    color: #9EB0C8 !important;
+    font-size: 14.2px !important;
     font-weight: 500 !important;
+    letter-spacing: -0.005em;
     margin: 0 !important;
-}}
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:hover {{
-    background-color: var(--hover-overlay);
-}}
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:hover {
+    background-color: rgba(255, 255, 255, 0.045);
+    border-color: rgba(44, 66, 99, 0.6);
+    transform: translateX(2px);
+}
 
-section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:hover p {{
-    color: var(--text-primary) !important;
-}}
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:hover p {
+    color: var(--text-heading) !important;
+}
 
-section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {{
-    background-color: var(--teal-soft);
-    border-color: var(--teal-border);
-    border-left: 3px solid var(--teal-main);
-}}
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
+    background: linear-gradient(90deg, rgba(45, 212, 191, 0.16) 0%, rgba(20, 184, 166, 0.04) 100%);
+    border-color: rgba(45, 212, 191, 0.22);
+    border-left: 3px solid var(--teal-light);
+    box-shadow: 0 8px 20px -14px rgba(20, 184, 166, 0.6);
+}
 
-section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) p {{
-    color: var(--teal-text) !important;
-    font-weight: 600 !important;
-}}
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) p {
+    color: var(--teal-light) !important;
+    font-weight: 650 !important;
+}
 
-.sb-theme-label {{
+.sb-bottom-note {
+    margin-top: 28px;
+    padding: 13px 14px;
+    border-top: 1px solid var(--border-subtle);
     color: var(--text-muted);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    margin: 22px 0 8px 4px;
-}}
+    font-size: 12px;
+    line-height: 1.5;
+}
 
-/* Global Widget Labels */
+.sb-bottom-note strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* ===================================================
+   GLOBAL FORM CONTROLS (TRANSPARENT SELECT BOXES)
+   =================================================== */
 div[data-testid="stWidgetLabel"] p,
-section[data-testid="stSidebar"] label,
-div[data-testid="stForm"] label {{
+div[data-testid="stForm"] label {
     color: var(--text-primary) !important;
     font-size: 13px !important;
     font-weight: 500 !important;
-}}
+}
 
-/* ===================================================
-   ALL SELECT BOXES — TRANSPARENT IN EVERY THEME/PAGE
-   =================================================== */
-div[data-baseweb="select"] > div {{
+div[data-baseweb="select"] > div {
     background-color: transparent !important;
     border: 1px solid var(--border-input) !important;
     border-radius: 10px !important;
     min-height: 44px !important;
     box-shadow: none !important;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}}
+}
 
-div[data-baseweb="select"] > div:hover {{
+div[data-baseweb="select"] > div:hover {
     border-color: var(--border-hover) !important;
-}}
+}
 
-div[data-baseweb="select"] > div:focus-within {{
+div[data-baseweb="select"] > div:focus-within {
     border-color: var(--teal-main) !important;
     box-shadow: 0 0 0 2px var(--teal-soft) !important;
-}}
+}
 
 div[data-baseweb="select"] > div > div,
-div[data-baseweb="select"] input {{
+div[data-baseweb="select"] input {
     background-color: transparent !important;
     color: var(--text-primary) !important;
-}}
+}
 
 div[data-baseweb="select"] div,
-div[data-baseweb="select"] span {{
+div[data-baseweb="select"] span {
     color: var(--text-primary) !important;
-}}
+}
 
-div[data-baseweb="select"] input::placeholder {{
+div[data-baseweb="select"] input::placeholder {
     color: var(--text-placeholder) !important;
     opacity: 1 !important;
-}}
+}
 
-div[data-baseweb="select"] svg {{
+div[data-baseweb="select"] svg {
     color: var(--text-secondary) !important;
     fill: var(--text-secondary) !important;
-}}
+}
 
-/* Dropdown Popover Menus */
 div[data-baseweb="popover"] > div,
-div[data-baseweb="popover"] ul[role="listbox"] {{
+div[data-baseweb="popover"] ul[role="listbox"] {
     background-color: var(--bg-popover) !important;
     border: 1px solid var(--border-input) !important;
     border-radius: 10px !important;
     box-shadow: var(--card-shadow) !important;
-}}
+}
 
-div[data-baseweb="popover"] li[role="option"] {{
+div[data-baseweb="popover"] li[role="option"] {
     color: var(--text-primary) !important;
     background-color: transparent !important;
     font-size: 13.5px !important;
     padding: 9px 12px !important;
-}}
+}
 
 div[data-baseweb="popover"] li[role="option"]:hover,
-div[data-baseweb="popover"] li[aria-selected="true"] {{
-    background-color: var(--option-hover) !important;
-    color: var(--teal-text) !important;
-}}
+div[data-baseweb="popover"] li[aria-selected="true"] {
+    background-color: rgba(45, 212, 191, 0.14) !important;
+    color: var(--teal-light) !important;
+}
 
-/* Number Inputs & Other Controls */
-div[data-baseweb="input"] > div {{
+div[data-baseweb="input"] > div {
     background-color: transparent !important;
     border: 1px solid var(--border-input) !important;
     border-radius: 10px !important;
     min-height: 44px !important;
     color: var(--text-primary) !important;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}}
+}
 
-div[data-baseweb="input"] > div:hover {{
+div[data-baseweb="input"] > div:hover {
     border-color: var(--border-hover) !important;
-}}
+}
 
-div[data-baseweb="input"] > div:focus-within {{
+div[data-baseweb="input"] > div:focus-within {
     border-color: var(--teal-main) !important;
     box-shadow: 0 0 0 2px var(--teal-soft) !important;
-}}
+}
 
-div[data-baseweb="input"] input {{
+div[data-baseweb="input"] input {
     background-color: transparent !important;
     color: var(--text-primary) !important;
-}}
+}
 
 button[data-testid="stNumberInputStepDown"],
-button[data-testid="stNumberInputStepUp"] {{
-    background-color: var(--stepper-bg) !important;
+button[data-testid="stNumberInputStepUp"] {
+    background-color: #131F33 !important;
     border-color: var(--border-input) !important;
     color: var(--text-primary) !important;
-}}
+}
 
 button[data-testid="stNumberInputStepDown"]:hover,
-button[data-testid="stNumberInputStepUp"]:hover {{
-    background-color: var(--stepper-hover) !important;
-    color: var(--teal-text) !important;
-}}
+button[data-testid="stNumberInputStepUp"]:hover {
+    background-color: #1C2D47 !important;
+    color: var(--teal-light) !important;
+}
 
-/* Main Top Brand Header */
-.top-header {{
+/* ===================================================
+   TOP HEADER
+   =================================================== */
+.top-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding-bottom: 16px;
-    margin-bottom: 24px;
+    margin-bottom: 26px;
     border-bottom: 1px solid var(--border-subtle);
     flex-wrap: wrap;
     gap: 12px;
-}}
+}
 
-.top-header-left {{
+.top-header-left {
     display: flex;
     align-items: center;
-    gap: 12px;
-}}
+    gap: 11px;
+}
 
-.top-header-title {{
+.top-header-title {
     color: var(--text-heading);
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 800;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     line-height: 1;
-}}
+}
 
-.top-header-tag {{
-    color: var(--teal-text);
+.top-header-sep {
+    color: #334155;
+    font-size: 15px;
+}
+
+.top-header-page {
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+.top-header-pill {
+    color: var(--teal-light);
     background: var(--teal-soft);
     border: 1px solid var(--teal-border);
     border-radius: 999px;
@@ -431,27 +412,256 @@ button[data-testid="stNumberInputStepUp"]:hover {{
     font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.02em;
-}}
+}
 
-/* Headings */
-.page-heading {{
+/* Typography */
+.page-heading {
     color: var(--text-heading);
-    font-size: 30px;
+    font-size: 31px;
     font-weight: 800;
     letter-spacing: -0.025em;
     margin: 0 0 8px 0;
     line-height: 1.2;
-}}
+}
 
-.page-subheading {{
+.page-subheading {
     color: var(--text-secondary);
-    font-size: 14.8px;
-    margin: 0 0 22px 0;
-    line-height: 1.55;
-}}
+    font-size: 15px;
+    margin: 0 0 24px 0;
+    line-height: 1.6;
+}
 
-/* Cards & Panels */
-.panel-card {{
+/* ===================================================
+   OVERVIEW WELCOME HERO (STRICTLY WELCOME ONLY)
+   =================================================== */
+.welcome-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #101E36 0%, #0C1628 58%, #0C232A 100%);
+    border: 1px solid rgba(45, 212, 191, 0.26);
+    border-radius: 20px;
+    padding: 40px 38px;
+    margin-bottom: 22px;
+    box-shadow: var(--card-shadow);
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.welcome-hero::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(45, 212, 191, 0.12);
+    border: 1px solid rgba(45, 212, 191, 0.30);
+    color: var(--teal-light);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 13px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.hero-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--teal-light);
+}
+
+.hero-heading {
+    color: var(--text-heading);
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin: 0 0 14px 0;
+}
+
+.hero-accent {
+    background: linear-gradient(90deg, #2DD4BF 0%, #5EEAD4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-copy {
+    color: #A6B6CC;
+    font-size: 15.8px;
+    line-height: 1.68;
+    max-width: 560px;
+    margin: 0;
+}
+
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-emblem {
+    width: 190px;
+    height: 190px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(20, 184, 166, 0.16) 0%, rgba(10, 18, 34, 0.85) 100%);
+    border: 1px solid rgba(45, 212, 191, 0.30);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 24px 50px -20px rgba(20, 184, 166, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero-emblem-ring {
+    width: 78px;
+    height: 78px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #2DD4BF 0%, #0D9488 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 26px -6px rgba(20, 184, 166, 0.55);
+}
+
+.hero-emblem-label {
+    color: #E2E8F0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Feature Highlight & About Cards */
+.card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.feature-card {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 22px 22px 20px 22px;
+    box-shadow: var(--card-shadow);
+    transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.feature-card:hover {
+    border-color: rgba(45, 212, 191, 0.32);
+    transform: translateY(-2px);
+}
+
+.icon-tile {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.feature-title {
+    color: var(--text-heading);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 7px 0;
+}
+
+.feature-desc {
+    color: var(--text-secondary);
+    font-size: 13.8px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* About Hero Banner */
+.about-hero {
+    background: linear-gradient(135deg, #101E36 0%, #0E192D 60%, #0C2128 100%);
+    border: 1px solid rgba(45, 212, 191, 0.24);
+    border-radius: 18px;
+    padding: 28px 30px;
+    margin-bottom: 18px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.about-brand-tile {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #2DD4BF 0%, #0D9488 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 26px -8px rgba(20, 184, 166, 0.55);
+    flex-shrink: 0;
+}
+
+.about-title {
+    color: var(--text-heading);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px 0;
+}
+
+.about-copy {
+    color: #A6B6CC;
+    font-size: 14.8px;
+    line-height: 1.62;
+    max-width: 720px;
+    margin: 0;
+}
+
+.step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--teal-soft);
+    border: 1px solid var(--teal-border);
+    color: var(--teal-light);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+/* Panels & Result Cards */
+.panel-card {
     background-color: var(--bg-panel);
     border: 1px solid var(--border-subtle);
     border-radius: 16px;
@@ -459,60 +669,67 @@ button[data-testid="stNumberInputStepUp"]:hover {{
     margin-bottom: 18px;
     box-shadow: var(--card-shadow);
     transition: border-color 0.15s ease;
-}}
+}
 
-.panel-card:hover {{
+.panel-card:hover {
     border-color: var(--border-hover);
-}}
+}
 
-.panel-eyebrow {{
+.panel-eyebrow {
     color: var(--text-muted);
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     margin-bottom: 10px;
-}}
+}
 
-.panel-title {{
-    color: var(--text-heading);
-    font-size: 18px;
-    font-weight: 700;
-    margin: 0;
-    line-height: 1.3;
-}}
-
-.panel-body {{
+.panel-body {
     color: var(--text-secondary);
-    font-size: 14.2px;
-    line-height: 1.65;
-    margin-top: 8px;
-}}
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 6px;
+}
 
-.prob-hero {{
+.result-card-churn {
+    border-left: 4px solid var(--coral-text);
+}
+
+.result-card-stay {
+    border-left: 4px solid var(--teal-main);
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.result-headline {
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.35;
+    margin: 10px 0 4px 0;
+}
+
+.prob-hero {
     font-size: 42px;
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.1;
     margin-top: 4px;
-}}
+}
 
-.prob-churn {{
+.prob-churn {
     color: var(--coral-text);
-}}
+}
 
-.prob-stay {{
-    color: var(--teal-text);
-}}
+.prob-stay {
+    color: var(--teal-light);
+}
 
-.empty-dash {{
-    font-size: 30px;
-    font-weight: 700;
-    color: var(--text-muted);
-    line-height: 1;
-}}
-
-.status-pill {{
+.status-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -522,64 +739,71 @@ button[data-testid="stNumberInputStepUp"]:hover {{
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-}}
+}
 
-.pill-churn {{
+.pill-churn {
     background-color: var(--coral-soft);
     border: 1px solid var(--coral-border);
     color: var(--coral-text);
-}}
+}
 
-.pill-stay {{
+.pill-stay {
     background-color: var(--teal-soft);
     border: 1px solid var(--teal-border);
-    color: var(--teal-text);
-}}
+    color: var(--teal-light);
+}
 
-.result-card-churn {{
-    border-left: 4px solid var(--coral-text);
-}}
-
-.result-card-stay {{
-    border-left: 4px solid var(--teal-main);
-}}
-
-.result-headline {{
-    font-size: 21px;
-    font-weight: 750;
-    line-height: 1.35;
-    margin: 10px 0 4px 0;
-}}
-
-.result-grid {{
-    display: grid;
-    grid-template-columns: 1.45fr 1fr;
-    gap: 20px;
-    align-items: center;
-}}
-
-.bar-track {{
+.bar-track {
     width: 100%;
     height: 10px;
     border-radius: 999px;
     background-color: var(--track-bg);
     overflow: hidden;
     margin-top: 12px;
-}}
+}
 
-.bar-fill-teal {{
+.bar-fill-teal {
     height: 100%;
     border-radius: 999px;
     background: linear-gradient(90deg, #0D9488 0%, #2DD4BF 100%);
-}}
+}
 
-.bar-fill-coral {{
+.bar-fill-coral {
     height: 100%;
     border-radius: 999px;
     background: linear-gradient(90deg, #E11D48 0%, #FB7185 100%);
-}}
+}
 
-.warn-banner {{
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.summary-tile {
+    background-color: var(--bg-panel-soft);
+    border: 1px solid var(--border-subtle);
+    border-radius: 11px;
+    padding: 13px 15px;
+}
+
+.summary-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.summary-value {
+    color: var(--text-heading);
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.warn-banner {
     background-color: var(--warn-bg);
     border: 1px solid var(--warn-border);
     color: var(--warn-text);
@@ -589,29 +813,29 @@ button[data-testid="stNumberInputStepUp"]:hover {{
     font-weight: 500;
     margin-top: 14px;
     line-height: 1.5;
-}}
+}
 
 /* Streamlit Bordered Containers -> Form Cards */
-div[data-testid="stVerticalBlockBorderWrapper"] {{
+div[data-testid="stVerticalBlockBorderWrapper"] {
     background-color: var(--bg-panel);
     border: 1px solid var(--border-subtle);
     border-radius: 16px;
     padding: 20px 22px 16px 22px;
     box-shadow: var(--card-shadow);
     transition: border-color 0.15s ease;
-}}
+}
 
-div[data-testid="stVerticalBlockBorderWrapper"]:hover {{
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
     border-color: var(--border-hover);
-}}
+}
 
-div[data-testid="stForm"] {{
+div[data-testid="stForm"] {
     background: transparent !important;
     border: none !important;
     padding: 0 !important;
-}}
+}
 
-.section-header-row {{
+.section-header-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -620,24 +844,24 @@ div[data-testid="stForm"] {{
     border-bottom: 1px solid var(--border-subtle);
     flex-wrap: wrap;
     gap: 8px;
-}}
+}
 
-.section-heading {{
+.section-heading {
     color: var(--text-heading);
     font-size: 16.5px;
     font-weight: 700;
     letter-spacing: -0.01em;
     margin: 0;
-}}
+}
 
-.section-description {{
+.section-description {
     color: var(--text-secondary);
     font-size: 13px;
     margin-top: 3px;
-}}
+}
 
-.section-pill {{
-    color: var(--teal-text);
+.section-pill {
+    color: var(--teal-light);
     background: var(--teal-soft);
     border: 1px solid var(--teal-border);
     font-size: 11px;
@@ -645,95 +869,79 @@ div[data-testid="stForm"] {{
     padding: 4px 10px;
     border-radius: 999px;
     white-space: nowrap;
-}}
+}
 
 /* Primary Buttons */
 div.stButton > button,
-div[data-testid="stFormSubmitButton"] > button {{
-    background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%) !important;
-    color: var(--btn-text) !important;
-    border: 1px solid rgba(45, 212, 191, 0.35) !important;
-    border-radius: 11px !important;
-    min-height: 48px !important;
-    font-size: 14.5px !important;
-    font-weight: 700 !important;
+div[data-testid="stFormSubmitButton"] > button {
+    background: linear-gradient(135deg, #2DD4BF 0%, #14B8A6 55%, #0D9488 100%) !important;
+    color: #042F2E !important;
+    border: 1px solid rgba(94, 234, 212, 0.42) !important;
+    border-radius: 12px !important;
+    min-height: 50px !important;
+    font-size: 14.8px !important;
+    font-weight: 750 !important;
     letter-spacing: 0.01em !important;
     box-shadow: var(--btn-shadow) !important;
     transition: transform 0.15s ease, filter 0.15s ease !important;
-}}
+}
 
 div.stButton > button:hover,
-div[data-testid="stFormSubmitButton"] > button:hover {{
+div[data-testid="stFormSubmitButton"] > button:hover {
     filter: brightness(1.06);
     transform: translateY(-1px);
-}}
+}
 
-/* Summary Grid inside Result */
-.summary-grid {{
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 14px;
-}}
-
-.summary-tile {{
-    background-color: var(--bg-panel-soft);
-    border: 1px solid var(--border-subtle);
-    border-radius: 11px;
-    padding: 13px 15px;
-}}
-
-.summary-label {{
-    color: var(--text-muted);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}}
-
-.summary-value {{
-    color: var(--text-heading);
-    font-size: 15px;
-    font-weight: 700;
-    margin-top: 5px;
-}}
-
-/* Streamlit Divider */
-hr {{
+hr {
     border-color: var(--border-subtle) !important;
-}}
+}
 
 /* Minimal Footer */
-.footer {{
+.footer {
     text-align: center;
     color: var(--text-muted);
     font-size: 12.5px;
     padding-top: 24px;
     padding-bottom: 8px;
-    margin-top: 28px;
+    margin-top: 30px;
     border-top: 1px solid var(--border-subtle);
-}}
+}
 
-@media (max-width: 900px) {{
-    .result-grid {{
+@media (max-width: 960px) {
+    .welcome-hero {
         grid-template-columns: 1fr;
-    }}
-    .summary-grid {{
+        padding: 30px 24px;
+    }
+    .hero-heading {
+        font-size: 31px;
+    }
+    .hero-visual {
+        justify-content: flex-start;
+    }
+    .hero-emblem {
+        width: 140px;
+        height: 140px;
+        border-radius: 22px;
+    }
+    .card-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .card-grid-2 {
+        grid-template-columns: 1fr;
+    }
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+    .summary-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }}
-    .page-heading {{
-        font-size: 25px;
-    }}
-    .prob-hero {{
-        font-size: 36px;
-    }}
-}}
+    }
+}
 
-@media (max-width: 560px) {{
-    .summary-grid {{
+@media (max-width: 560px) {
+    .summary-grid {
         grid-template-columns: 1fr;
-    }}
-}}
+    }
+}
 </style>
     """,
     unsafe_allow_html=True,
@@ -753,19 +961,58 @@ def load_model():
 model, feature_columns = load_model()
 
 # =====================================================
-# SHARED BRAND ICON SVG
+# SHARED INLINE SVG ICONS
 # =====================================================
 
 BRAND_ICON_SVG = (
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" '
-    'stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+    'stroke="#042F2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
     '<path d="M3 17l5-5 4 4 9-9"></path>'
     '<path d="M16 7h5v5"></path>'
     "</svg>"
 )
 
+HERO_ICON_SVG = (
+    '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" '
+    'stroke="#042F2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M3 17l5-5 4 4 9-9"></path>'
+    '<path d="M16 7h5v5"></path>'
+    "</svg>"
+)
+
+USER_ICON_SVG = (
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" '
+    'stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>'
+    '<circle cx="12" cy="7" r="4"></circle>'
+    "</svg>"
+)
+
+PULSE_ICON_SVG = (
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" '
+    'stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>'
+    "</svg>"
+)
+
+SHIELD_ICON_SVG = (
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" '
+    'stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>'
+    '<path d="M9 12l2 2 4-4"></path>'
+    "</svg>"
+)
+
+COMPASS_ICON_SVG = (
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" '
+    'stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<circle cx="12" cy="12" r="10"></circle>'
+    '<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>'
+    "</svg>"
+)
+
 # =====================================================
-# NAVIGATION SIDEBAR
+# PREMIUM LEFT SIDEBAR (3 PAGES ONLY)
 # =====================================================
 
 NAV_LABELS = {
@@ -776,10 +1023,15 @@ NAV_LABELS = {
 
 with st.sidebar:
     st.markdown(
-        f'<div class="brand-bar">'
+        f'<div class="sb-brand-card">'
         f'<div class="brand-icon">{BRAND_ICON_SVG}</div>'
-        f'<div class="brand-wordmark">ChurnIQ</div>'
-        f'</div>',
+        f'<div>'
+        f'<div class="sb-brand-name">ChurnIQ</div>'
+        f'<div class="sb-brand-tagline">Customer Insights</div>'
+        f'</div>'
+        f'</div>'
+        f'<div class="sb-divider"></div>'
+        f'<div class="sb-section-label">Navigation</div>',
         unsafe_allow_html=True,
     )
 
@@ -791,14 +1043,12 @@ with st.sidebar:
         label_visibility="collapsed",
     )
 
-    st.markdown('<div class="sb-theme-label">Appearance</div>', unsafe_allow_html=True)
-    st.selectbox(
-        "Appearance",
-        ["Dark Mode", "Light Mode", "System Default"],
-        index=None,
-        placeholder="Select theme...",
-        key="theme_mode",
-        label_visibility="collapsed",
+    st.markdown(
+        '<div class="sb-bottom-note">'
+        '<strong>ChurnIQ</strong><br>'
+        'Clear, focused customer churn predictions designed for quick everyday use.'
+        '</div>',
+        unsafe_allow_html=True,
     )
 
 # =====================================================
@@ -808,92 +1058,70 @@ with st.sidebar:
 st.markdown(
     f'<div class="top-header">'
     f'<div class="top-header-left">'
-    f'<div class="brand-icon">{BRAND_ICON_SVG}</div>'
-    f'<div class="top-header-title">ChurnIQ</div>'
+    f'<div class="brand-icon brand-icon-sm">{BRAND_ICON_SVG}</div>'
+    f'<span class="top-header-title">ChurnIQ</span>'
+    f'<span class="top-header-sep">/</span>'
+    f'<span class="top-header-page">{selected_page}</span>'
     f'</div>'
-    f'<div class="top-header-tag">Customer Churn Prediction</div>'
+    f'<div class="top-header-pill">Customer Churn Prediction</div>'
     f'</div>',
     unsafe_allow_html=True,
 )
 
 # =====================================================
-# PAGE 1: OVERVIEW
+# PAGE 1: OVERVIEW (WELCOME PAGE ONLY)
 # =====================================================
 
 if selected_page == "Overview":
 
     st.markdown(
-        '<div class="page-heading">Welcome to ChurnIQ</div>',
+        f'<div class="welcome-hero">'
+        f'<div style="position:relative;z-index:1;">'
+        f'<div class="hero-badge"><span class="hero-dot"></span>Customer Insights Workspace</div>'
+        f'<h1 class="hero-heading">Welcome to <span class="hero-accent">ChurnIQ</span></h1>'
+        f'<p class="hero-copy">'
+        f'Understand customer retention with clarity. ChurnIQ helps you explore customer profiles '
+        f'and predict customer churn in a clean, straightforward workspace.'
+        f'</p>'
+        f'</div>'
+        f'<div class="hero-visual">'
+        f'<div class="hero-emblem">'
+        f'<div class="hero-emblem-ring">{HERO_ICON_SVG}</div>'
+        f'<div class="hero-emblem-label">ChurnIQ</div>'
+        f'</div>'
+        f'</div>'
+        f'</div>',
         unsafe_allow_html=True,
     )
+
     st.markdown(
-        '<div class="page-subheading">'
-        'Gain clear customer retention insights. Enter customer details on the Predict page to see whether a customer is likely to stay or leave.'
-        '</div>',
+        f'<div class="card-grid-3">'
+        f'<div class="feature-card">'
+        f'<div class="icon-tile">{USER_ICON_SVG}</div>'
+        f'<div class="feature-title">Simple Customer Entry</div>'
+        f'<p class="feature-desc">Fill in profile, service, and billing information through a clean, organized layout.</p>'
+        f'</div>'
+        f'<div class="feature-card">'
+        f'<div class="icon-tile">{PULSE_ICON_SVG}</div>'
+        f'<div class="feature-title">Instant Churn Guidance</div>'
+        f'<p class="feature-desc">Receive a clear indication of whether a customer is likely to stay or leave.</p>'
+        f'</div>'
+        f'<div class="feature-card">'
+        f'<div class="icon-tile">{SHIELD_ICON_SVG}</div>'
+        f'<div class="feature-title">Built for Action</div>'
+        f'<p class="feature-desc">Support timely retention conversations with an easy-to-read outcome.</p>'
+        f'</div>'
+        f'</div>',
         unsafe_allow_html=True,
     )
-
-    last_result = st.session_state["last_result"]
-
-    if last_result is not None:
-        is_churn = last_result["prediction"] == "Yes"
-        card_cls = "result-card-churn" if is_churn else "result-card-stay"
-        pill_cls = "pill-churn" if is_churn else "pill-stay"
-        pill_text = "⚠️ Likely to Churn" if is_churn else "✅ Likely to Stay"
-        headline_text = (
-            "This customer is likely to churn."
-            if is_churn
-            else "This customer is likely to stay."
-        )
-        headline_color = "var(--coral-text)" if is_churn else "var(--teal-text)"
-
-        if last_result["probability_percentage"] is not None:
-            prob_display = f'{last_result["probability_percentage"]:.2f}%'
-            prob_cls = "prob-churn" if is_churn else "prob-stay"
-            bar_cls = "bar-fill-coral" if is_churn else "bar-fill-teal"
-            width = max(0.0, min(100.0, float(last_result["probability_percentage"])))
-            right_html = (
-                f'<div>'
-                f'<div class="panel-eyebrow">Churn Probability</div>'
-                f'<div class="prob-hero {prob_cls}">{prob_display}</div>'
-                f'<div class="bar-track"><div class="{bar_cls}" style="width:{width:.1f}%;"></div></div>'
-                f'</div>'
-            )
-        else:
-            right_html = ""
-
-        st.markdown(
-            f'<div class="panel-card {card_cls}">'
-            f'<div class="result-grid">'
-            f'<div>'
-            f'<div class="panel-eyebrow">Latest Prediction</div>'
-            f'<span class="status-pill {pill_cls}">{pill_text}</span>'
-            f'<div class="result-headline" style="color:{headline_color};">{headline_text}</div>'
-            f'</div>'
-            f'{right_html}'
-            f'</div>'
-            f'</div>',
-            unsafe_allow_html=True,
-        )
-    else:
-        st.markdown(
-            '<div class="panel-card">'
-            '<div class="panel-eyebrow">Latest Prediction</div>'
-            '<div class="empty-dash">&mdash;</div>'
-            '<div class="panel-body">'
-            'No prediction has been run yet. Open the Predict page to submit customer details and view the latest result here.'
-            '</div>'
-            '</div>',
-            unsafe_allow_html=True,
-        )
 
     def _go_to_predict():
         st.session_state["nav_page"] = "Predict"
 
-    col_cta, _ = st.columns([1, 2.2])
+    col_cta, _ = st.columns([1.05, 2.15])
     with col_cta:
         st.button(
-            "Go to Predict →",
+            "Start Prediction →",
             use_container_width=True,
             on_click=_go_to_predict,
         )
@@ -969,7 +1197,7 @@ elif selected_page == "Predict":
                     "Tenure (Months)",
                     min_value=0,
                     max_value=100,
-                    value=12,
+                    value=0,
                 )
 
                 phone_service = st.selectbox(
@@ -1114,7 +1342,7 @@ elif selected_page == "Predict":
                 monthly_charges = st.number_input(
                     "Monthly Charges ($)",
                     min_value=0.0,
-                    value=70.0,
+                    value=0.0,
                     step=1.0,
                 )
 
@@ -1122,7 +1350,7 @@ elif selected_page == "Predict":
                 total_charges = st.number_input(
                     "Total Charges ($)",
                     min_value=0.0,
-                    value=840.0,
+                    value=0.0,
                     step=1.0,
                 )
 
@@ -1291,7 +1519,7 @@ elif selected_page == "Predict":
                     if is_churn
                     else "This profile indicates a stronger likelihood of staying."
                 )
-                headline_color = "var(--coral-text)" if is_churn else "var(--teal-text)"
+                headline_color = "var(--coral-text)" if is_churn else "var(--teal-light)"
                 prob_cls = "prob-churn" if is_churn else "prob-stay"
                 bar_cls = "bar-fill-coral" if is_churn else "bar-fill-teal"
                 bar_width = max(0.0, min(100.0, float(probability_percentage)))
@@ -1357,7 +1585,7 @@ elif selected_page == "Predict":
                     if is_churn
                     else "✅ This customer is likely to stay."
                 )
-                headline_color = "var(--coral-text)" if is_churn else "var(--teal-text)"
+                headline_color = "var(--coral-text)" if is_churn else "var(--teal-light)"
 
                 st.markdown(
                     f'<div class="panel-card {card_cls}">'
@@ -1369,7 +1597,7 @@ elif selected_page == "Predict":
                 )
 
 # =====================================================
-# PAGE 3: ABOUT (MINIMAL, USER-FACING ONLY)
+# PAGE 3: ABOUT (USER-FRIENDLY & CONCISE ONLY)
 # =====================================================
 
 elif selected_page == "About":
@@ -1378,19 +1606,65 @@ elif selected_page == "About":
         '<div class="page-heading">About ChurnIQ</div>',
         unsafe_allow_html=True,
     )
+    st.markdown(
+        '<div class="page-subheading">'
+        'A simple, modern workspace for understanding whether customers are likely to stay or leave.'
+        '</div>',
+        unsafe_allow_html=True,
+    )
 
     st.markdown(
-        '<div class="panel-card">'
-        '<div class="panel-eyebrow">Application</div>'
-        '<div class="panel-title">ChurnIQ</div>'
-        '<div class="panel-body">'
-        'ChurnIQ helps you evaluate whether a customer is likely to stay or leave by turning everyday profile, service, and billing information into a clear, easy-to-read prediction.'
+        f'<div class="about-hero">'
+        f'<div class="about-brand-tile">{HERO_ICON_SVG}</div>'
+        f'<div>'
+        f'<h2 class="about-title">ChurnIQ</h2>'
+        f'<p class="about-copy">'
+        f'ChurnIQ helps teams identify potential customer churn early by turning everyday profile, '
+        f'service, and billing details into a clear, readable prediction.'
+        f'</p>'
+        f'</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        f'<div class="card-grid-2">'
+        f'<div class="feature-card">'
+        f'<div class="icon-tile">{COMPASS_ICON_SVG}</div>'
+        f'<div class="feature-title">Our Purpose</div>'
+        f'<p class="feature-desc">'
+        f'To make customer retention decisions easier and faster by giving you a calm, focused place '
+        f'to review customer details and recognize churn risk.'
+        f'</p>'
+        f'</div>'
+        f'<div class="feature-card">'
+        f'<div class="icon-tile">{SHIELD_ICON_SVG}</div>'
+        f'<div class="feature-title">Simple to Use</div>'
+        f'<p class="feature-desc">'
+        f'Every field is grouped into clear sections with straightforward choices, so anyone can '
+        f'complete an assessment in moments.'
+        f'</p>'
+        f'</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        '<div class="card-grid-3">'
+        '<div class="feature-card">'
+        '<div class="step-badge">1</div>'
+        '<div class="feature-title">Open Predict</div>'
+        '<p class="feature-desc">Select Predict from the sidebar menu to open the customer form.</p>'
         '</div>'
+        '<div class="feature-card">'
+        '<div class="step-badge">2</div>'
+        '<div class="feature-title">Enter Details</div>'
+        '<p class="feature-desc">Choose an option for each field and enter the customer\'s tenure and charges.</p>'
         '</div>'
-        '<div class="panel-card">'
-        '<div class="panel-eyebrow">How to Use</div>'
-        '<div class="panel-body" style="margin-top:0;">'
-        'Open the Predict page from the sidebar, select an option for each field, adjust the billing amounts and tenure as needed, and click Predict Customer Churn. Your latest result will also appear on the Overview page.'
+        '<div class="feature-card">'
+        '<div class="step-badge">3</div>'
+        '<div class="feature-title">View Outcome</div>'
+        '<p class="feature-desc">Click Predict Customer Churn to immediately see the result on screen.</p>'
         '</div>'
         '</div>',
         unsafe_allow_html=True,
