@@ -1324,75 +1324,213 @@ else:
     st.markdown(
         """
 <style>
-/* Light-Mode-only guard: keeps every BaseWeb widget and portal light even if the
-   browser / Streamlit base theme is dark. Colours match the existing light palette. */
+/* Light-Mode-only selectbox & dropdown fix: keeps every BaseWeb widget and
+   body-level portal fully light with dark text. Does not affect Dark Mode. */
 
-/* Select controls */
-html body div[data-baseweb="select"] { background-color: transparent !important; color-scheme: light !important; }
+/* ---------- 1. CLOSED SELECT CONTROL (ALL SECTIONS & SIDEBAR) ---------- */
+html body div[data-baseweb="select"] {
+    background-color: transparent !important;
+    background: transparent !important;
+    color-scheme: light !important;
+}
+
+/* Keep inner wrappers transparent with dark charcoal text */
 html body div[data-baseweb="select"] :where(div, span, p, input) {
     background-color: transparent !important;
+    background: transparent !important;
     color: #0F172A !important;
     -webkit-text-fill-color: #0F172A !important;
 }
-html body div[data-baseweb="select"] > div {
+
+/* Visible select box control */
+html body div[data-baseweb="select"] > div,
+html body div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
     background-color: #F8FAFC !important;
+    background: #F8FAFC !important;
+    color: #0F172A !important;
     border: 1px solid #CBD5E1 !important;
+    border-color: #CBD5E1 !important;
     border-radius: 9px !important;
     box-shadow: none !important;
 }
+
+/* Placeholder text (muted grey) */
 html body div[data-baseweb="select"] input::placeholder {
-    color: #64748B !important; -webkit-text-fill-color: #64748B !important; opacity: 1 !important;
+    color: #64748B !important;
+    -webkit-text-fill-color: #64748B !important;
+    opacity: 1 !important;
 }
+
+html body div[data-baseweb="select"] input::-webkit-input-placeholder {
+    color: #64748B !important;
+    -webkit-text-fill-color: #64748B !important;
+    opacity: 1 !important;
+}
+
+/* Dropdown arrow & clear icons (dark) */
 html body div[data-baseweb="select"] svg,
-html body div[data-baseweb="select"] svg path { fill: #64748B !important; color: #64748B !important; }
-html body div[data-baseweb="select"] > div:hover {
-    background-color: #FFFFFF !important; border-color: #94A3B8 !important;
+html body div[data-baseweb="select"] svg path,
+html body div[data-testid="stSelectbox"] svg,
+html body div[data-testid="stSelectbox"] svg path {
+    fill: #334155 !important;
+    color: #334155 !important;
 }
+
+/* Hover state */
+html body div[data-baseweb="select"] > div:hover,
+html body div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    border-color: #94A3B8 !important;
+}
+
+html body div[data-baseweb="select"] > div:hover svg,
+html body div[data-baseweb="select"] > div:hover svg path {
+    fill: #0F172A !important;
+    color: #0F172A !important;
+}
+
+/* Focus / active state */
 html body div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) {
-    background-color: #FFFFFF !important; border-color: #0D9488 !important;
-    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18) !important;
-}
-html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) {
-    background-color: #FFFFFF !important; border-color: #0D9488 !important;
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    border-color: #0D9488 !important;
     box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18) !important;
 }
 
-/* Dropdown popover / menu / options */
+html body div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) svg,
+html body div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) svg path {
+    fill: #0F172A !important;
+    color: #0F172A !important;
+}
+
+/* Open state (kept standalone so browsers without :has() still keep rules above) */
+html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) {
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    border-color: #0D9488 !important;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18) !important;
+}
+
+html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) svg,
+html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) svg path {
+    fill: #0F172A !important;
+    color: #0F172A !important;
+}
+
+/* Disabled select box */
+html body div[data-baseweb="select"] > div[aria-disabled="true"] {
+    background-color: #F1F5F9 !important;
+    background: #F1F5F9 !important;
+    border-color: #E2E8F0 !important;
+    opacity: 0.7 !important;
+}
+
+/* ---------- 2. OPEN DROPDOWN POPOVER / MENU / LISTBOX (BODY-LEVEL PORTAL) ---------- */
 html body div[data-baseweb="popover"] {
-    background-color: #FFFFFF !important; color: #0F172A !important; color-scheme: light !important;
-    border: 1px solid #CBD5E1 !important; border-radius: 10px !important; overflow: hidden !important;
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    color-scheme: light !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
     box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12) !important;
 }
+
 html body div[data-baseweb="popover"] :where(div, ul, li, span, p) {
-    background-color: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important;
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border-color: #CBD5E1 !important;
     scrollbar-color: #CBD5E1 #FFFFFF !important;
 }
+
+html body div[data-baseweb="popover"] svg,
+html body div[data-baseweb="popover"] svg path {
+    fill: #0F172A !important;
+    color: #0F172A !important;
+}
+
 html body :is(ul, div)[role="listbox"],
 html body :is(ul, div)[data-baseweb="menu"],
 html body [data-testid="stSelectboxVirtualDropdown"] {
-    background-color: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important;
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border-color: #CBD5E1 !important;
+    scrollbar-color: #CBD5E1 #FFFFFF !important;
 }
+
+/* Dropdown scrollbars (light) */
+html body :is(ul, div)[role="listbox"]::-webkit-scrollbar,
+html body [data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar {
+    width: 7px !important;
+    background: #FFFFFF !important;
+}
+
+html body :is(ul, div)[role="listbox"]::-webkit-scrollbar-track,
+html body [data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar-track {
+    background: #FFFFFF !important;
+}
+
+html body :is(ul, div)[role="listbox"]::-webkit-scrollbar-thumb,
+html body [data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar-thumb {
+    background: #CBD5E1 !important;
+    border-radius: 999px !important;
+}
+
+/* ---------- 3. DROPDOWN OPTIONS ---------- */
+/* Normal option row */
 html body :is(li, div)[role="option"],
 html body :is(li, div)[data-baseweb="option"] {
-    background-color: #FFFFFF !important; color: #0F172A !important; -webkit-text-fill-color: #0F172A !important;
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    transition: background-color 0.12s ease, color 0.12s ease !important;
 }
+
+/* Keep nested text wrappers transparent so row background is uniform */
 html body :is(li, div)[role="option"] :where(*),
 html body :is(li, div)[data-baseweb="option"] :where(*),
 html body div[data-baseweb="popover"] :is(li, div)[role="option"] :where(*) {
-    background-color: transparent !important; color: inherit !important; -webkit-text-fill-color: inherit !important;
+    background-color: transparent !important;
+    background: transparent !important;
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
 }
+
+/* Hovered / focused / highlighted option */
 html body :is(li, div)[role="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]),
 html body :is(li, div)[data-baseweb="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]) {
-    background-color: #F1F5F9 !important; color: #0F172A !important;
+    background-color: #F1F5F9 !important;
+    background: #F1F5F9 !important;
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
 }
+
+/* Selected option – light teal background with dark text */
 html body :is(li, div)[role="option"][aria-selected="true"],
 html body :is(li, div)[data-baseweb="option"][aria-selected="true"] {
-    background-color: rgba(13, 148, 136, 0.12) !important; color: #0F766E !important;
-    -webkit-text-fill-color: #0F766E !important; font-weight: 600 !important;
+    background-color: #CCFBF1 !important;
+    background: #CCFBF1 !important;
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    font-weight: 600 !important;
     box-shadow: inset 3px 0 0 #0D9488 !important;
 }
 
-/* Number / text inputs */
+/* Selected + hovered / focused option */
+html body :is(li, div)[role="option"][aria-selected="true"]:is(:hover, :focus, :focus-visible),
+html body :is(li, div)[data-baseweb="option"][aria-selected="true"]:is(:hover, :focus, :focus-visible) {
+    background-color: #B2F5EA !important;
+    background: #B2F5EA !important;
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+}
+
+/* ---------- 4. NUMBER / TEXT INPUTS (PRESERVED) ---------- */
 html body div[data-testid="stNumberInput"] div[data-testid="stNumberInputContainer"],
 html body div[data-testid="stNumberInput"] div[data-baseweb="input"],
 html body div[data-testid="stTextInput"] div[data-baseweb="input"],
@@ -1420,7 +1558,7 @@ html body button[data-testid="stNumberInputStepUp"]:hover {
     background-color: #E2E8F0 !important; color: #0F766E !important;
 }
 
-/* Tooltips */
+/* ---------- 5. TOOLTIPS (PRESERVED) ---------- */
 html body div[data-baseweb="tooltip"],
 html body div[data-baseweb="tooltip"] > div {
     background-color: #FFFFFF !important; color: #0F172A !important; border-color: #CBD5E1 !important;
