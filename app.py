@@ -360,56 +360,28 @@ div[data-testid="stForm"] label {
 }
 
 /* ===================================================
-   SELECT BOXES & DROPDOWN MENUS — ALL STATES & BASEWEB
+   SELECT BOXES — EXACT SAME DESIGN AS NUMBER INPUTS
    =================================================== */
-div[data-testid="stSelectbox"],
 div[data-testid="stSelectbox"] > div,
-div[data-testid="stSelectbox"] div[data-baseweb="select"],
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div > div,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] div,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] button,
-div[data-baseweb="select"],
-div[data-baseweb="select"] > div > div,
-div[data-baseweb="select"] div,
-div[data-baseweb="select"] input,
-div[data-baseweb="select"] button {
-    background: transparent !important;
+div[data-testid="stSelectbox"] div[data-baseweb="select"] {
     background-color: transparent !important;
-    box-shadow: none !important;
 }
 
-/* Closed Select Box — single crisp 1px border, fully transparent */
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
 div[data-baseweb="select"] > div {
-    background: transparent !important;
     background-color: transparent !important;
     border: 1px solid var(--border-input) !important;
     border-radius: 10px !important;
     min-height: 44px !important;
-    padding: 2px 6px !important;
     box-shadow: none !important;
-    transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+    overflow: hidden;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-/* Strip inner borders so no double border appears in any state */
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div div,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div input,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div button,
-div[data-baseweb="select"] > div div,
-div[data-baseweb="select"] > div input,
-div[data-baseweb="select"] > div button {
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-}
-
-/* Hover, Focus, Active & Open States on Closed Select Box */
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
 div[data-baseweb="select"] > div:hover {
-    background: transparent !important;
     background-color: transparent !important;
-    border-color: rgba(45, 212, 191, 0.52) !important;
+    border-color: rgba(45, 212, 191, 0.50) !important;
 }
 
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
@@ -419,22 +391,55 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"]:has([aria-expanded="tr
 div[data-baseweb="select"] > div:focus-within,
 div[data-baseweb="select"] > div:active,
 div[data-baseweb="select"] > div[aria-expanded="true"] {
-    background: transparent !important;
     background-color: transparent !important;
     border-color: var(--teal-light) !important;
     box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14) !important;
 }
 
-/* Selected Value, Placeholder & Typing Text */
+/* Strip nested fills/borders inside select box wrappers (matches number input) */
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div div,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div input,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div button,
+div[data-baseweb="select"] > div div,
+div[data-baseweb="select"] > div input,
+div[data-baseweb="select"] > div button {
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Match number input right-side control divider on the select box arrow zone */
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div > div:last-child,
+div[data-baseweb="select"] > div > div:last-child {
+    border-left: 1px solid var(--border-subtle) !important;
+    align-self: stretch !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 10px !important;
+    transition: background-color 0.14s ease !important;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div > div:last-child:hover,
+div[data-baseweb="select"] > div > div:last-child:hover {
+    background-color: rgba(45, 212, 191, 0.12) !important;
+}
+
 div[data-testid="stSelectbox"] div[data-baseweb="select"] div,
 div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
 div[data-testid="stSelectbox"] div[data-baseweb="select"] input,
 div[data-baseweb="select"] div,
 div[data-baseweb="select"] span,
 div[data-baseweb="select"] input {
+    background-color: transparent !important;
     color: var(--text-primary) !important;
     -webkit-text-fill-color: var(--text-primary) !important;
     font-size: 14px !important;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input,
+div[data-baseweb="select"] input {
+    min-height: 42px !important;
 }
 
 div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder,
@@ -444,13 +449,12 @@ div[data-baseweb="select"] input::placeholder {
     opacity: 1 !important;
 }
 
-/* Dropdown Arrow & Clear Button Icons */
 div[data-testid="stSelectbox"] div[data-baseweb="select"] svg,
 div[data-baseweb="select"] svg {
     color: var(--text-secondary) !important;
     fill: var(--text-secondary) !important;
-    background: transparent !important;
-    transition: color 0.15s ease, fill 0.15s ease;
+    background-color: transparent !important;
+    transition: color 0.14s ease, fill 0.14s ease;
 }
 
 div[data-testid="stSelectbox"] div[data-baseweb="select"]:hover svg,
