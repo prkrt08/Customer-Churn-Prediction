@@ -1,37 +1,56 @@
 import streamlit as st
-import pandas as pd
-import joblib
+
+# --- Result display (expects `prediction` and `churn_probability`) ---
+# `churn_probability` should be in [0.0, 1.0] (e.g. model.predict_proba(X)[0][1]),
+# or `None` if your model does not support predict_proba.
+is_churn = str(prediction).strip().lower() in {"yes", "1", "true", "churn"}
+
+with st.container(border=True):
+    if churn_probability is not None:
+        safe_prob = min(max(float(churn_probability), 0.0), 1.0)
+        probability_percentage = safe_prob * 100
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            if is_churn:
+                st.error("⚠️ This customer is likely to churn.")
+                st.markdown(
+                    '<div class="result-label">Customer is predicted to churn.</div>',
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.success("✅ This customer is likely to stay.")
+                st.markdown(
+                    '<div class="result-label">Customer is predicted to stay.</div>',
+                    unsafe_allow_html=True,
+                )
+
+        with col2:
+            st.markdown(
+                '<div class="result-label">CHURN PROBABILITY</div>',
+                unsafe_allow_html=True,
+            )
+            st.markdown(
+                f'<div class="result-value">{probability_percentage:.2f}%</div>',
+                unsafe_allow_html=True,
+            )
+            st.progress(safe_prob)
+    else:
+        if is_churn:
+            st.error("⚠️ This customer is likely to churn.")
+        else:
+            st.success("✅ This customer is likely to stay.")
 
 # =====================================================
-# PAGE CONFIGURATION
-# =====================================================
-st.set_page_config(
-    page_title="ChurnIQ | Customer Churn Prediction",
-    page_icon="📊",
-    layout="wide",
-    initial_sidebar_state="collapsed",
-)
-
-# =====================================================
-# CUSTOM PROFESSIONAL DESIGN
+# FOOTER
 # =====================================================
 st.markdown(
     """
-    <style>
-    .stApp {
-        background-color: #F5F7FB;
-        color: #172B4D;
-    }
-    .block-container {
-        max-width: 1450px;
-        padding-top: 2rem;
-        padding-bottom: 3rem;
-    }
-    header[data-testid="stHeader"] {
-        background: transparent;
-    }
-    .section-heading {
-        color: #173B70;
-        font-size: 21px;
-        font-weight: 700;
-        margin-bottom: 5px;
+    <div class="footer">
+        Customer Churn Prediction | Machine Learning Project<br>
+        Built with Python, Scikit-learn and Streamlit
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
