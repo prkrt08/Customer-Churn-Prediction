@@ -359,345 +359,70 @@ div[data-testid="stForm"] label {
     letter-spacing: 0.005em;
 }
 
-/* ===================================================
-   SELECT BOXES — EXACT SAME DESIGN AS NUMBER INPUTS
-   =================================================== */
-div[data-testid="stSelectbox"] > div,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] {
-    background-color: transparent !important;
-}
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+/* ==========================================
+   CHURNIQ — FORCE TRANSPARENT SELECT BOXES
+========================================== */
+
+/* Closed select box */
 div[data-baseweb="select"] > div {
+    background: transparent !important;
     background-color: transparent !important;
-    border: 1px solid var(--border-input) !important;
-    border-radius: 10px !important;
-    min-height: 44px !important;
-    box-shadow: none !important;
-    overflow: hidden;
-    transition: border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
-div[data-baseweb="select"] > div:hover {
-    background-color: transparent !important;
-    border-color: rgba(45, 212, 191, 0.50) !important;
-}
-
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:active,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div[aria-expanded="true"],
-div[data-testid="stSelectbox"] div[data-baseweb="select"]:has([aria-expanded="true"]) > div,
-div[data-baseweb="select"] > div:focus-within,
-div[data-baseweb="select"] > div:active,
-div[data-baseweb="select"] > div[aria-expanded="true"] {
-    background-color: transparent !important;
-    border-color: var(--teal-light) !important;
-    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14) !important;
-}
-
-/* Strip nested fills/borders inside select box wrappers (matches number input) */
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div div,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div input,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div button,
-div[data-baseweb="select"] > div div,
-div[data-baseweb="select"] > div input,
-div[data-baseweb="select"] > div button {
-    background-color: transparent !important;
-    border: none !important;
-    outline: none !important;
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
+    border-radius: 9px !important;
     box-shadow: none !important;
 }
 
-/* Match number input right-side control divider on the select box arrow zone */
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div > div:last-child,
-div[data-baseweb="select"] > div > div:last-child {
-    border-left: 1px solid var(--border-subtle) !important;
-    align-self: stretch !important;
-    display: flex !important;
-    align-items: center !important;
-    padding: 0 10px !important;
-    transition: background-color 0.14s ease !important;
+/* Select box hover and focus */
+div[data-baseweb="select"] > div:hover,
+div[data-baseweb="select"] > div:focus-within {
+    background: transparent !important;
+    border: 1px solid #2DD4BF !important;
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.15) !important;
 }
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div > div:last-child:hover,
-div[data-baseweb="select"] > div > div:last-child:hover {
-    background-color: rgba(45, 212, 191, 0.12) !important;
-}
-
-div[data-testid="stSelectbox"] div[data-baseweb="select"] div,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input,
-div[data-baseweb="select"] div,
-div[data-baseweb="select"] span,
+/* Selected value and placeholder */
+div[data-baseweb="select"] *,
 div[data-baseweb="select"] input {
-    background-color: transparent !important;
-    color: var(--text-primary) !important;
-    -webkit-text-fill-color: var(--text-primary) !important;
-    font-size: 14px !important;
+    color: #F1F5F9 !important;
 }
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input,
-div[data-baseweb="select"] input {
-    min-height: 42px !important;
-}
-
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder,
-div[data-baseweb="select"] input::placeholder {
-    color: var(--text-placeholder) !important;
-    -webkit-text-fill-color: var(--text-placeholder) !important;
-    opacity: 1 !important;
-}
-
-div[data-testid="stSelectbox"] div[data-baseweb="select"] svg,
-div[data-baseweb="select"] svg {
-    color: var(--text-secondary) !important;
-    fill: var(--text-secondary) !important;
-    background-color: transparent !important;
-    transition: color 0.14s ease, fill 0.14s ease;
-}
-
-div[data-testid="stSelectbox"] div[data-baseweb="select"]:hover svg,
-div[data-testid="stSelectbox"] div[data-baseweb="select"]:focus-within svg,
-div[data-baseweb="select"]:hover svg,
-div[data-baseweb="select"]:focus-within svg {
-    color: var(--teal-light) !important;
-    fill: var(--teal-light) !important;
-}
-
-/* Opened Dropdown Menu Portal (BaseWeb + Streamlit Virtual Dropdown) */
+/* Open dropdown popup */
 div[data-baseweb="popover"],
 div[data-baseweb="popover"] > div,
-div[data-baseweb="popover"] > div > div,
-div[data-baseweb="popover"] div[data-baseweb="menu"],
-div[data-baseweb="popover"] ul[role="listbox"],
-div[data-baseweb="popover"] ul[data-testid="stSelectboxVirtualDropdown"],
-div[data-baseweb="popover"] div[data-testid="stSelectboxVirtualDropdown"],
 div[data-baseweb="menu"],
-ul[role="listbox"],
-ul[data-testid="stSelectboxVirtualDropdown"],
-div[data-testid="stSelectboxVirtualDropdown"] {
-    background: #0C1628 !important;
-    background-color: #0C1628 !important;
+ul[role="listbox"] {
+    background: #101A2B !important;
+    background-color: #101A2B !important;
+    border: 1px solid #26374D !important;
 }
 
-div[data-baseweb="popover"] > div {
-    border: 1px solid var(--border-input) !important;
-    border-radius: 12px !important;
-    box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(45, 212, 191, 0.08) !important;
-    padding: 5px !important;
-    overflow: hidden !important;
-}
-
-/* Keep inner virtual list wrappers flush and dark navy (no grey strip) */
-div[data-baseweb="popover"] > div > div,
-div[data-baseweb="popover"] div[data-baseweb="menu"],
-div[data-baseweb="popover"] ul[role="listbox"],
-div[data-baseweb="popover"] div[data-testid="stSelectboxVirtualDropdown"],
-div[data-baseweb="popover"] div[data-testid="stSelectboxVirtualDropdown"] > div {
+/* Dropdown options */
+div[data-baseweb="popover"] li,
+div[data-baseweb="popover"] [role="option"],
+ul[role="listbox"] li {
     background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    color: #F1F5F9 !important;
 }
 
-/* Dropdown Scrollbar */
-div[data-baseweb="popover"] ul[role="listbox"]::-webkit-scrollbar,
-div[data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar {
-    width: 6px;
-}
-
-div[data-baseweb="popover"] ul[role="listbox"]::-webkit-scrollbar-track,
-div[data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar-track {
-    background: #0B1424;
-}
-
-div[data-baseweb="popover"] ul[role="listbox"]::-webkit-scrollbar-thumb,
-div[data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar-thumb {
-    background: #243652;
-    border-radius: 999px;
-}
-
-div[data-baseweb="popover"] ul[role="listbox"]::-webkit-scrollbar-thumb:hover,
-div[data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar-thumb:hover {
-    background: #335075;
-}
-
-/* Dropdown Options — Default State */
-div[data-baseweb="popover"] li[role="option"],
-div[data-baseweb="popover"] li[data-baseweb="menu-item"],
-div[data-testid="stSelectboxVirtualDropdown"] li[role="option"],
-ul[role="listbox"] li[role="option"] {
-    background: transparent !important;
-    background-color: transparent !important;
-    color: #E2E8F0 !important;
-    -webkit-text-fill-color: #E2E8F0 !important;
-    font-size: 13.8px !important;
-    font-weight: 450 !important;
-    line-height: 1.4 !important;
-    padding: 9px 13px !important;
-    border-radius: 8px !important;
-    margin: 2px 2px !important;
-    cursor: pointer !important;
-    border-left: 2px solid transparent !important;
-    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease !important;
-}
-
-div[data-baseweb="popover"] li[role="option"] *,
-ul[role="listbox"] li[role="option"] * {
-    color: inherit !important;
-    -webkit-text-fill-color: inherit !important;
-    background: transparent !important;
-    background-color: transparent !important;
-}
-
-/* Dropdown Options — Hovered / Focused State */
-div[data-baseweb="popover"] li[role="option"]:hover,
-div[data-baseweb="popover"] li[role="option"]:focus,
-div[data-baseweb="popover"] li[role="option"][data-highlighted="true"],
-div[data-baseweb="popover"] li[data-baseweb="menu-item"]:hover,
-div[data-testid="stSelectboxVirtualDropdown"] li[role="option"]:hover,
-ul[role="listbox"] li[role="option"]:hover {
-    background: rgba(45, 212, 191, 0.11) !important;
-    background-color: rgba(45, 212, 191, 0.11) !important;
-    color: #F8FAFC !important;
-    -webkit-text-fill-color: #F8FAFC !important;
-}
-
-/* Dropdown Options — Selected State */
-div[data-baseweb="popover"] li[role="option"][aria-selected="true"],
-div[data-baseweb="popover"] li[data-baseweb="menu-item"][aria-selected="true"],
-div[data-testid="stSelectboxVirtualDropdown"] li[role="option"][aria-selected="true"],
-ul[role="listbox"] li[role="option"][aria-selected="true"] {
-    background: rgba(45, 212, 191, 0.16) !important;
-    background-color: rgba(45, 212, 191, 0.16) !important;
+/* Hovered and focused options */
+div[data-baseweb="popover"] [role="option"]:hover,
+div[data-baseweb="popover"] [aria-selected="true"] {
+    background: rgba(45, 212, 191, 0.15) !important;
     color: #5EEAD4 !important;
-    -webkit-text-fill-color: #5EEAD4 !important;
-    font-weight: 600 !important;
-    border-left: 2px solid #2DD4BF !important;
 }
 
-div[data-baseweb="popover"] li[role="option"][aria-selected="true"]:hover,
-ul[role="listbox"] li[role="option"][aria-selected="true"]:hover {
-    background: rgba(45, 212, 191, 0.22) !important;
-    background-color: rgba(45, 212, 191, 0.22) !important;
-    color: #99F6E4 !important;
-    -webkit-text-fill-color: #99F6E4 !important;
-}
-
-/* Disabled / No-Results Option */
-div[data-baseweb="popover"] li[role="option"][aria-disabled="true"],
-ul[role="listbox"] li[role="option"][aria-disabled="true"] {
+/* Number and text inputs */
+div[data-baseweb="input"] > div {
     background: transparent !important;
-    background-color: transparent !important;
-    color: var(--text-muted) !important;
-    -webkit-text-fill-color: var(--text-muted) !important;
-    cursor: default !important;
-}
-
-/* Text Inputs, Text Areas & Number Inputs (Transparent, Single 1px Border) */
-div[data-testid="stNumberInputContainer"],
-div[data-testid="stNumberInput"] > div > div[data-baseweb="input"],
-div[data-testid="stTextInput"] div[data-baseweb="input"],
-div[data-testid="stTextArea"] div[data-baseweb="textarea"] {
-    background-color: transparent !important;
-    border: 1px solid var(--border-input) !important;
-    border-radius: 10px !important;
-    min-height: 44px !important;
-    box-shadow: none !important;
-    overflow: hidden;
-    transition: border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-div[data-testid="stNumberInputContainer"]:hover,
-div[data-testid="stNumberInput"] > div > div[data-baseweb="input"]:hover,
-div[data-testid="stTextInput"] div[data-baseweb="input"]:hover,
-div[data-testid="stTextArea"] div[data-baseweb="textarea"]:hover {
-    border-color: rgba(45, 212, 191, 0.50) !important;
-}
-
-div[data-testid="stNumberInputContainer"]:focus-within,
-div[data-testid="stNumberInput"] > div > div[data-baseweb="input"]:focus-within,
-div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within,
-div[data-testid="stTextArea"] div[data-baseweb="textarea"]:focus-within {
-    border-color: var(--teal-light) !important;
-    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14) !important;
-}
-
-/* Strip nested fills/borders inside input wrappers */
-div[data-testid="stNumberInputContainer"] div[data-baseweb="input"],
-div[data-testid="stNumberInputContainer"] div[data-baseweb="base-input"],
-div[data-baseweb="base-input"],
-div[data-baseweb="input"] > div,
-div[data-baseweb="textarea"] > div {
-    background-color: transparent !important;
-    border: none !important;
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
     box-shadow: none !important;
 }
 
-div[data-testid="stNumberInput"] > div,
-div[data-testid="stTextInput"] > div,
-div[data-testid="stTextArea"] > div,
-div[data-testid="stSelectbox"] > div,
-div[data-testid="stMultiSelect"] > div {
-    background-color: transparent !important;
+div[data-baseweb="input"] > div:focus-within {
+    border-color: #2DD4BF !important;
 }
 
-/* Fallback single border for older Streamlit number_input DOM */
-div[data-testid="stNumberInput"] > div > div:not([data-testid="stNumberInputContainer"]) {
-    background-color: transparent !important;
-}
-
-div[data-baseweb="input"] input,
-div[data-baseweb="base-input"] input,
-div[data-baseweb="textarea"] textarea {
-    background-color: transparent !important;
-    color: var(--text-primary) !important;
-    font-size: 14px !important;
-    min-height: 42px !important;
-}
-
-div[data-baseweb="input"] input::placeholder,
-div[data-baseweb="base-input"] input::placeholder,
-div[data-baseweb="textarea"] textarea::placeholder {
-    color: var(--text-placeholder) !important;
-    opacity: 1 !important;
-}
-
-/* Prevent browser autofill from painting solid light backgrounds */
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-textarea:-webkit-autofill {
-    -webkit-text-fill-color: var(--text-primary) !important;
-    -webkit-box-shadow: 0 0 0 1000px #0F192A inset !important;
-    transition: background-color 5000s ease-in-out 0s;
-}
-
-/* Transparent Number Input Stepper Buttons */
-button[data-testid="stNumberInputStepDown"],
-button[data-testid="stNumberInputStepUp"] {
-    background-color: transparent !important;
-    border: none !important;
-    border-left: 1px solid var(--border-subtle) !important;
-    border-radius: 0 !important;
-    color: var(--text-secondary) !important;
-    min-height: 42px !important;
-    transition: background-color 0.14s ease, color 0.14s ease;
-}
-
-button[data-testid="stNumberInputStepDown"]:hover,
-button[data-testid="stNumberInputStepUp"]:hover {
-    background-color: rgba(45, 212, 191, 0.12) !important;
-    color: var(--teal-light) !important;
-}
-
-/* MultiSelect chips if ever used */
-div[data-baseweb="tag"] {
-    background-color: var(--teal-soft) !important;
-    border: 1px solid var(--teal-border) !important;
-    color: var(--teal-light) !important;
-}
 
 /* ===================================================
    TOP HEADER
