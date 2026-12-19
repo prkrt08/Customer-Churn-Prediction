@@ -1324,112 +1324,134 @@ else:
     st.markdown(
         """
 <style>
-/* Light-Mode-only selectbox & dropdown fix: keeps every BaseWeb widget and
-   body-level portal fully light with dark text. Does not affect Dark Mode. */
+/* Light-Mode-only selectbox & dropdown fix.
+   Uses explicit non-:where() specificity tiers so Emotion/BaseWeb dark rules
+   and the shared style block can never override Light Mode.
+   Does not affect Dark Mode or System Default. */
 
-/* ---------- 1. CLOSED SELECT CONTROL (ALL SECTIONS & SIDEBAR) ---------- */
-html body div[data-baseweb="select"] {
-    background-color: transparent !important;
+/* ---------- 1. CLOSED SELECT CONTROL (SIDEBAR, FORM & MAIN APP) ---------- */
+/* Outer BaseWeb wrapper stays transparent */
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] {
     background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
     color-scheme: light !important;
 }
 
-/* Keep inner wrappers transparent with dark charcoal text */
-html body div[data-baseweb="select"] :where(div, span, p, input) {
-    background-color: transparent !important;
-    background: transparent !important;
+/* Visible closed select box: white background, light grey border, dark text */
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
     color: #0F172A !important;
     -webkit-text-fill-color: #0F172A !important;
-}
-
-/* Visible select box control */
-html body div[data-baseweb="select"] > div,
-html body div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-    background-color: #F8FAFC !important;
-    background: #F8FAFC !important;
-    color: #0F172A !important;
     border: 1px solid #CBD5E1 !important;
     border-color: #CBD5E1 !important;
     border-radius: 9px !important;
     box-shadow: none !important;
+    color-scheme: light !important;
 }
 
-/* Placeholder text (muted grey) */
-html body div[data-baseweb="select"] input::placeholder {
+/* Every nested wrapper, value label, and combobox input inside the closed control
+   (specificity 0,3,5 beats Emotion/BaseWeb atomic & multi-class rules) */
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div :is(div, span, p, input, label, button) {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #0F172A !important;
+    -webkit-text-fill-color: #0F172A !important;
+    caret-color: #0D9488 !important;
+    color-scheme: light !important;
+}
+
+/* Fallback if a selectbox ever renders outside those containers */
+html body div[data-baseweb="select"] > div {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #0F172A !important;
+    border: 1px solid #CBD5E1 !important;
+    color-scheme: light !important;
+}
+
+/* Placeholder text */
+html body [data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
     color: #64748B !important;
     -webkit-text-fill-color: #64748B !important;
     opacity: 1 !important;
 }
 
-html body div[data-baseweb="select"] input::-webkit-input-placeholder {
-    color: #64748B !important;
-    -webkit-text-fill-color: #64748B !important;
-    opacity: 1 !important;
+/* Prevent browser autofill / dark color-scheme cache from turning the inner input dark */
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] input:-webkit-autofill,
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] input:-webkit-autofill:hover,
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    -webkit-text-fill-color: #0F172A !important;
+    caret-color: #0D9488 !important;
 }
 
-/* Dropdown arrow & clear icons (dark) */
-html body div[data-baseweb="select"] svg,
-html body div[data-baseweb="select"] svg path,
-html body div[data-testid="stSelectbox"] svg,
-html body div[data-testid="stSelectbox"] svg path {
+/* Dropdown arrows & clear icons: dark */
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] svg,
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] svg path {
     fill: #334155 !important;
     color: #334155 !important;
 }
 
-/* Hover state */
-html body div[data-baseweb="select"] > div:hover,
-html body div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
-    background-color: #FFFFFF !important;
+/* Hover state (same specificity tier as base) */
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
     background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     border-color: #94A3B8 !important;
 }
 
-html body div[data-baseweb="select"] > div:hover svg,
-html body div[data-baseweb="select"] > div:hover svg path {
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover svg,
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover svg path {
     fill: #0F172A !important;
     color: #0F172A !important;
 }
 
 /* Focus / active state */
-html body div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) {
-    background-color: #FFFFFF !important;
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) {
     background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     border-color: #0D9488 !important;
     box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18) !important;
 }
 
-html body div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) svg,
-html body div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) svg path {
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) svg,
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div:is(:focus-within, :focus, :active) svg path {
     fill: #0F172A !important;
     color: #0F172A !important;
 }
 
-/* Open state (kept standalone so browsers without :has() still keep rules above) */
-html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) {
-    background-color: #FFFFFF !important;
+/* Open state (:has() kept standalone so older engines only skip this rule) */
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div:has([aria-expanded="true"]) {
     background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     border-color: #0D9488 !important;
     box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18) !important;
 }
 
-html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) svg,
-html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) svg path {
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div:has([aria-expanded="true"]) svg,
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div:has([aria-expanded="true"]) svg path {
     fill: #0F172A !important;
     color: #0F172A !important;
 }
 
 /* Disabled select box */
-html body div[data-baseweb="select"] > div[aria-disabled="true"] {
-    background-color: #F1F5F9 !important;
+html body :is([data-testid="stSidebar"], [data-testid="stForm"], .stApp) [data-testid="stSelectbox"] div[data-baseweb="select"] > div[aria-disabled="true"] {
     background: #F1F5F9 !important;
+    background-color: #F1F5F9 !important;
     border-color: #E2E8F0 !important;
-    opacity: 0.7 !important;
+    opacity: 0.75 !important;
 }
 
-/* ---------- 2. OPEN DROPDOWN POPOVER / MENU / LISTBOX (BODY-LEVEL PORTAL) ---------- */
+/* ---------- 2. OPEN DROPDOWN PORTAL / MENU / LISTBOX (BODY LEVEL) ---------- */
+/* Tier 1 (0,1,3 – 0,2,3): outer popover shell & all non-option wrappers */
 html body div[data-baseweb="popover"] {
-    background-color: #FFFFFF !important;
     background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
     color: #0F172A !important;
     color-scheme: light !important;
     border: 1px solid #CBD5E1 !important;
@@ -1438,11 +1460,28 @@ html body div[data-baseweb="popover"] {
     box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12) !important;
 }
 
-html body div[data-baseweb="popover"] :where(div, ul, li, span, p) {
-    background-color: #FFFFFF !important;
+html body div[data-baseweb="popover"] :is(div, ul, ol) {
     background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
     color: #0F172A !important;
     border-color: #CBD5E1 !important;
+    color-scheme: light !important;
+    scrollbar-color: #CBD5E1 #FFFFFF !important;
+}
+
+html body div[data-baseweb="popover"] [data-baseweb="menu"],
+html body div[data-baseweb="popover"] [role="listbox"],
+html body div[data-baseweb="popover"] [data-testid="stSelectboxVirtualDropdown"],
+html body :is(ul, div)[role="listbox"],
+html body :is(ul, div)[data-baseweb="menu"],
+html body [data-testid="stSelectboxVirtualDropdown"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #0F172A !important;
+    border-color: #CBD5E1 !important;
+    color-scheme: light !important;
     scrollbar-color: #CBD5E1 #FFFFFF !important;
 }
 
@@ -1452,17 +1491,7 @@ html body div[data-baseweb="popover"] svg path {
     color: #0F172A !important;
 }
 
-html body :is(ul, div)[role="listbox"],
-html body :is(ul, div)[data-baseweb="menu"],
-html body [data-testid="stSelectboxVirtualDropdown"] {
-    background-color: #FFFFFF !important;
-    background: #FFFFFF !important;
-    color: #0F172A !important;
-    border-color: #CBD5E1 !important;
-    scrollbar-color: #CBD5E1 #FFFFFF !important;
-}
-
-/* Dropdown scrollbars (light) */
+/* Light scrollbars inside dropdown */
 html body :is(ul, div)[role="listbox"]::-webkit-scrollbar,
 html body [data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar {
     width: 7px !important;
@@ -1481,53 +1510,68 @@ html body [data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar-thumb {
 }
 
 /* ---------- 3. DROPDOWN OPTIONS ---------- */
-/* Normal option row */
-html body :is(li, div)[role="option"],
-html body :is(li, div)[data-baseweb="option"] {
-    background-color: #FFFFFF !important;
+/* Tier 2 (0,2,3 – 0,2,4): normal option row — white bg, dark text */
+html body div[data-baseweb="popover"] :is(li, div)[role="option"],
+html body div[data-baseweb="popover"] :is(li, div)[data-baseweb="option"],
+html body [data-testid="stSelectboxVirtualDropdown"] :is(li, div)[role="option"],
+html body :is(ul, div)[role="listbox"] :is(li, div)[role="option"] {
     background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
     color: #0F172A !important;
     -webkit-text-fill-color: #0F172A !important;
     transition: background-color 0.12s ease, color 0.12s ease !important;
 }
 
-/* Keep nested text wrappers transparent so row background is uniform */
-html body :is(li, div)[role="option"] :where(*),
-html body :is(li, div)[data-baseweb="option"] :where(*),
-html body div[data-baseweb="popover"] :is(li, div)[role="option"] :where(*) {
-    background-color: transparent !important;
-    background: transparent !important;
-    color: inherit !important;
-    -webkit-text-fill-color: inherit !important;
-}
-
-/* Hovered / focused / highlighted option */
-html body :is(li, div)[role="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]),
-html body :is(li, div)[data-baseweb="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]) {
-    background-color: #F1F5F9 !important;
+/* Tier 3 (0,3,4): hovered / focused / keyboard-highlighted — light grey bg, dark text */
+html body div[data-baseweb="popover"] :is(li, div)[role="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]),
+html body div[data-baseweb="popover"] :is(li, div)[data-baseweb="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]),
+html body [data-testid="stSelectboxVirtualDropdown"] :is(li, div)[role="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]),
+html body :is(ul, div)[role="listbox"] :is(li, div)[role="option"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]) {
     background: #F1F5F9 !important;
+    background-color: #F1F5F9 !important;
+    background-image: none !important;
     color: #0F172A !important;
     -webkit-text-fill-color: #0F172A !important;
 }
 
-/* Selected option – light teal background with dark text */
-html body :is(li, div)[role="option"][aria-selected="true"],
-html body :is(li, div)[data-baseweb="option"][aria-selected="true"] {
-    background-color: #CCFBF1 !important;
+/* Tier 4 (0,3,4): selected option — light teal bg, dark text */
+html body div[data-baseweb="popover"] :is(li, div)[role="option"][aria-selected="true"],
+html body div[data-baseweb="popover"] :is(li, div)[data-baseweb="option"][aria-selected="true"],
+html body [data-testid="stSelectboxVirtualDropdown"] :is(li, div)[role="option"][aria-selected="true"],
+html body :is(ul, div)[role="listbox"] :is(li, div)[role="option"][aria-selected="true"] {
     background: #CCFBF1 !important;
+    background-color: #CCFBF1 !important;
+    background-image: none !important;
     color: #0F172A !important;
     -webkit-text-fill-color: #0F172A !important;
     font-weight: 600 !important;
     box-shadow: inset 3px 0 0 #0D9488 !important;
 }
 
-/* Selected + hovered / focused option */
-html body :is(li, div)[role="option"][aria-selected="true"]:is(:hover, :focus, :focus-visible),
-html body :is(li, div)[data-baseweb="option"][aria-selected="true"]:is(:hover, :focus, :focus-visible) {
-    background-color: #B2F5EA !important;
+/* Tier 5 (0,4,4): selected + hovered / focused — slightly deeper light teal, dark text */
+html body div[data-baseweb="popover"] :is(li, div)[role="option"][aria-selected="true"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]),
+html body div[data-baseweb="popover"] :is(li, div)[data-baseweb="option"][aria-selected="true"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]),
+html body [data-testid="stSelectboxVirtualDropdown"] :is(li, div)[role="option"][aria-selected="true"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]),
+html body :is(ul, div)[role="listbox"] :is(li, div)[role="option"][aria-selected="true"]:is(:hover, :focus, :focus-visible, [data-highlighted="true"]) {
     background: #B2F5EA !important;
+    background-color: #B2F5EA !important;
+    background-image: none !important;
     color: #0F172A !important;
     -webkit-text-fill-color: #0F172A !important;
+}
+
+/* Tier 6 (0,2,5 – 0,3,5): nested elements INSIDE an option row stay transparent
+   so they never paint a white box on top of the light grey/teal row highlight */
+html body div[data-baseweb="popover"] :is(li, div)[role="option"] :is(div, span, p, label, a, strong, em, small),
+html body div[data-baseweb="popover"] :is(li, div)[data-baseweb="option"] :is(div, span, p, label, a, strong, em, small),
+html body div[data-baseweb="popover"] [role="listbox"] :is(li, div)[role="option"] :is(div, span, p, label, a, strong, em, small),
+html body [data-testid="stSelectboxVirtualDropdown"] :is(li, div)[role="option"] :is(div, span, p, label, a, strong, em, small) {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
 }
 
 /* ---------- 4. NUMBER / TEXT INPUTS (PRESERVED) ---------- */
