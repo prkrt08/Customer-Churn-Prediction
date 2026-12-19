@@ -617,7 +617,9 @@ div[data-baseweb="base-input"] input::placeholder,
 div[data-baseweb="select"] input::placeholder,
 div[data-testid="stNumberInput"] input::placeholder,
 div[data-testid="stTextInput"] input::placeholder,
-div[data-testid="stTextArea"] textarea::placeholder {{
+div[data-testid="stTextArea"] textarea::placeholder,
+div[data-testid="stNumberInput"] input::-webkit-input-placeholder,
+div[data-testid="stTextInput"] input::-webkit-input-placeholder {{
     color: var(--text-muted) !important;
     -webkit-text-fill-color: var(--text-muted) !important;
     opacity: 1 !important;
@@ -1251,7 +1253,9 @@ html body div[data-testid="stNumberInput"] input::placeholder,
 html body div[data-testid="stTextInput"] input::placeholder,
 html body div[data-testid="stTextArea"] textarea::placeholder,
 html body div[data-baseweb="input"] input::placeholder,
-html body div[data-baseweb="base-input"] input::placeholder {
+html body div[data-baseweb="base-input"] input::placeholder,
+html body div[data-testid="stNumberInput"] input::-webkit-input-placeholder,
+html body div[data-testid="stTextInput"] input::-webkit-input-placeholder {
     color: #8B9BB0 !important;
     -webkit-text-fill-color: #8B9BB0 !important;
     opacity: 1 !important;
@@ -1506,8 +1510,10 @@ with form_col:
                     "Tenure (Months)",
                     min_value=0,
                     max_value=100,
+                    step=1,
                     value=None,
-                    placeholder="Enter tenure in months"
+                    placeholder="Enter tenure in months",
+                    key="tenure_input"
                 )
 
                 phone_service = st.selectbox(
@@ -1636,7 +1642,8 @@ with form_col:
                     min_value=0.0,
                     value=None,
                     step=1.0,
-                    placeholder="Enter monthly charges"
+                    placeholder="Enter monthly charges",
+                    key="monthly_charges_input"
                 )
 
             with col3:
@@ -1645,7 +1652,8 @@ with form_col:
                     min_value=0.0,
                     value=None,
                     step=1.0,
-                    placeholder="Enter total charges"
+                    placeholder="Enter total charges",
+                    key="total_charges_input"
                 )
 
         submitted = st.form_submit_button(
@@ -1713,12 +1721,16 @@ div[data-testid="stAlert"] svg {{
 
         else:
 
+            tenure_val = int(tenure)
+            monthly_charges_val = float(monthly_charges)
+            total_charges_val = float(total_charges)
+
             customer = {
                 "gender": gender,
                 "SeniorCitizen": senior_citizen,
                 "Partner": partner,
                 "Dependents": dependents,
-                "tenure": tenure,
+                "tenure": tenure_val,
                 "PhoneService": phone_service,
                 "MultipleLines": multiple_lines,
                 "InternetService": internet_service,
@@ -1731,8 +1743,8 @@ div[data-testid="stAlert"] svg {{
                 "Contract": contract,
                 "PaperlessBilling": paperless_billing,
                 "PaymentMethod": payment_method,
-                "MonthlyCharges": monthly_charges,
-                "TotalCharges": total_charges
+                "MonthlyCharges": monthly_charges_val,
+                "TotalCharges": total_charges_val
             }
 
             customer_encoded = pd.DataFrame(
