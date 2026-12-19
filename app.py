@@ -612,6 +612,18 @@ div[data-testid="stTextInput"] input {{
     font-weight: 500 !important;
 }}
 
+div[data-baseweb="input"] input::placeholder,
+div[data-baseweb="base-input"] input::placeholder,
+div[data-baseweb="select"] input::placeholder,
+div[data-testid="stNumberInput"] input::placeholder,
+div[data-testid="stTextInput"] input::placeholder,
+div[data-testid="stTextArea"] textarea::placeholder {{
+    color: var(--text-muted) !important;
+    -webkit-text-fill-color: var(--text-muted) !important;
+    opacity: 1 !important;
+    font-weight: 400 !important;
+}}
+
 div[data-baseweb="select"] span,
 div[data-baseweb="select"] div[value] {{
     color: var(--text-primary) !important;
@@ -1235,6 +1247,17 @@ html body div[data-baseweb="base-input"] input {
     caret-color: #2DD4BF !important;
 }
 
+html body div[data-testid="stNumberInput"] input::placeholder,
+html body div[data-testid="stTextInput"] input::placeholder,
+html body div[data-testid="stTextArea"] textarea::placeholder,
+html body div[data-baseweb="input"] input::placeholder,
+html body div[data-baseweb="base-input"] input::placeholder {
+    color: #8B9BB0 !important;
+    -webkit-text-fill-color: #8B9BB0 !important;
+    opacity: 1 !important;
+    font-weight: 400 !important;
+}
+
 html body input:-webkit-autofill,
 html body input:-webkit-autofill:hover,
 html body input:-webkit-autofill:focus {
@@ -1483,7 +1506,8 @@ with form_col:
                     "Tenure (Months)",
                     min_value=0,
                     max_value=100,
-                    value=12
+                    value=None,
+                    placeholder="Enter tenure in months"
                 )
 
                 phone_service = st.selectbox(
@@ -1610,16 +1634,18 @@ with form_col:
                 monthly_charges = st.number_input(
                     "Monthly Charges ($)",
                     min_value=0.0,
-                    value=70.0,
-                    step=1.0
+                    value=None,
+                    step=1.0,
+                    placeholder="Enter monthly charges"
                 )
 
             with col3:
                 total_charges = st.number_input(
                     "Total Charges ($)",
                     min_value=0.0,
-                    value=840.0,
-                    step=1.0
+                    value=None,
+                    step=1.0,
+                    placeholder="Enter total charges"
                 )
 
         submitted = st.form_submit_button(
@@ -1645,117 +1671,159 @@ with result_col:
 
     if submitted:
 
-        customer = {
-            "gender": gender,
-            "SeniorCitizen": senior_citizen,
-            "Partner": partner,
-            "Dependents": dependents,
-            "tenure": tenure,
-            "PhoneService": phone_service,
-            "MultipleLines": multiple_lines,
-            "InternetService": internet_service,
-            "OnlineSecurity": online_security,
-            "OnlineBackup": online_backup,
-            "DeviceProtection": device_protection,
-            "TechSupport": tech_support,
-            "StreamingTV": streaming_tv,
-            "StreamingMovies": streaming_movies,
-            "Contract": contract,
-            "PaperlessBilling": paperless_billing,
-            "PaymentMethod": payment_method,
-            "MonthlyCharges": monthly_charges,
-            "TotalCharges": total_charges
-        }
+        if tenure is None or monthly_charges is None or total_charges is None:
+            missing_fields = []
+            if tenure is None:
+                missing_fields.append("Tenure (Months)")
+            if monthly_charges is None:
+                missing_fields.append("Monthly Charges ($)")
+            if total_charges is None:
+                missing_fields.append("Total Charges ($)")
 
-        customer_encoded = pd.DataFrame(
-            0,
-            index=[0],
-            columns=feature_columns
-        )
-
-        numeric_features = [
-            "SeniorCitizen",
-            "tenure",
-            "MonthlyCharges",
-            "TotalCharges"
-        ]
-
-        categorical_features = [
-            "gender",
-            "Partner",
-            "Dependents",
-            "PhoneService",
-            "MultipleLines",
-            "InternetService",
-            "OnlineSecurity",
-            "OnlineBackup",
-            "DeviceProtection",
-            "TechSupport",
-            "StreamingTV",
-            "StreamingMovies",
-            "Contract",
-            "PaperlessBilling",
-            "PaymentMethod"
-        ]
-
-        # Add numerical values
-
-        for feature in numeric_features:
-            customer_encoded[feature] = customer[feature]
-
-        # Add categorical values
-
-        for feature in categorical_features:
-
-            for column in feature_columns:
-
-                prefix = feature + "_"
-
-                if column.startswith(prefix):
-
-                    category = column[len(prefix):]
-
-                    if customer[feature] == category:
-                        customer_encoded.at[0, column] = 1
-
-        # Generate prediction
-
-        prediction = model.predict(customer_encoded)[0]
-
-        # =================================================
-        # PREDICTION RESULT DISPLAY
-        # =================================================
-
-        if hasattr(model, "predict_proba"):
-
-            probabilities = model.predict_proba(customer_encoded)[0]
-
-            churn_probability = probabilities[
-                list(model.classes_).index("Yes")
-            ]
-
-            probability_percentage = churn_probability * 100
-
-            # Visual styling tokens derived strictly from prediction & active theme
-            is_churn = prediction == "Yes"
-            ring_color = t["risk_accent"] if is_churn else t["safe_accent"]
-            track_color = t["risk_track"] if is_churn else t["safe_track"]
-            alert_bg = t["risk_bg"] if is_churn else t["safe_bg"]
-            alert_border = t["risk_border"] if is_churn else t["safe_border"]
-            alert_text = t["risk_fg"] if is_churn else t["safe_fg"]
-            badge_html = (
-                '<span class="result-badge-risk">● Churn Risk</span>'
-                if is_churn
-                else '<span class="result-badge-safe">● Likely Retained</span>'
-            )
-            circumference = 364.42
-            clamped_prob = max(0.0, min(1.0, float(churn_probability)))
-            dash_offset = circumference * (1.0 - clamped_prob)
+            warn_bg = "rgba(245, 158, 11, 0.14)" if is_dark else "#FFFBEB"
+            warn_border = "rgba(251, 191, 36, 0.38)" if is_dark else "#FDE68A"
+            warn_text = "#FCD34D" if is_dark else "#92400E"
 
             with st.container(border=True):
-
                 st.markdown(
                     f"""
+<style>
+div[data-testid="stAlert"] > div,
+div[data-testid="stAlertContainer"] {{
+    background-color: {warn_bg} !important;
+    border: 1px solid {warn_border} !important;
+    color: {warn_text} !important;
+}}
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] div {{
+    color: {warn_text} !important;
+}}
+div[data-testid="stAlert"] svg {{
+    fill: {warn_text} !important;
+    color: {warn_text} !important;
+}}
+</style>
+<div class="result-label" style="margin-bottom:8px;">MISSING INPUTS</div>
+""",
+                    unsafe_allow_html=True
+                )
+                st.warning(
+                    f"⚠️ Please enter: {', '.join(missing_fields)} before predicting."
+                )
+
+        else:
+
+            customer = {
+                "gender": gender,
+                "SeniorCitizen": senior_citizen,
+                "Partner": partner,
+                "Dependents": dependents,
+                "tenure": tenure,
+                "PhoneService": phone_service,
+                "MultipleLines": multiple_lines,
+                "InternetService": internet_service,
+                "OnlineSecurity": online_security,
+                "OnlineBackup": online_backup,
+                "DeviceProtection": device_protection,
+                "TechSupport": tech_support,
+                "StreamingTV": streaming_tv,
+                "StreamingMovies": streaming_movies,
+                "Contract": contract,
+                "PaperlessBilling": paperless_billing,
+                "PaymentMethod": payment_method,
+                "MonthlyCharges": monthly_charges,
+                "TotalCharges": total_charges
+            }
+
+            customer_encoded = pd.DataFrame(
+                0,
+                index=[0],
+                columns=feature_columns
+            )
+
+            numeric_features = [
+                "SeniorCitizen",
+                "tenure",
+                "MonthlyCharges",
+                "TotalCharges"
+            ]
+
+            categorical_features = [
+                "gender",
+                "Partner",
+                "Dependents",
+                "PhoneService",
+                "MultipleLines",
+                "InternetService",
+                "OnlineSecurity",
+                "OnlineBackup",
+                "DeviceProtection",
+                "TechSupport",
+                "StreamingTV",
+                "StreamingMovies",
+                "Contract",
+                "PaperlessBilling",
+                "PaymentMethod"
+            ]
+
+            # Add numerical values
+
+            for feature in numeric_features:
+                customer_encoded[feature] = customer[feature]
+
+            # Add categorical values
+
+            for feature in categorical_features:
+
+                for column in feature_columns:
+
+                    prefix = feature + "_"
+
+                    if column.startswith(prefix):
+
+                        category = column[len(prefix):]
+
+                        if customer[feature] == category:
+                            customer_encoded.at[0, column] = 1
+
+            # Generate prediction
+
+            prediction = model.predict(customer_encoded)[0]
+
+            # =================================================
+            # PREDICTION RESULT DISPLAY
+            # =================================================
+
+            if hasattr(model, "predict_proba"):
+
+                probabilities = model.predict_proba(customer_encoded)[0]
+
+                churn_probability = probabilities[
+                    list(model.classes_).index("Yes")
+                ]
+
+                probability_percentage = churn_probability * 100
+
+                # Visual styling tokens derived strictly from prediction & active theme
+                is_churn = prediction == "Yes"
+                ring_color = t["risk_accent"] if is_churn else t["safe_accent"]
+                track_color = t["risk_track"] if is_churn else t["safe_track"]
+                alert_bg = t["risk_bg"] if is_churn else t["safe_bg"]
+                alert_border = t["risk_border"] if is_churn else t["safe_border"]
+                alert_text = t["risk_fg"] if is_churn else t["safe_fg"]
+                badge_html = (
+                    '<span class="result-badge-risk">● Churn Risk</span>'
+                    if is_churn
+                    else '<span class="result-badge-safe">● Likely Retained</span>'
+                )
+                circumference = 364.42
+                clamped_prob = max(0.0, min(1.0, float(churn_probability)))
+                dash_offset = circumference * (1.0 - clamped_prob)
+
+                with st.container(border=True):
+
+                    st.markdown(
+                        f"""
 <style>
 div[data-testid="stAlert"] > div,
 div[data-testid="stAlertContainer"] {{
@@ -1795,45 +1863,45 @@ font-size="8.5" font-weight="700" letter-spacing="0.9" fill="{t["text_muted"]}">
 </svg>
 </div>
 """,
-                    unsafe_allow_html=True
-                )
-
-                if prediction == "Yes":
-
-                    st.error(
-                        "⚠️ This customer is likely to churn."
-                    )
-
-                    st.markdown(
-                        '<div class="result-caption">Potential churn risk detected.</div>',
                         unsafe_allow_html=True
                     )
 
-                else:
+                    if prediction == "Yes":
 
-                    st.success(
-                        "✅ This customer is likely to stay."
-                    )
+                        st.error(
+                            "⚠️ This customer is likely to churn."
+                        )
+
+                        st.markdown(
+                            '<div class="result-caption">Potential churn risk detected.</div>',
+                            unsafe_allow_html=True
+                        )
+
+                    else:
+
+                        st.success(
+                            "✅ This customer is likely to stay."
+                        )
+
+                        st.markdown(
+                            '<div class="result-caption">Customer is predicted to stay.</div>',
+                            unsafe_allow_html=True
+                        )
 
                     st.markdown(
-                        '<div class="result-caption">Customer is predicted to stay.</div>',
-                        unsafe_allow_html=True
-                    )
-
-                st.markdown(
-                    f"""
+                        f"""
 <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:16px;">
 <div class="result-label">CHURN PROBABILITY</div>
 <div class="result-value" style="font-size:20px; color:{ring_color};">{probability_percentage:.2f}%</div>
 </div>
 """,
-                    unsafe_allow_html=True
-                )
+                        unsafe_allow_html=True
+                    )
 
-                st.progress(float(churn_probability))
+                    st.progress(float(churn_probability))
 
-                st.markdown(
-                    f"""
+                    st.markdown(
+                        f"""
 <div class="snapshot-grid">
 <div class="snapshot-item">
 <div class="snapshot-k">Contract</div>
@@ -1861,20 +1929,20 @@ font-size="8.5" font-weight="700" letter-spacing="0.9" fill="{t["text_muted"]}">
 </div>
 </div>
 """,
-                    unsafe_allow_html=True
-                )
+                        unsafe_allow_html=True
+                    )
 
-        else:
+            else:
 
-            is_churn = prediction == "Yes"
-            alert_bg = t["risk_bg"] if is_churn else t["safe_bg"]
-            alert_border = t["risk_border"] if is_churn else t["safe_border"]
-            alert_text = t["risk_fg"] if is_churn else t["safe_fg"]
+                is_churn = prediction == "Yes"
+                alert_bg = t["risk_bg"] if is_churn else t["safe_bg"]
+                alert_border = t["risk_border"] if is_churn else t["safe_border"]
+                alert_text = t["risk_fg"] if is_churn else t["safe_fg"]
 
-            with st.container(border=True):
+                with st.container(border=True):
 
-                st.markdown(
-                    f"""
+                    st.markdown(
+                        f"""
 <style>
 div[data-testid="stAlert"] > div,
 div[data-testid="stAlertContainer"] {{
@@ -1893,21 +1961,21 @@ div[data-testid="stAlert"] svg {{
 </style>
 <div class="result-label" style="margin-bottom:8px;">CUSTOMER STATUS</div>
 """,
-                    unsafe_allow_html=True
-                )
-
-                if prediction == "Yes":
-                    st.error(
-                        "⚠️ This customer is likely to churn."
+                        unsafe_allow_html=True
                     )
 
-                else:
-                    st.success(
-                        "✅ This customer is likely to stay."
-                    )
+                    if prediction == "Yes":
+                        st.error(
+                            "⚠️ This customer is likely to churn."
+                        )
 
-                st.markdown(
-                    f"""
+                    else:
+                        st.success(
+                            "✅ This customer is likely to stay."
+                        )
+
+                    st.markdown(
+                        f"""
 <div class="snapshot-grid">
 <div class="snapshot-item">
 <div class="snapshot-k">Contract</div>
@@ -1927,8 +1995,8 @@ div[data-testid="stAlert"] svg {{
 </div>
 </div>
 """,
-                    unsafe_allow_html=True
-                )
+                        unsafe_allow_html=True
+                    )
 
     else:
 
