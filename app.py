@@ -965,6 +965,332 @@ hr {{
     unsafe_allow_html=True
 )
 
+# Dark-mode-only specificity overrides for Streamlit/BaseWeb widgets & portals
+# (Light Mode CSS above remains completely untouched)
+if is_dark:
+    st.markdown(
+        """
+<style>
+/* ---------- 1. RESET INNER SELECTBOX DESCENDANTS ---------- */
+html body div[data-testid="stSelectbox"] div[data-baseweb="select"] div,
+html body div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
+html body div[data-testid="stSelectbox"] div[data-baseweb="select"] p,
+html body div[data-testid="stSelectbox"] div[data-baseweb="select"] input,
+html body div[data-baseweb="select"] div,
+html body div[data-baseweb="select"] span,
+html body div[data-baseweb="select"] p,
+html body div[data-baseweb="select"] input {
+    background-color: transparent !important;
+    color: #F8FAFC !important;
+    -webkit-text-fill-color: #F8FAFC !important;
+}
+
+/* ---------- 2. SELECTBOX CONTROL BOX (NORMAL / ALL SECTIONS & SIDEBAR) ---------- */
+html body div[data-testid="stSelectbox"] div[data-baseweb="select"],
+html body [data-testid="stForm"] div[data-testid="stSelectbox"] div[data-baseweb="select"],
+html body section[data-testid="stSidebar"] div[data-testid="stSelectbox"] div[data-baseweb="select"] {
+    background-color: transparent !important;
+}
+
+html body div[data-baseweb="select"] > div,
+html body div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+html body [data-testid="stForm"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+html body section[data-testid="stSidebar"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    background-color: #0F141C !important;
+    background: #0F141C !important;
+    color: #F8FAFC !important;
+    border: 1px solid #324054 !important;
+    border-color: #324054 !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+/* Placeholder & combobox value text */
+html body div[data-baseweb="select"] input::placeholder {
+    color: #8B9BB0 !important;
+    -webkit-text-fill-color: #8B9BB0 !important;
+}
+
+/* Dropdown chevron & clear icons */
+html body div[data-baseweb="select"] svg,
+html body div[data-baseweb="select"] svg path,
+html body div[data-testid="stSelectbox"] svg,
+html body div[data-testid="stSelectbox"] svg path {
+    fill: #94A3B8 !important;
+    color: #94A3B8 !important;
+}
+
+/* ---------- 3. SELECTBOX HOVER, FOCUS & OPENED STATES ---------- */
+html body div[data-baseweb="select"] > div:hover,
+html body div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+html body [data-testid="stForm"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+html body section[data-testid="stSidebar"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
+    background-color: #141C27 !important;
+    background: #141C27 !important;
+    border-color: #4A5D78 !important;
+}
+
+html body div[data-baseweb="select"] > div:hover svg,
+html body div[data-baseweb="select"] > div:hover svg path {
+    fill: #2DD4BF !important;
+    color: #2DD4BF !important;
+}
+
+html body div[data-baseweb="select"] > div:focus-within,
+html body div[data-baseweb="select"] > div:focus,
+html body div[data-baseweb="select"] > div:active,
+html body div[data-baseweb="select"] > div:has([aria-expanded="true"]),
+html body div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
+html body [data-testid="stForm"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
+html body section[data-testid="stSidebar"] div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+    background-color: #121A24 !important;
+    background: #121A24 !important;
+    border-color: #14B8A6 !important;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.24) !important;
+}
+
+html body div[data-baseweb="select"] > div:focus-within svg,
+html body div[data-baseweb="select"] > div:focus-within svg path,
+html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) svg,
+html body div[data-baseweb="select"] > div:has([aria-expanded="true"]) svg path {
+    fill: #2DD4BF !important;
+    color: #2DD4BF !important;
+}
+
+/* Disabled selectbox */
+html body div[data-baseweb="select"] > div[aria-disabled="true"] {
+    background-color: #0C1017 !important;
+    border-color: #232D3B !important;
+    opacity: 0.65 !important;
+}
+
+/* ---------- 4. OPENED DROPDOWN POPOVERS, VIRTUAL LISTBOX & OPTIONS (PORTAL LEVEL) ---------- */
+html body div[data-baseweb="popover"],
+html body div[data-baseweb="popover"] > div,
+html body div[data-baseweb="popover"] > div > div,
+html body div[data-baseweb="popover"] > div > div > div,
+html body div[data-baseweb="menu"],
+html body div[data-baseweb="menu"] > div,
+html body div[data-baseweb="popover"] ul,
+html body ul[data-testid="stSelectboxVirtualDropdown"],
+html body ul[data-testid="stSelectboxVirtualDropdown"] > div,
+html body ul[data-testid="stSelectboxVirtualDropdown"] > div > div,
+html body div[role="listbox"],
+html body div[role="listbox"] > div,
+html body ul[role="listbox"],
+html body ul[role="listbox"] > div,
+html body ul[data-baseweb="menu"],
+html body [data-floating-ui-portal] div[role="listbox"],
+html body [data-floating-ui-portal] ul[role="listbox"] {
+    background-color: #161D27 !important;
+    background: #161D27 !important;
+    color: #F8FAFC !important;
+    border-color: #324054 !important;
+    scrollbar-color: #324054 #161D27 !important;
+}
+
+html body div[data-baseweb="popover"] {
+    border: 1px solid #324054 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65) !important;
+}
+
+html body ul[data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar,
+html body div[role="listbox"]::-webkit-scrollbar,
+html body ul[role="listbox"]::-webkit-scrollbar {
+    width: 7px !important;
+    background: #161D27 !important;
+}
+
+html body ul[data-testid="stSelectboxVirtualDropdown"]::-webkit-scrollbar-thumb,
+html body div[role="listbox"]::-webkit-scrollbar-thumb,
+html body ul[role="listbox"]::-webkit-scrollbar-thumb {
+    background: #324054 !important;
+    border-radius: 999px !important;
+}
+
+/* Individual option rows (normal) */
+html body div[data-baseweb="popover"] li,
+html body div[data-baseweb="popover"] div[role="option"],
+html body ul[data-testid="stSelectboxVirtualDropdown"] li,
+html body ul[data-testid="stSelectboxVirtualDropdown"] div[role="option"],
+html body ul[role="listbox"] li,
+html body div[role="listbox"] div[role="option"],
+html body li[role="option"],
+html body li[data-baseweb="option"],
+html body div[data-baseweb="option"] {
+    background-color: #161D27 !important;
+    background: #161D27 !important;
+    color: #E2E8F0 !important;
+    -webkit-text-fill-color: #E2E8F0 !important;
+    transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+
+/* Keep nested spans/divs inside options transparent so row highlight stays clean */
+html body div[data-baseweb="popover"] li *,
+html body ul[data-testid="stSelectboxVirtualDropdown"] li *,
+html body li[role="option"] *,
+html body div[role="option"] *,
+html body li[data-baseweb="option"] *,
+html body div[data-baseweb="option"] * {
+    background-color: transparent !important;
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+}
+
+/* Option hover / keyboard focus / highlighted */
+html body div[data-baseweb="popover"] li:hover,
+html body div[data-baseweb="popover"] li:focus,
+html body div[data-baseweb="popover"] li[data-highlighted="true"],
+html body div[data-baseweb="popover"] div[role="option"]:hover,
+html body div[data-baseweb="popover"] div[role="option"]:focus,
+html body ul[data-testid="stSelectboxVirtualDropdown"] li:hover,
+html body ul[data-testid="stSelectboxVirtualDropdown"] li:focus,
+html body ul[role="listbox"] li:hover,
+html body ul[role="listbox"] li:focus,
+html body li[role="option"]:hover,
+html body li[role="option"]:focus,
+html body div[role="option"]:hover,
+html body div[role="option"]:focus,
+html body li[data-baseweb="option"]:hover,
+html body li[data-baseweb="option"]:focus,
+html body div[data-baseweb="option"]:hover,
+html body div[data-baseweb="option"][data-highlighted="true"],
+html body li[data-baseweb="option"][data-highlighted="true"] {
+    background-color: #202B3A !important;
+    background: #202B3A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Selected option */
+html body div[data-baseweb="popover"] li[aria-selected="true"],
+html body div[data-baseweb="popover"] div[role="option"][aria-selected="true"],
+html body ul[data-testid="stSelectboxVirtualDropdown"] li[aria-selected="true"],
+html body ul[role="listbox"] li[aria-selected="true"],
+html body li[role="option"][aria-selected="true"],
+html body div[role="option"][aria-selected="true"],
+html body li[data-baseweb="option"][aria-selected="true"],
+html body div[data-baseweb="option"][aria-selected="true"] {
+    background-color: rgba(20, 184, 166, 0.20) !important;
+    background: rgba(20, 184, 166, 0.20) !important;
+    color: #2DD4BF !important;
+    -webkit-text-fill-color: #2DD4BF !important;
+    font-weight: 600 !important;
+    box-shadow: inset 3px 0 0 #14B8A6 !important;
+}
+
+/* Selected + hovered option */
+html body li[role="option"][aria-selected="true"]:hover,
+html body div[role="option"][aria-selected="true"]:hover,
+html body ul[data-testid="stSelectboxVirtualDropdown"] li[aria-selected="true"]:hover,
+html body li[data-baseweb="option"][aria-selected="true"]:hover {
+    background-color: rgba(20, 184, 166, 0.28) !important;
+    background: rgba(20, 184, 166, 0.28) !important;
+    color: #5EEAD4 !important;
+    -webkit-text-fill-color: #5EEAD4 !important;
+}
+
+/* ---------- 5. NUMBER INPUTS, TEXT INPUTS & OTHER WIDGETS ---------- */
+html body div[data-testid="stNumberInput"] div[data-testid="stNumberInputContainer"],
+html body div[data-testid="stNumberInput"] div[data-baseweb="input"],
+html body div[data-testid="stTextInput"] div[data-baseweb="input"],
+html body div[data-testid="stTextArea"] div[data-baseweb="textarea"],
+html body div[data-baseweb="input"] > div,
+html body div[data-baseweb="base-input"] {
+    background-color: #0F141C !important;
+    color: #F8FAFC !important;
+    border-color: #324054 !important;
+}
+
+html body div[data-testid="stNumberInput"] div[data-testid="stNumberInputContainer"] {
+    border: 1px solid #324054 !important;
+    border-radius: 9px !important;
+    overflow: hidden !important;
+}
+
+html body div[data-testid="stNumberInput"] div[data-testid="stNumberInputContainer"]:hover,
+html body div[data-testid="stTextInput"] div[data-baseweb="input"]:hover {
+    background-color: #141C27 !important;
+    border-color: #4A5D78 !important;
+}
+
+html body div[data-testid="stNumberInput"] div[data-testid="stNumberInputContainer"]:focus-within,
+html body div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within {
+    background-color: #121A24 !important;
+    border-color: #14B8A6 !important;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.24) !important;
+}
+
+/* Inner number/text input element + autofill fix */
+html body div[data-testid="stNumberInput"] input,
+html body div[data-testid="stTextInput"] input,
+html body div[data-testid="stTextArea"] textarea,
+html body div[data-baseweb="input"] input,
+html body div[data-baseweb="base-input"] input {
+    background-color: transparent !important;
+    color: #F8FAFC !important;
+    -webkit-text-fill-color: #F8FAFC !important;
+    caret-color: #2DD4BF !important;
+}
+
+html body input:-webkit-autofill,
+html body input:-webkit-autofill:hover,
+html body input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #0F141C inset !important;
+    -webkit-text-fill-color: #F8FAFC !important;
+    caret-color: #2DD4BF !important;
+}
+
+/* Number input step button container & buttons */
+html body div[data-testid="stNumberInput"] div[data-testid="stNumberInputContainer"] > div:last-child,
+html body div[data-testid="stNumberInput"] button,
+html body button[data-testid="stNumberInputStepDown"],
+html body button[data-testid="stNumberInputStepUp"] {
+    background-color: #161D28 !important;
+    color: #CBD5E1 !important;
+    border-color: #253041 !important;
+}
+
+html body div[data-testid="stNumberInput"] button svg,
+html body div[data-testid="stNumberInput"] button svg path {
+    fill: #CBD5E1 !important;
+    color: #CBD5E1 !important;
+}
+
+html body div[data-testid="stNumberInput"] button:hover,
+html body button[data-testid="stNumberInputStepDown"]:hover,
+html body button[data-testid="stNumberInputStepUp"]:hover {
+    background-color: #1F2A38 !important;
+    color: #2DD4BF !important;
+}
+
+html body div[data-testid="stNumberInput"] button:hover svg,
+html body div[data-testid="stNumberInput"] button:hover svg path {
+    fill: #2DD4BF !important;
+    color: #2DD4BF !important;
+}
+
+/* MultiSelect & tags fallback if ever added */
+html body div[data-baseweb="tag"] {
+    background-color: rgba(20, 184, 166, 0.18) !important;
+    color: #2DD4BF !important;
+    border: 1px solid rgba(45, 212, 191, 0.35) !important;
+}
+
+/* Ensure tooltips stay dark */
+html body div[data-baseweb="tooltip"],
+html body div[data-baseweb="tooltip"] > div {
+    background-color: #161D27 !important;
+    color: #F8FAFC !important;
+    border-color: #324054 !important;
+}
+</style>
+""",
+        unsafe_allow_html=True
+    )
+
 # =====================================================
 # LOAD TRAINED MODEL
 # =====================================================
