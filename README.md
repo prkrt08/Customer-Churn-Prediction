@@ -8,8 +8,7 @@ The project uses customer information, service details, contract information, an
 
 ## Live Demo
 
-🚀 **Try the application:** [Customer Churn Prediction](https://customer-churn-prediction-1-cmdm.onrender.com)
-
+🚀 **Try the application:** [Customer Churn Prediction](https://customer-churn-prediction-1-1wmg.onrender.com/)
 
 
 ## Objective
