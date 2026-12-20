@@ -20,9 +20,6 @@ st.set_page_config(
 if "nav_page" not in st.session_state:
     st.session_state["nav_page"] = "Overview"
 
-if "last_result" not in st.session_state:
-    st.session_state["last_result"] = None
-
 # =====================================================
 # DARK NAVY & TEAL DESIGN SYSTEM
 # =====================================================
@@ -34,11 +31,8 @@ st.markdown(
 
 :root {
     --bg-app: #070D18;
-    --bg-sidebar: #0A111F;
     --bg-panel: #0F192A;
-    --bg-panel-elevated: #121E32;
     --bg-panel-soft: #0C1423;
-    --bg-popover: #101B2E;
     --border-subtle: #1C2B42;
     --border-hover: #2C4263;
     --border-input: #243652;
@@ -104,32 +98,92 @@ header[data-testid="stHeader"] {
 }
 
 /* ===================================================
-   PREMIUM LEFT SIDEBAR (EXPANDED & COLLAPSED)
+   LEFT SIDEBAR (EXPANDED & COLLAPSED)
    =================================================== */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0B1323 0%, #070E1A 100%) !important;
-    border-right: 1px solid var(--border-subtle) !important;
-    box-shadow: 12px 0 40px -28px rgba(0, 0, 0, 0.85);
-    min-width: 268px;
-    max-width: 282px;
+    background: #08101C !important;
+    border-right: 1px solid #162235 !important;
+    box-shadow: none;
+    min-width: 272px;
+    max-width: 292px;
 }
 
 section[data-testid="stSidebar"] > div:first-child {
-    padding: 0.75rem 1.05rem 1.4rem 1.05rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 1.15rem 1.25rem 1.35rem 1.25rem;
 }
 
+/* Align Collapse Button on Same Row as Brand Header */
 div[data-testid="stSidebarHeader"] {
-    padding: 0.65rem 0.25rem 0.35rem 0.25rem !important;
-    margin-bottom: 0.25rem;
-    min-height: 2.5rem;
+    position: absolute !important;
+    top: 1.25rem !important;
+    right: 1rem !important;
+    left: auto !important;
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    z-index: 10;
 }
 
 div[data-testid="stSidebarUserContent"] {
-    padding-top: 0.25rem !important;
+    padding-top: 0 !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
 }
 
-/* Collapse Button (Expanded) & Expand Button (Collapsed) */
-button[data-testid="stSidebarCollapseButton"],
+div[data-testid="stSidebarUserContent"] > div:first-child {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+div[data-testid="stSidebarUserContent"] div[data-testid="stVerticalBlock"] {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+div[data-testid="stSidebarUserContent"] div[data-testid="stVerticalBlock"] > div:last-child {
+    margin-top: auto !important;
+}
+
+/* Collapse Button (Expanded — Minimal Ghost Icon) */
+button[data-testid="stSidebarCollapseButton"] {
+    width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    color: #94A3B8 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+
+button[data-testid="stSidebarCollapseButton"]:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+    color: var(--teal-light) !important;
+}
+
+button[data-testid="stSidebarCollapseButton"] svg {
+    width: 17px !important;
+    height: 17px !important;
+    color: currentColor !important;
+    fill: currentColor !important;
+}
+
+/* Expand Button (Collapsed) */
 button[data-testid="collapsedControl"],
 div[data-testid="stSidebarCollapsedControl"] button {
     width: 36px !important;
@@ -147,7 +201,6 @@ div[data-testid="stSidebarCollapsedControl"] button {
     transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.14s ease !important;
 }
 
-button[data-testid="stSidebarCollapseButton"]:hover,
 button[data-testid="collapsedControl"]:hover,
 div[data-testid="stSidebarCollapsedControl"] button:hover {
     background: var(--teal-soft) !important;
@@ -156,7 +209,6 @@ div[data-testid="stSidebarCollapsedControl"] button:hover {
     transform: translateY(-1px);
 }
 
-button[data-testid="stSidebarCollapseButton"] svg,
 button[data-testid="collapsedControl"] svg,
 div[data-testid="stSidebarCollapsedControl"] button svg {
     width: 18px !important;
@@ -170,17 +222,12 @@ div[data-testid="stSidebarCollapsedControl"] {
     left: 0.9rem !important;
 }
 
-.sb-brand-card {
-    position: relative;
+/* Sidebar Brand Row (No Box) */
+.sb-brand-row {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 15px 14px;
-    background: linear-gradient(135deg, rgba(20, 184, 166, 0.14) 0%, rgba(15, 25, 42, 0.88) 70%);
-    border: 1px solid rgba(45, 212, 191, 0.24);
-    border-radius: 15px;
-    margin-bottom: 22px;
-    box-shadow: 0 12px 28px -16px rgba(20, 184, 166, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    gap: 13px;
+    padding: 2px 36px 20px 0;
 }
 
 .brand-icon {
@@ -193,6 +240,14 @@ div[data-testid="stSidebarCollapsedControl"] {
     justify-content: center;
     box-shadow: 0 10px 22px -6px rgba(20, 184, 166, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     flex-shrink: 0;
+}
+
+.sb-brand-row .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2DD4BF 0%, #14B8A6 100%);
+    box-shadow: none;
 }
 
 .brand-icon-sm {
@@ -209,38 +264,37 @@ div[data-testid="stSidebarCollapsedControl"] {
 
 .sb-brand-name {
     color: var(--text-heading);
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    line-height: 1.08;
+    font-size: 18.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
 }
 
 .sb-brand-tagline {
-    color: var(--teal-light);
+    color: #14B8A6;
     font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    margin-top: 4px;
-    opacity: 0.92;
+    margin-top: 3px;
 }
 
 .sb-divider {
     height: 1px;
-    background: linear-gradient(90deg, rgba(45, 212, 191, 0.35) 0%, var(--border-subtle) 45%, transparent 100%);
-    margin: 4px 2px 20px 2px;
+    background: rgba(148, 163, 184, 0.16);
+    margin: 0 0 22px 0;
 }
 
 .sb-section-label {
-    color: var(--text-muted);
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    color: #6B7C93;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 0 12px 10px 12px;
+    padding: 0 2px 12px 2px;
 }
 
-/* Sidebar Navigation Links */
+/* Sidebar Navigation Links (Flat, No Enclosing Box) */
 section[data-testid="stSidebar"] div[data-testid="stRadio"] > label {
     display: none;
 }
@@ -248,23 +302,23 @@ section[data-testid="stSidebar"] div[data-testid="stRadio"] > label {
 section[data-testid="stSidebar"] div[data-testid="stRadio"] div[role="radiogroup"] {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    background: rgba(15, 25, 42, 0.52);
-    border: 1px solid rgba(28, 43, 66, 0.85);
-    border-radius: 15px;
-    padding: 10px;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    padding: 0;
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] {
     position: relative;
+    width: 100%;
+    box-sizing: border-box;
     margin: 0 !important;
-    padding: 12px 14px !important;
+    padding: 13px 34px 13px 16px !important;
     border-radius: 11px;
     cursor: pointer;
     border: 1px solid transparent;
-    border-left: 3px solid transparent;
-    background-color: transparent;
-    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+    background: transparent;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] > div:first-child {
@@ -272,21 +326,19 @@ section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"] p {
-    color: #96A8C2 !important;
-    font-size: 14.2px !important;
+    color: #CBD5E1 !important;
+    font-size: 14.8px !important;
     font-weight: 500 !important;
     letter-spacing: -0.005em;
     line-height: 1.25 !important;
     margin: 0 !important;
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:hover {
-    background-color: rgba(255, 255, 255, 0.045);
-    border-color: rgba(45, 212, 191, 0.16);
-    transform: translateX(2px);
+    background-color: rgba(255, 255, 255, 0.04);
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:hover p {
@@ -294,57 +346,59 @@ section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
-    background: linear-gradient(90deg, rgba(45, 212, 191, 0.18) 0%, rgba(20, 184, 166, 0.05) 100%);
-    border-color: rgba(45, 212, 191, 0.24);
-    border-left: 3px solid var(--teal-light);
-    box-shadow: 0 10px 22px -14px rgba(20, 184, 166, 0.65);
+    background: linear-gradient(90deg, rgba(20, 184, 166, 0.24) 0%, rgba(16, 118, 108, 0.16) 100%);
+    border: 1px solid rgba(45, 212, 191, 0.14);
 }
 
 section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) p {
-    color: var(--teal-light) !important;
-    font-weight: 650 !important;
+    color: #34D399 !important;
+    font-weight: 600 !important;
+}
+
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked)::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 999px;
+    background-color: #2DD4BF;
+    box-shadow: 0 0 8px rgba(45, 212, 191, 0.45);
+}
+
+/* Sidebar Bottom Footer (Flat, No Box) */
+.sb-bottom-wrap {
+    padding-top: 28px;
 }
 
 .sb-bottom-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent 0%, var(--border-subtle) 18%, var(--border-subtle) 82%, transparent 100%);
-    margin: 26px 2px 18px 2px;
-}
-
-.sb-bottom-card {
-    background: rgba(15, 25, 42, 0.60);
-    border: 1px solid rgba(28, 43, 66, 0.85);
-    border-radius: 14px;
-    padding: 15px 15px 14px 15px;
-}
-
-.sb-bottom-head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 7px;
-}
-
-.sb-bottom-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background-color: var(--teal-light);
-    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
-    flex-shrink: 0;
+    background: rgba(148, 163, 184, 0.16);
+    margin: 0 0 18px 0;
 }
 
 .sb-bottom-title {
-    color: var(--text-heading);
-    font-size: 12.5px;
+    color: #8EA0B8;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 12px 0;
 }
 
 .sb-bottom-text {
-    color: var(--text-secondary);
-    font-size: 12.4px;
-    line-height: 1.58;
+    color: #8EA0B8;
+    font-size: 12.6px;
+    line-height: 1.5;
+    margin: 0 0 10px 0;
+}
+
+.sb-bottom-meta {
+    color: #5E7088;
+    font-size: 12px;
+    line-height: 1.4;
     margin: 0;
 }
 
@@ -468,17 +522,12 @@ div[data-baseweb="select"]:focus-within svg {
 /* Opened Dropdown Menu Portal (BaseWeb + Streamlit Virtual Dropdown) */
 div[data-baseweb="popover"],
 div[data-baseweb="popover"] > div,
-div[data-baseweb="popover"] > div > div,
-div[data-baseweb="popover"] div[data-baseweb="menu"],
-div[data-baseweb="popover"] ul[role="listbox"],
 div[data-baseweb="popover"] ul[data-testid="stSelectboxVirtualDropdown"],
-div[data-baseweb="popover"] div[data-testid="stSelectboxVirtualDropdown"],
 div[data-baseweb="menu"],
 ul[role="listbox"],
 ul[data-testid="stSelectboxVirtualDropdown"],
 div[data-testid="stSelectboxVirtualDropdown"] {
     background: #0C1628 !important;
-    background-color: #0C1628 !important;
 }
 
 div[data-baseweb="popover"] > div {
@@ -496,7 +545,6 @@ div[data-baseweb="popover"] ul[role="listbox"],
 div[data-baseweb="popover"] div[data-testid="stSelectboxVirtualDropdown"],
 div[data-baseweb="popover"] div[data-testid="stSelectboxVirtualDropdown"] > div {
     background: transparent !important;
-    background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
@@ -529,7 +577,6 @@ div[data-baseweb="popover"] li[data-baseweb="menu-item"],
 div[data-testid="stSelectboxVirtualDropdown"] li[role="option"],
 ul[role="listbox"] li[role="option"] {
     background: transparent !important;
-    background-color: transparent !important;
     color: #E2E8F0 !important;
     -webkit-text-fill-color: #E2E8F0 !important;
     font-size: 13.8px !important;
@@ -548,7 +595,6 @@ ul[role="listbox"] li[role="option"] * {
     color: inherit !important;
     -webkit-text-fill-color: inherit !important;
     background: transparent !important;
-    background-color: transparent !important;
 }
 
 /* Dropdown Options — Hovered / Focused State */
@@ -559,7 +605,6 @@ div[data-baseweb="popover"] li[data-baseweb="menu-item"]:hover,
 div[data-testid="stSelectboxVirtualDropdown"] li[role="option"]:hover,
 ul[role="listbox"] li[role="option"]:hover {
     background: rgba(45, 212, 191, 0.11) !important;
-    background-color: rgba(45, 212, 191, 0.11) !important;
     color: #F8FAFC !important;
     -webkit-text-fill-color: #F8FAFC !important;
 }
@@ -570,7 +615,6 @@ div[data-baseweb="popover"] li[data-baseweb="menu-item"][aria-selected="true"],
 div[data-testid="stSelectboxVirtualDropdown"] li[role="option"][aria-selected="true"],
 ul[role="listbox"] li[role="option"][aria-selected="true"] {
     background: rgba(45, 212, 191, 0.16) !important;
-    background-color: rgba(45, 212, 191, 0.16) !important;
     color: #5EEAD4 !important;
     -webkit-text-fill-color: #5EEAD4 !important;
     font-weight: 600 !important;
@@ -580,7 +624,6 @@ ul[role="listbox"] li[role="option"][aria-selected="true"] {
 div[data-baseweb="popover"] li[role="option"][aria-selected="true"]:hover,
 ul[role="listbox"] li[role="option"][aria-selected="true"]:hover {
     background: rgba(45, 212, 191, 0.22) !important;
-    background-color: rgba(45, 212, 191, 0.22) !important;
     color: #99F6E4 !important;
     -webkit-text-fill-color: #99F6E4 !important;
 }
@@ -589,17 +632,14 @@ ul[role="listbox"] li[role="option"][aria-selected="true"]:hover {
 div[data-baseweb="popover"] li[role="option"][aria-disabled="true"],
 ul[role="listbox"] li[role="option"][aria-disabled="true"] {
     background: transparent !important;
-    background-color: transparent !important;
     color: var(--text-muted) !important;
     -webkit-text-fill-color: var(--text-muted) !important;
     cursor: default !important;
 }
 
-/* Text Inputs, Text Areas & Number Inputs (Transparent, Single 1px Border) */
+/* Number Inputs (Transparent, Single 1px Border) */
 div[data-testid="stNumberInputContainer"],
-div[data-testid="stNumberInput"] > div > div[data-baseweb="input"],
-div[data-testid="stTextInput"] div[data-baseweb="input"],
-div[data-testid="stTextArea"] div[data-baseweb="textarea"] {
+div[data-testid="stNumberInput"] > div > div[data-baseweb="input"] {
     background-color: transparent !important;
     border: 1px solid var(--border-input) !important;
     border-radius: 10px !important;
@@ -610,16 +650,12 @@ div[data-testid="stTextArea"] div[data-baseweb="textarea"] {
 }
 
 div[data-testid="stNumberInputContainer"]:hover,
-div[data-testid="stNumberInput"] > div > div[data-baseweb="input"]:hover,
-div[data-testid="stTextInput"] div[data-baseweb="input"]:hover,
-div[data-testid="stTextArea"] div[data-baseweb="textarea"]:hover {
+div[data-testid="stNumberInput"] > div > div[data-baseweb="input"]:hover {
     border-color: rgba(45, 212, 191, 0.50) !important;
 }
 
 div[data-testid="stNumberInputContainer"]:focus-within,
-div[data-testid="stNumberInput"] > div > div[data-baseweb="input"]:focus-within,
-div[data-testid="stTextInput"] div[data-baseweb="input"]:focus-within,
-div[data-testid="stTextArea"] div[data-baseweb="textarea"]:focus-within {
+div[data-testid="stNumberInput"] > div > div[data-baseweb="input"]:focus-within {
     border-color: var(--teal-light) !important;
     box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14) !important;
 }
@@ -628,18 +664,13 @@ div[data-testid="stTextArea"] div[data-baseweb="textarea"]:focus-within {
 div[data-testid="stNumberInputContainer"] div[data-baseweb="input"],
 div[data-testid="stNumberInputContainer"] div[data-baseweb="base-input"],
 div[data-baseweb="base-input"],
-div[data-baseweb="input"] > div,
-div[data-baseweb="textarea"] > div {
+div[data-baseweb="input"] > div {
     background-color: transparent !important;
     border: none !important;
     box-shadow: none !important;
 }
 
-div[data-testid="stNumberInput"] > div,
-div[data-testid="stTextInput"] > div,
-div[data-testid="stTextArea"] > div,
-div[data-testid="stSelectbox"] > div,
-div[data-testid="stMultiSelect"] > div {
+div[data-testid="stNumberInput"] > div {
     background-color: transparent !important;
 }
 
@@ -649,8 +680,7 @@ div[data-testid="stNumberInput"] > div > div:not([data-testid="stNumberInputCont
 }
 
 div[data-baseweb="input"] input,
-div[data-baseweb="base-input"] input,
-div[data-baseweb="textarea"] textarea {
+div[data-baseweb="base-input"] input {
     background-color: transparent !important;
     color: var(--text-primary) !important;
     font-size: 14px !important;
@@ -658,8 +688,7 @@ div[data-baseweb="textarea"] textarea {
 }
 
 div[data-baseweb="input"] input::placeholder,
-div[data-baseweb="base-input"] input::placeholder,
-div[data-baseweb="textarea"] textarea::placeholder {
+div[data-baseweb="base-input"] input::placeholder {
     color: var(--text-placeholder) !important;
     opacity: 1 !important;
 }
@@ -667,8 +696,7 @@ div[data-baseweb="textarea"] textarea::placeholder {
 /* Prevent browser autofill from painting solid light backgrounds */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-textarea:-webkit-autofill {
+input:-webkit-autofill:focus {
     -webkit-text-fill-color: var(--text-primary) !important;
     -webkit-box-shadow: 0 0 0 1000px #0F192A inset !important;
     transition: background-color 5000s ease-in-out 0s;
@@ -689,13 +717,6 @@ button[data-testid="stNumberInputStepUp"] {
 button[data-testid="stNumberInputStepDown"]:hover,
 button[data-testid="stNumberInputStepUp"]:hover {
     background-color: rgba(45, 212, 191, 0.12) !important;
-    color: var(--teal-light) !important;
-}
-
-/* MultiSelect chips if ever used */
-div[data-baseweb="tag"] {
-    background-color: var(--teal-soft) !important;
-    border: 1px solid var(--teal-border) !important;
     color: var(--teal-light) !important;
 }
 
@@ -1347,7 +1368,7 @@ COMPASS_ICON_SVG = (
 )
 
 # =====================================================
-# PREMIUM LEFT SIDEBAR (3 PAGES ONLY)
+# LEFT SIDEBAR (3 PAGES ONLY)
 # =====================================================
 
 NAV_LABELS = {
@@ -1358,7 +1379,7 @@ NAV_LABELS = {
 
 with st.sidebar:
     st.markdown(
-        f'<div class="sb-brand-card">'
+        f'<div class="sb-brand-row">'
         f'<div class="brand-icon">{BRAND_ICON_SVG}</div>'
         f'<div class="sb-brand-text">'
         f'<div class="sb-brand-name">ChurnIQ</div>'
@@ -1366,7 +1387,7 @@ with st.sidebar:
         f'</div>'
         f'</div>'
         f'<div class="sb-divider"></div>'
-        f'<div class="sb-section-label">Navigation</div>',
+        f'<div class="sb-section-label">Main Menu</div>',
         unsafe_allow_html=True,
     )
 
@@ -1379,15 +1400,13 @@ with st.sidebar:
     )
 
     st.markdown(
+        '<div class="sb-bottom-wrap">'
         '<div class="sb-bottom-divider"></div>'
-        '<div class="sb-bottom-card">'
-        '<div class="sb-bottom-head">'
-        '<span class="sb-bottom-dot"></span>'
-        '<span class="sb-bottom-title">ChurnIQ</span>'
-        '</div>'
+        '<div class="sb-bottom-title">About ChurnIQ</div>'
         '<p class="sb-bottom-text">'
-        'A focused workspace for clear, everyday customer churn predictions.'
+        'Smarter customer insights. Simpler churn predictions.'
         '</p>'
+        '<p class="sb-bottom-meta">Customer Intelligence Platform</p>'
         '</div>',
         unsafe_allow_html=True,
     )
@@ -1840,12 +1859,6 @@ elif selected_page == "Predict":
 
                 probability_percentage = churn_probability * 100
 
-                st.session_state["last_result"] = {
-                    "prediction": prediction,
-                    "churn_probability": float(churn_probability),
-                    "probability_percentage": float(probability_percentage),
-                }
-
                 is_churn = prediction == "Yes"
                 card_cls = "result-card-churn" if is_churn else "result-card-stay"
                 pill_cls = "pill-churn" if is_churn else "pill-stay"
@@ -1910,12 +1923,6 @@ elif selected_page == "Predict":
                 )
 
             else:
-
-                st.session_state["last_result"] = {
-                    "prediction": prediction,
-                    "churn_probability": None,
-                    "probability_percentage": None,
-                }
 
                 is_churn = prediction == "Yes"
                 card_cls = "result-card-churn" if is_churn else "result-card-stay"
