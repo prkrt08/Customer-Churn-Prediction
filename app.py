@@ -14,7 +14,7 @@ st.set_page_config(
 )
 
 # =====================================================
-# SESSION STATE DEFAULTS
+# SESSION STATE DEFAULTS & FORM RESET
 # =====================================================
 
 if "nav_page" not in st.session_state:
@@ -22,6 +22,37 @@ if "nav_page" not in st.session_state:
 
 if "form_reset_id" not in st.session_state:
     st.session_state["form_reset_id"] = 0
+
+FORM_FIELD_KEYS = [
+    "gender",
+    "senior_citizen",
+    "partner",
+    "dependents",
+    "tenure",
+    "phone_service",
+    "multiple_lines",
+    "internet_service",
+    "online_security",
+    "online_backup",
+    "device_protection",
+    "tech_support",
+    "streaming_tv",
+    "streaming_movies",
+    "contract",
+    "paperless_billing",
+    "payment_method",
+    "monthly_charges",
+    "total_charges",
+]
+
+
+def _reset_form():
+    old_id = st.session_state["form_reset_id"]
+    for field_key in FORM_FIELD_KEYS:
+        st.session_state.pop(f"{field_key}_{old_id}", None)
+    st.session_state["form_reset_id"] = old_id + 1
+    st.session_state["nav_page"] = "Predict"
+
 
 # =====================================================
 # DARK NAVY & TEAL DESIGN SYSTEM
@@ -1497,9 +1528,6 @@ elif selected_page == "Predict":
 
     reset_id = st.session_state["form_reset_id"]
 
-    def _reset_form():
-        st.session_state["form_reset_id"] += 1
-
     st.markdown(
         '<div class="page-heading">Customer Risk Assessment</div>',
         unsafe_allow_html=True,
@@ -1976,7 +2004,7 @@ elif selected_page == "Predict":
             with col_reset:
                 st.button(
                     "Reset to Default",
-                    key="reset_after_predict",
+                    key=f"reset_after_predict_{reset_id}",
                     use_container_width=True,
                     on_click=_reset_form,
                 )
