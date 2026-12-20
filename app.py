@@ -20,6 +20,9 @@ st.set_page_config(
 if "nav_page" not in st.session_state:
     st.session_state["nav_page"] = "Overview"
 
+if "form_reset_id" not in st.session_state:
+    st.session_state["form_reset_id"] = 0
+
 # =====================================================
 # DARK NAVY & TEAL DESIGN SYSTEM
 # =====================================================
@@ -1492,6 +1495,11 @@ if selected_page == "Overview":
 
 elif selected_page == "Predict":
 
+    reset_id = st.session_state["form_reset_id"]
+
+    def _reset_form():
+        st.session_state["form_reset_id"] += 1
+
     st.markdown(
         '<div class="page-heading">Customer Risk Assessment</div>',
         unsafe_allow_html=True,
@@ -1503,7 +1511,7 @@ elif selected_page == "Predict":
         unsafe_allow_html=True,
     )
 
-    with st.form("customer_form"):
+    with st.form(f"customer_form_{reset_id}"):
 
         # SECTION 1: CUSTOMER PROFILE
 
@@ -1528,6 +1536,7 @@ elif selected_page == "Predict":
                     ["Female", "Male"],
                     index=None,
                     placeholder="Select gender",
+                    key=f"gender_{reset_id}",
                 )
 
                 senior_citizen = st.selectbox(
@@ -1536,6 +1545,7 @@ elif selected_page == "Predict":
                     format_func=lambda x: "Yes" if x == 1 else "No",
                     index=None,
                     placeholder="Select status",
+                    key=f"senior_citizen_{reset_id}",
                 )
 
                 partner = st.selectbox(
@@ -1543,6 +1553,7 @@ elif selected_page == "Predict":
                     ["Yes", "No"],
                     index=None,
                     placeholder="Select option",
+                    key=f"partner_{reset_id}",
                 )
 
             with col2:
@@ -1551,6 +1562,7 @@ elif selected_page == "Predict":
                     ["Yes", "No"],
                     index=None,
                     placeholder="Select option",
+                    key=f"dependents_{reset_id}",
                 )
 
                 tenure = st.number_input(
@@ -1558,6 +1570,7 @@ elif selected_page == "Predict":
                     min_value=0,
                     max_value=100,
                     value=0,
+                    key=f"tenure_{reset_id}",
                 )
 
                 phone_service = st.selectbox(
@@ -1565,6 +1578,7 @@ elif selected_page == "Predict":
                     ["Yes", "No"],
                     index=None,
                     placeholder="Select option",
+                    key=f"phone_service_{reset_id}",
                 )
 
             with col3:
@@ -1573,6 +1587,7 @@ elif selected_page == "Predict":
                     ["No", "Yes", "No phone service"],
                     index=None,
                     placeholder="Select line option",
+                    key=f"multiple_lines_{reset_id}",
                 )
 
                 internet_service = st.selectbox(
@@ -1580,6 +1595,7 @@ elif selected_page == "Predict":
                     ["DSL", "Fiber optic", "No"],
                     index=None,
                     placeholder="Select internet type",
+                    key=f"internet_service_{reset_id}",
                 )
 
         st.write("")
@@ -1613,6 +1629,7 @@ elif selected_page == "Predict":
                     service_options,
                     index=None,
                     placeholder="Select service status",
+                    key=f"online_security_{reset_id}",
                 )
 
                 online_backup = st.selectbox(
@@ -1620,6 +1637,7 @@ elif selected_page == "Predict":
                     service_options,
                     index=None,
                     placeholder="Select service status",
+                    key=f"online_backup_{reset_id}",
                 )
 
             with col2:
@@ -1628,6 +1646,7 @@ elif selected_page == "Predict":
                     service_options,
                     index=None,
                     placeholder="Select service status",
+                    key=f"device_protection_{reset_id}",
                 )
 
                 tech_support = st.selectbox(
@@ -1635,6 +1654,7 @@ elif selected_page == "Predict":
                     service_options,
                     index=None,
                     placeholder="Select service status",
+                    key=f"tech_support_{reset_id}",
                 )
 
             with col3:
@@ -1643,6 +1663,7 @@ elif selected_page == "Predict":
                     service_options,
                     index=None,
                     placeholder="Select service status",
+                    key=f"streaming_tv_{reset_id}",
                 )
 
                 streaming_movies = st.selectbox(
@@ -1650,6 +1671,7 @@ elif selected_page == "Predict":
                     service_options,
                     index=None,
                     placeholder="Select service status",
+                    key=f"streaming_movies_{reset_id}",
                 )
 
         st.write("")
@@ -1677,6 +1699,7 @@ elif selected_page == "Predict":
                     ["Month-to-month", "One year", "Two year"],
                     index=None,
                     placeholder="Select contract term",
+                    key=f"contract_{reset_id}",
                 )
 
                 paperless_billing = st.selectbox(
@@ -1684,6 +1707,7 @@ elif selected_page == "Predict":
                     ["Yes", "No"],
                     index=None,
                     placeholder="Select billing option",
+                    key=f"paperless_billing_{reset_id}",
                 )
 
             with col2:
@@ -1697,6 +1721,7 @@ elif selected_page == "Predict":
                     ],
                     index=None,
                     placeholder="Select payment method",
+                    key=f"payment_method_{reset_id}",
                 )
 
                 monthly_charges = st.number_input(
@@ -1704,6 +1729,7 @@ elif selected_page == "Predict":
                     min_value=0.0,
                     value=0.0,
                     step=1.0,
+                    key=f"monthly_charges_{reset_id}",
                 )
 
             with col3:
@@ -1712,6 +1738,7 @@ elif selected_page == "Predict":
                     min_value=0.0,
                     value=0.0,
                     step=1.0,
+                    key=f"total_charges_{reset_id}",
                 )
 
         st.write("")
@@ -1942,6 +1969,16 @@ elif selected_page == "Predict":
                     f'<div class="result-headline" style="color:{headline_color};">{headline_text}</div>'
                     f'</div>',
                     unsafe_allow_html=True,
+                )
+
+            st.write("")
+            col_reset, _ = st.columns([1.05, 2.15])
+            with col_reset:
+                st.button(
+                    "Reset to Default",
+                    key="reset_after_predict",
+                    use_container_width=True,
+                    on_click=_reset_form,
                 )
 
 # =====================================================
